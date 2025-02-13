@@ -1,3 +1,5 @@
+# input memory at ~[-4,0]
+# output read_[0-31]
 execute at @s positioned ~-3 ~ ~ run function computer:read/read8bits
 scoreboard players operation read_24 Computer = read_0 read8
 scoreboard players operation read_25 Computer = read_1 read8
