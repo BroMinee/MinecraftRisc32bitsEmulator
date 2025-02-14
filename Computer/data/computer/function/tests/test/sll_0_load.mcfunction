@@ -18,8 +18,12 @@ setblock 19 0 0 minecraft:chiseled_nether_bricks
 setblock 18 0 0 minecraft:air
 setblock 17 0 0 minecraft:nether_gold_ore
 setblock 16 0 0 minecraft:oak_planks
-setblock 23 0 0 minecraft:light_blue_wool
-setblock 22 0 0 minecraft:polished_diorite
-setblock 21 0 0 minecraft:diorite
+setblock 23 0 0 minecraft:andesite
+setblock 22 0 0 minecraft:spruce_planks
+setblock 21 0 0 minecraft:polished_granite
 setblock 20 0 0 minecraft:air
+setblock 27 0 0 minecraft:waxed_cut_copper
+setblock 26 0 0 minecraft:polished_diorite
+setblock 25 0 0 minecraft:polished_diorite
+setblock 24 0 0 minecraft:air
 function computer:reset
