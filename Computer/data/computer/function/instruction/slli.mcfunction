@@ -3,6 +3,9 @@
 # Output: computer:alu result
 # static int slli(int rs1, int shamt) { return SafeAdderInt.shl(rs1, shamt); }
 
+##!execute store result storage computer:alu result int 1 run compute-java shl computer:cpu rs1_val computer:cpu shamt
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running slli", "color":"gold"}}
 
 data modify storage computer:alu a set from storage computer:cpu rs1_val

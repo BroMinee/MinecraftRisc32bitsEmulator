@@ -10,6 +10,17 @@ data modify storage computer:cpu _mem_val set from storage computer:alu a
 # Compute word-aligned address, byte offset, shift, read existing word
 function computer:memory/__internal/compute_addr
 
+##!execute store result storage computer:alu result int 1 run compute-java shr_u computer:cpu _mem_word computer:cpu _mem_shift
+##!data modify storage computer:alu b set value 255
+##!execute store result storage computer:cpu _mem_old int 1 run compute-java and computer:alu result computer:alu b
+##!data modify storage computer:alu b set value 255
+##!execute store result storage computer:cpu _mem_new int 1 run compute-java and computer:cpu _mem_val computer:alu b
+##!execute store result storage computer:alu result int 1 run compute-java sub computer:cpu _mem_new computer:cpu _mem_old
+##!execute store result storage computer:alu result int 1 run compute-java shl computer:alu result computer:cpu _mem_shift
+##!execute store result storage computer:cpu _mem_word int 1 run compute-java add computer:cpu _mem_word computer:alu result
+##!function computer:memory/__internal/write_word with storage computer:cpu
+##!return 0
+
 # old_byte = maskLowBits(shrU(_mem_word, _mem_shift), 8)
 data modify storage computer:alu a set from storage computer:cpu _mem_word
 data modify storage computer:alu shift set from storage computer:cpu _mem_shift

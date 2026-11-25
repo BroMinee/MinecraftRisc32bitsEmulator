@@ -3,6 +3,7 @@
 # Output: computer:alu result
 # static int rem(int rs1, int rs2) { return SafeAdderInt.rem(rs1, rs2); }
 
+
 function computer:debug/print_log {"message": {"text": "Running rem", "color":"gold"}}
 
 data modify storage computer:alu a set from storage computer:cpu rs1_val
