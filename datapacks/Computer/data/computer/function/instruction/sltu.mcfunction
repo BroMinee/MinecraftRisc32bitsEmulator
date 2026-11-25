@@ -3,6 +3,11 @@
 # Output: computer:alu result
 # static int sltu(int rs1, int rs2) { return (SafeAdderInt.compareUnsigned(rs1, rs2) < 0) ? 1 : 0; }
 
+##!execute store result storage computer:alu result int 1 run compute-java compare_unsigned computer:cpu rs1_val computer:cpu rs2_val
+##!execute store result score _cmp alu run data get storage computer:alu result
+##!execute store result storage computer:alu result int 1 if score _cmp alu matches ..-1
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running sltu", "color":"gold"}}
 
 data modify storage computer:alu a set from storage computer:cpu rs1_val

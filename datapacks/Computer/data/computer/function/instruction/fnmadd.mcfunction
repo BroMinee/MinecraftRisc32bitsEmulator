@@ -3,6 +3,11 @@
 # Output: computer:alu result (float)
 # static float fnmadd_s(float a, float b, float c) { return floatSub(floatNeg(floatMul(a, b)), c); }
 
+##!compute-java fmul computer:cpu rs1_val computer:cpu rs2_val computer:alu result
+##!compute-java fneg computer:alu result computer:alu result
+##!compute-java fsub computer:alu result computer:cpu rs3_val computer:alu result
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running fnmadd.s", "color":"gold"}}
 
 # float mul = floatMul(a, b)

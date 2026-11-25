@@ -3,6 +3,9 @@
 # Output: computer:alu result
 # static int sub(int rs1, int rs2) { return SafeAdderInt.sub(rs1, rs2); }
 
+##!execute store result storage computer:alu result int 1 run compute-java sub computer:cpu rs1_val computer:cpu rs2_val
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running sub", "color":"gold"}}
 
 data modify storage computer:alu a set from storage computer:cpu rs1_val

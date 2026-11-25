@@ -2,6 +2,9 @@
 # Outputs: computer:alu result
 # public static int add(int a, int b) {
 
+##!execute store result storage computer:alu result int 1 run compute-java add computer:alu a computer:alu b
+##!return 0
+
 # push new frame context
 function computer:alu/stack/push
 data modify storage computer:alu stack[-1].a set from storage computer:alu a

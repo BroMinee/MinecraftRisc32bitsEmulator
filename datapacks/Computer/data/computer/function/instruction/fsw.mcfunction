@@ -4,6 +4,11 @@
 # Update: RAM at _mem_addr
 # mem.writeWord(addr, Float.floatToRawIntBits(f[rs2]))
 
+##!execute store result storage computer:alu result int 1 run compute-java float_to_raw_int_bits computer:cpu rs2_val
+##!data modify storage computer:alu a set from storage computer:alu result
+##!function computer:memory/write_word
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running fsw", "color":"gold"}}
 
 # convert float -> int bits

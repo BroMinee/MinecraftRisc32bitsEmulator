@@ -3,6 +3,7 @@
 # Output: computer:alu result
 # static int div(int rs1, int rs2) { return SafeAdderInt.div(rs1, rs2); }
 
+
 function computer:debug/print_log {"message": {"text": "Running div", "color":"gold"}}
 
 data modify storage computer:alu a set from storage computer:cpu rs1_val
