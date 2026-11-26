@@ -76,22 +76,32 @@ Run the following commands in Minecraft:
 To execute the program until it finishes and then display the screen, run:
 
 ```mcfunction
-/execute as @e[tag=pc] run function computer:program_run_until_end
+/function computer:program_run_until_end
 ```
 
-## Run Step by Step
+## Run step by step
 
-To execute the program while updating the screen, repeatedly run:
+To execute one cycle at a time:
 
 ```mcfunction
-/execute as @e[tag=pc] run function computer:cycle/do_cycle
+/function computer:cycle/do_cycle
 ```
 
-To execute 25 cycles at a time, use:
+## Run at calibrated speed
+
+First, measure the number of cycles your machine can execute per tick:
 
 ```mcfunction
-/execute as @e[tag=pc] run function computer:cycle/do_25_cycle
+/function computer:debug/compute_speed
 ```
+
+This runs a benchmark and stores the result in the `_cycles_per_tick` scoreboard. Then, to advance the CPU by that many cycles each time:
+
+```mcfunction
+/function computer:cycle/do_n_cycles
+```
+
+Call this once per tick (e.g. from a repeating command block) to run the CPU at full speed.
 
 # Screen Specifications
 
@@ -372,23 +382,10 @@ Then, in Minecraft, run:
 
 ```mcfunction
 /reload
-/function computer:tests/testsuite
-```
-
-# Frequently Asked Questions
-
-## Why Can't the Maximum Address Be Increased?
-
-An address cannot store a value if the corresponding chunk is not loaded. Since the system already uses a render distance of 32 chunks, increasing the available address space further is not possible with the current setup.
-
-The memory occupies the following coordinate range:
-
-```text
-From: -512 0 -512
-To:    512 256 512
+/function computer:tests/ut/testsuite
+/function computer:tests/e2e/testsuite
 ```
 
 # Additional Notes
 
-* **Render distance:** You can use a low render distance without affecting memory availability. The `spawnChunkRadius` gamerule is set to `32`, which keeps the full memory area loaded.
-* **Performance:** The system executes approximately 500 instructions per second, depending on your PC.
+* **Performance:** The system executes approximately 1500 instructions per second, depending on your PC.
