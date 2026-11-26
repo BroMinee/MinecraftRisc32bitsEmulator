@@ -5,7 +5,9 @@ OBJDUMP = riscv32-unknown-linux-gnu-objdump
 
 CFLAGS  = -march=rv32imf -mabi=ilp32f -O3 -ffreestanding -nostdlib
 
-SRCS    = main.c lib/stdio.c lib/display.c
+PROG   ?= main
+
+SRCS    = $(PROG).c lib/stdio.c lib/display.c
 OBJS    = $(SRCS:.c=.o)
 TARGET  = main
 ELF     = main.elf
