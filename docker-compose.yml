@@ -6,4 +6,6 @@ services:
       - .:/workspace
     working_dir: /workspace
 
-    entrypoint: ["bash", "-c", "make -C /workspace/programs && python3 /workspace/generate_program_mcfunction.py"]
+    environment:
+      - PROG=${PROG:-main}
+    entrypoint: ["bash", "-c", "make -C /workspace/programs PROG=$PROG && python3 /workspace/generate_program_mcfunction.py"]
