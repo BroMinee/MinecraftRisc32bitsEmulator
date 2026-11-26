@@ -9,6 +9,22 @@
 # }
 
 
+##!data modify storage computer:alu a set from storage computer:cpu rs1_val
+##!data modify storage computer:alu b set from storage computer:cpu rs1_val
+##!execute unless predicate computer:alu/float_eq run return run data modify storage computer:alu result set value 2147483647
+##!data modify storage computer:alu a set value 2147483647
+##!compute-java int_to_float computer:alu a computer:cpu _fmax
+##!data modify storage computer:alu a set from storage computer:cpu _fmax
+##!data modify storage computer:alu b set from storage computer:cpu rs1_val
+##!execute if predicate computer:alu/float_le run return run data modify storage computer:alu result set value 2147483647
+##!data modify storage computer:alu a set value -2147483648
+##!compute-java int_to_float computer:alu a computer:cpu _fmin
+##!data modify storage computer:alu a set from storage computer:cpu rs1_val
+##!data modify storage computer:alu b set from storage computer:cpu _fmin
+##!execute if predicate computer:alu/float_le run return run data modify storage computer:alu result set value -2147483648
+##!execute store result storage computer:alu result int 1 run compute-java float_round_to_int computer:cpu rs1_val
+##!return 0
+
 function computer:debug/print_log {"message": {"text": "Running fcvt.w.s", "color":"gold"}}
 
 # if (isNaN(a)) return MAX_INT  NaN != NaN
