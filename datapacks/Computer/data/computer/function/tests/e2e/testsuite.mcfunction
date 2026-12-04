@@ -230,6 +230,8 @@ function computer:tests/e2e/fle.s
 function computer:tests/e2e/flt.s
 # flw
 function computer:tests/e2e/flw
+# flw_after_sw_only
+function computer:tests/e2e/flw_after_sw_only
 # flw_offset
 function computer:tests/e2e/flw_offset
 # fmadd.s
@@ -284,6 +286,10 @@ function computer:tests/e2e/fsgnjx.s
 function computer:tests/e2e/fsub.s
 # fsw
 function computer:tests/e2e/fsw
+# fsw_flw_float_cache
+function computer:tests/e2e/fsw_flw_float_cache
+# fsw_flw_offset
+function computer:tests/e2e/fsw_flw_offset
 # jal
 function computer:tests/e2e/jal
 # jalr
@@ -368,6 +374,8 @@ function computer:tests/e2e/remu_n_p
 function computer:tests/e2e/remu_p_n
 # sb
 function computer:tests/e2e/sb
+# sb_invalidates_float_cache
+function computer:tests/e2e/sb_invalidates_float_cache
 # sh
 function computer:tests/e2e/sh
 # sh2
@@ -408,6 +416,8 @@ function computer:tests/e2e/srli_0
 function computer:tests/e2e/sub
 # sw
 function computer:tests/e2e/sw
+# sw_invalidates_float_cache
+function computer:tests/e2e/sw_invalidates_float_cache
 # xor
 function computer:tests/e2e/xor
 # xori

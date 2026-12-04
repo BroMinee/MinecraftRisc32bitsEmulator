@@ -1,0 +1,18 @@
+00000000  b7 00 49 40 93 80 a0 d6  13 01 00 10 53 80 00 f0  |..I@........S...|
+00000010  27 24 01 00 87 20 81 00                           |'$... ..|
+00000018
+
+
+# lui x1, 0x40490        -> x1 upper bits
+# addi x1, x1, -662      -> x1 = 0x4048fd6a (bits of ~3.1405f)
+# addi x2, x0, 256       -> x2 = 0x100
+# fmv.w.x f0, x1         -> f0 = ~3.1405f
+# fsw f0, 8(x2)          -> RAM[0x108] = {value: 0x4048fd6a, float_value: ~3.1405f}
+# flw f1, 8(x2)          -> fast path: reads float_value directly -> f1 = ~3.1405f
+
+## cycle 6
+## pc 00000018
+## x1 4048fd6a
+## x2 00000100
+## f0 4048fd6a
+## f1 4048fd6a
