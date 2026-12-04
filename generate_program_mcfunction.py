@@ -1,3 +1,4 @@
+import math
 import os
 import struct
 
@@ -35,6 +36,9 @@ with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
             continue  # skip zero words (uninitialized memory)
         signed_word = hex_to_signed32(word)
         f.write(f"data modify storage computer:ram_{addr} value set value {signed_word}\n")
+        float_val = struct.unpack('<f', struct.pack('<I', word))[0]
+        if math.isfinite(float_val):
+            f.write(f"data modify storage computer:ram_{addr} float_value set value {float_val}f\n")
     f.write(f"function computer:reset\n")
 
 with open(os.path.join(FUNC_DIR, "program_run_until_end.mcfunction"), 'w') as f:
