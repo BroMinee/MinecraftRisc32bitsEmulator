@@ -1,0 +1,20 @@
+00000000  b7 00 80 3f 13 01 00 10  93 01 20 04 53 80 00 f0  |...?...... .S...|
+00000010  27 20 01 00 23 00 31 00  87 20 01 00              |' ..#.1.. ..|
+0000001c
+
+
+# lui x1, 0x3f800        -> x1 = 0x3f800000 (bits of 1.0f)
+# addi x2, x0, 256       -> x2 = 0x100
+# addi x3, x0, 0x42      -> x3 = 0x42
+# fmv.w.x f0, x1         -> f0 = 1.0f
+# fsw f0, 0(x2)          -> RAM[0x100] = {value: 0x3f800000, float_value: 1.0f}
+# sb x3, 0(x2)           -> writes byte 0x42 at byte 0 -> word = 0x3f800042, float_value removed
+# flw f1, 0(x2)          -> fallback: intBitsToFloat(0x3f800042) ~ 1.0000079f
+
+## cycle 7
+## pc 0000001c
+## x1 3f800000
+## x2 00000100
+## x3 00000042
+## f0 3f800000
+## f1 3f800042

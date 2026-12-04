@@ -1,0 +1,3 @@
+function computer:tests/e2e/__internal/sw_invalidates_float_cache_load
+function computer:tests/e2e/__internal/sw_invalidates_float_cache_run
+function computer:tests/e2e/__internal/sw_invalidates_float_cache_test

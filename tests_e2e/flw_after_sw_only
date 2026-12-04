@@ -1,0 +1,14 @@
+00000000  b7 00 c0 3f 13 01 00 10  23 20 11 00 07 20 01 00  |...?....# ... ..|
+00000010
+
+
+# lui x1, 0x3fc00        -> x1 = 0x3fc00000 (bits of 1.5f)
+# addi x2, x0, 256       -> x2 = 0x100
+# sw x1, 0(x2)           -> RAM[0x100] = {value: 0x3fc00000} (no float_value)
+# flw f0, 0(x2)          -> fallback: intBitsToFloat(0x3fc00000) = 1.5f
+
+## cycle 4
+## pc 00000010
+## x1 3fc00000
+## x2 00000100
+## f0 3fc00000
