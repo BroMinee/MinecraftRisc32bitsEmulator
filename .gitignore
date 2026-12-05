@@ -24,3 +24,5 @@ dimensions/minecraft/overworld/entities/*
 
 dimensions/minecraft/overworld/poi/*
 !dimensions/minecraft/overworld/poi/r.0.0.mca
+
+datapacks/Computer/data/computer/function/save_state/
