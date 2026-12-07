@@ -8,4 +8,5 @@ services:
 
     environment:
       - PROG=${PROG:-main}
+      - SKIP_FLOAT_PRECOMPUTE=${SKIP_FLOAT_PRECOMPUTE:-}
     entrypoint: ["bash", "-c", "make -C /workspace/programs PROG=$PROG && python3 /workspace/generate_program_mcfunction.py"]

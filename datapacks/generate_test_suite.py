@@ -139,12 +139,18 @@ def test_float_register(file, register_name, value):
 
 
 def test_memory(file, address_hex, value_dec_32):
-    """Generate mcfunction commands to check a 32-bit memory value stored as one word."""
+    """Generate mcfunction commands to check a 32-bit memory value stored as one word.
+
+    Reads via computer:memory/read_word so lazy FSW-only cells get their int bits
+    materialized (float_value -> value) just like a real LW would.
+    """
     address = int(address_hex, base=16)
     signed = hex_to_signed32(value_dec_32)
     cmd = ""
+    cmd += f'data modify storage computer:cpu _mem_addr set value {address}\n'
+    cmd += f'function computer:memory/read_word\n'
     cmd += f'execute store result score _expected tests run data get storage computer:test expected\n'
-    cmd += f'execute store result score _got tests run data get storage computer:ram_{address} value\n'
+    cmd += f'execute store result score _got tests run data get storage computer:alu result\n'
     cmd += f'execute unless score _got tests = _expected tests run scoreboard players set {file} tests 0\n'
     cmd += f'execute unless score _got tests = _expected tests run tellraw @a [{{"text":"[TEST] - ","bold":true,"color":"blue"}},{{"text":"memory[{address_hex}]: ","bold":true,"color":"dark_green"}},{{"text":"expected ","bold":true,"color":"gold"}},{{"score":{{"name":"_expected","objective":"tests"}},"bold":true,"color":"red"}},{{"text":" got ","bold":true,"color":"gold"}},{{"score":{{"name":"_got","objective":"tests"}},"bold":true,"color":"red"}}]\n'
     return signed, cmd

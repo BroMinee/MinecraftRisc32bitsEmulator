@@ -390,18 +390,24 @@ execute store result score _got tests run data get storage computer:alu result
 execute unless score _got tests = _expected tests run scoreboard players set fsw tests 0
 execute unless score _got tests = _expected tests run tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"f31: ","bold":true,"color":"dark_green"},{"text":"expected ","bold":true,"color":"gold"},{"score":{"name":"_expected","objective":"tests"},"bold":true,"color":"red"},{"text":" got ","bold":true,"color":"gold"},{"score":{"name":"_got","objective":"tests"},"bold":true,"color":"red"}]
 data modify storage computer:test expected set value -1097187494
+data modify storage computer:cpu _mem_addr set value 120
+function computer:memory/read_word
 execute store result score _expected tests run data get storage computer:test expected
-execute store result score _got tests run data get storage computer:ram_120 value
+execute store result score _got tests run data get storage computer:alu result
 execute unless score _got tests = _expected tests run scoreboard players set fsw tests 0
 execute unless score _got tests = _expected tests run tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"memory[78]: ","bold":true,"color":"dark_green"},{"text":"expected ","bold":true,"color":"gold"},{"score":{"name":"_expected","objective":"tests"},"bold":true,"color":"red"},{"text":" got ","bold":true,"color":"gold"},{"score":{"name":"_got","objective":"tests"},"bold":true,"color":"red"}]
 data modify storage computer:test expected set value -1097187494
+data modify storage computer:cpu _mem_addr set value 128
+function computer:memory/read_word
 execute store result score _expected tests run data get storage computer:test expected
-execute store result score _got tests run data get storage computer:ram_128 value
+execute store result score _got tests run data get storage computer:alu result
 execute unless score _got tests = _expected tests run scoreboard players set fsw tests 0
 execute unless score _got tests = _expected tests run tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"memory[80]: ","bold":true,"color":"dark_green"},{"text":"expected ","bold":true,"color":"gold"},{"score":{"name":"_expected","objective":"tests"},"bold":true,"color":"red"},{"text":" got ","bold":true,"color":"gold"},{"score":{"name":"_got","objective":"tests"},"bold":true,"color":"red"}]
 data modify storage computer:test expected set value -1097187494
+data modify storage computer:cpu _mem_addr set value 132
+function computer:memory/read_word
 execute store result score _expected tests run data get storage computer:test expected
-execute store result score _got tests run data get storage computer:ram_132 value
+execute store result score _got tests run data get storage computer:alu result
 execute unless score _got tests = _expected tests run scoreboard players set fsw tests 0
 execute unless score _got tests = _expected tests run tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"memory[84]: ","bold":true,"color":"dark_green"},{"text":"expected ","bold":true,"color":"gold"},{"score":{"name":"_expected","objective":"tests"},"bold":true,"color":"red"},{"text":" got ","bold":true,"color":"gold"},{"score":{"name":"_got","objective":"tests"},"bold":true,"color":"red"}]
 execute if score fsw tests matches 1 run tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"Test fsw passed","bold":true,"color":"green"}]

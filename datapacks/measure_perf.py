@@ -111,10 +111,10 @@ def extract_chat(msg_str):
 
 def parse_time_to_us(s):
     """Parse a time string like '7.533188ms' or '51.839μs' to float microseconds."""
-    s = s.strip()
+    s = s.strip().replace("μs", "us")
     if s.endswith("ms"):
         return float(s[:-2]) * 1000.0
-    elif s.endswith("μs") or s.endswith("µs"):
+    elif s.endswith("us"):
         return float(s[:-2])
     elif s.endswith("ns"):
         return float(s[:-2]) / 1000.0
