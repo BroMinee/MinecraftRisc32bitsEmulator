@@ -13,5 +13,8 @@ execute if data storage computer:cpu {_mem_addr: 268305152} run return run execu
 # Compute word-aligned address and read word from RAM
 function computer:memory/__internal/compute_addr
 
+# If the cell holds only float_value (FSW), rebuild the int bits.
+function computer:memory/__internal/maybe_materialize with storage computer:cpu
+
 # result = _mem_word
 data modify storage computer:alu result set from storage computer:cpu _mem_word

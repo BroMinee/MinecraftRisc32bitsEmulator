@@ -4,14 +4,12 @@
 # Update: RAM at _mem_addr (or screen MMIO)
 
 scoreboard players add write stats 1
-# Save value before compute_addr clobbers alu
-data modify storage computer:cpu _mem_val set from storage computer:alu a
 
-# Compute word-aligned address
-function computer:memory/__internal/compute_addr
+# _mem_word = value to write
+data modify storage computer:cpu _mem_word set from storage computer:alu a
 
-# _mem_word = saved value (overwrite the old word read by compute_addr)
-data modify storage computer:cpu _mem_word set from storage computer:cpu _mem_val
+# A full-word write overwrites the cell, so no read and no materialization is needed.
+data modify storage computer:cpu _mem_word_addr set compute default integer computer:memory/word_addr
 
 # Check MMIO ranges
 execute store result score _addr alu run data get storage computer:cpu _mem_word_addr

@@ -25,6 +25,13 @@ program_bytes = parse_hexdump(lines)
 FUNC_DIR = os.path.join("Computer", "data", "computer", "function")
 MAX_CYCLE = 500000
 
+# Opt-out of the per-word float precompute to shrink program_load.mcfunction
+# by 2 when the program does not use floats. Set SKIP_FLOAT_PRECOMPUTE=1
+# in the environment to enable.
+skip_float = os.environ.get("SKIP_FLOAT_PRECOMPUTE", "").lower() in ("1", "true", "yes", "on")
+if skip_float:
+    print("SKIP_FLOAT_PRECOMPUTE=1: omitting float_value precompute")
+
 # Generate program_load.mcfunction using storage-based RAM
 with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
     for addr in range(0, len(program_bytes), 4):
@@ -36,9 +43,10 @@ with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
             continue  # skip zero words (uninitialized memory)
         signed_word = hex_to_signed32(word)
         f.write(f"data modify storage computer:ram_{addr} value set value {signed_word}\n")
-        float_val = struct.unpack('<f', struct.pack('<I', word))[0]
-        if math.isfinite(float_val):
-            f.write(f"data modify storage computer:ram_{addr} float_value set value {float_val}f\n")
+        if not skip_float:
+            float_val = struct.unpack('<f', struct.pack('<I', word))[0]
+            if math.isfinite(float_val):
+                f.write(f"data modify storage computer:ram_{addr} float_value set value {float_val}f\n")
     f.write(f"function computer:reset\n")
 
 with open(os.path.join(FUNC_DIR, "program_run_until_end.mcfunction"), 'w') as f:
