@@ -248,6 +248,7 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
                         word |= program_bytes[addr + i] << (i * 8)
                 signed_word = hex_to_signed32(word)
                 f_out.write(f"data modify storage computer:ram_{addr} value set value {signed_word}\n")
+                f_out.write(f"data remove storage computer:ram_{addr} float_value\n")
             f_out.write('function computer:reset\n')
 
         # _run: execute N cycles

@@ -1,7 +1,13 @@
 data modify storage computer:ram_0 value set value 4194451
+data remove storage computer:ram_0 float_value
 data modify storage computer:ram_4 value set value 275
+data remove storage computer:ram_4 float_value
 data modify storage computer:ram_8 value set value 2135139
+data remove storage computer:ram_8 float_value
 data modify storage computer:ram_12 value set value 19
+data remove storage computer:ram_12 float_value
 data modify storage computer:ram_16 value set value 1114387
+data remove storage computer:ram_16 float_value
 data modify storage computer:ram_20 value set value -31416605
+data remove storage computer:ram_20 float_value
 function computer:reset
