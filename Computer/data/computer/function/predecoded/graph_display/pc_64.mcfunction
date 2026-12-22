@@ -1,0 +1,9 @@
+# fsw f18, 628(x2)
+data modify storage computer:alu a set from storage computer:cpu x2
+data modify storage computer:alu b set value 628
+function computer:alu/int/add
+data modify storage computer:cpu _mem_addr set from storage computer:alu result
+data modify storage computer:cpu rs2_val set from storage computer:cpu f18
+function computer:instruction/fsw
+data modify storage computer:cpu pc set value 68
+return 1

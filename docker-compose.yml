@@ -2,11 +2,14 @@ services:
   riscv:
     image: ghcr.io/brominee/minecraftrisc32bitsemulator:latest
     container_name: riscv-toolchain
+    # Run as the host user so the generated files are not owned by root
+    user: "${UID:-1000}:${GID:-100}"
     volumes:
       - .:/workspace
     working_dir: /workspace
 
     environment:
-      - PROG=${PROG:-main}
+      - PROG=${PROG:?set PROG to a folder of Computer/data/computer/function/program/}
       - SKIP_FLOAT_PRECOMPUTE=${SKIP_FLOAT_PRECOMPUTE:-}
-    entrypoint: ["bash", "-c", "make -C /workspace/programs PROG=$PROG && python3 /workspace/generate_program_mcfunction.py"]
+      - NO_PREDECODE=${NO_PREDECODE:-}
+    entrypoint: ["bash", "-c", "make -C /workspace/sdk PROG=$$PROG && python3 /workspace/generate_program_mcfunction.py $$PROG"]

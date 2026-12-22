@@ -1,0 +1,7 @@
+# lw x10, 0(x31)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x31
+function computer:instruction/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x10 set from storage computer:alu result
+data modify storage computer:cpu pc set value 280
+return 1

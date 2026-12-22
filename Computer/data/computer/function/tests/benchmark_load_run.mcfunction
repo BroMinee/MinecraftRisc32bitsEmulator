@@ -85,4 +85,8 @@ data modify storage computer:ram_332 value set value 1073741824
 data modify storage computer:ram_336 value set value 1065353216
 data modify storage computer:ram_340 value set value 1056964608
 function computer:reset
-execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..500000 run function computer:program_run_until_end
+data modify storage computer:cpu predecoded_prog set value "benchmark"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 328
+scoreboard players set predecoded alu 1
+execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..500000 run function computer:cycle/run_until_end
