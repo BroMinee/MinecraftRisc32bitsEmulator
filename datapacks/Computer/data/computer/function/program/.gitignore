@@ -1,0 +1,5 @@
+*.o
+program.elf
+program.bin
+program.lst
+output_dump.txt
