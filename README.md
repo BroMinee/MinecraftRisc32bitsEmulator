@@ -28,9 +28,9 @@ Why not
 
 ## Editing the Code
 
-Edit `./datapacks/programs/main.c` to write your program.
+Each program is a folder of `./datapacks/Computer/data/computer/function/program/<name>/` holding its `.c` / `.s` sources (e.g. `mandelbrot/main.c`, `llama2/llama2.c`). To add a program, create a new folder there.
 
-Utility functions are available in `./datapacks/programs/lib/`:
+Utility functions are available in `./datapacks/sdk/lib/` (include them as `"lib/stdio.h"`):
 - `lib/stdio.h` / `lib/stdio.c` exposes `my_printf`, `my_stdin`, `my_atoi`, `my_itoa`
 - `lib/display.h` / `lib/display.c` exposes `init_display`, `close_display`, `write_pixel`, `draw_char`, `draw_string`, `flush_display`
 
@@ -48,17 +48,14 @@ Run the following command from the `datapacks/` directory:
 
 ```bash
 cd datapacks
-docker compose up
+PROG=mandelbrot docker compose up
 ```
 
-This runs inside the Docker container:
+This runs inside the Docker container (`sdk/Makefile`, then `generate_program_mcfunction.py <name>`):
 
-1. **Compiles** all source files (`main.c`, `lib/stdio.c`, `lib/display.c`) using `riscv32-unknown-linux-gnu-gcc` with `-march=rv32imf -mabi=ilp32f -O3`.
-2. **Links** the object files into `main.elf` at address `0x0000`.
-3. **Generates** `main.s` (disassembly of the final ELF), `main` (raw binary), and `output_dump.txt` (hexdump).
-4. **Converts** the hexdump into Minecraft functions via `generate_program_mcfunction.py`, including the [pre-decoded instructions](#pre-decoded-instructions-fast-path) of the `.text` section.
-
-All build artifacts are produced in `datapacks/programs/`.
+1. **Compiles** the sources of `program/<name>/` with `riscv32-unknown-linux-gnu-gcc -march=rv32imf -mabi=ilp32f -O3`, and links them at address `0x0000` with the SDK lib (`sdk/lib/libsdk.a`, only the functions the program does not define itself).
+2. **Generates** `program.elf`, `program.lst` (disassembly), `program.bin` and `output_dump.txt` next to the sources.
+3. **Converts** the hexdump into `computer:program/<name>/load` and `run`, plus the [pre-decoded instructions](#pre-decoded-instructions-fast-path) of the `.text` section in `computer:predecoded/<name>/`.
 
 # How to Load the Program in Minecraft
 
@@ -66,18 +63,21 @@ Run the following commands in Minecraft:
 
 ```mcfunction
 /reload
-/function computer:program_load
+/function computer:program/<name>/load
 ```
 
 # How to Run the Program in Minecraft
 
 ## Run Until Completion
 
-To execute the program until it finishes and then display the screen, run:
+To execute the program until it finishes (or 500000 cycles), run:
 
 ```mcfunction
-/function computer:program_run_until_end
+/function computer:cycle/run_until_end
 ```
+
+Note:
+`computer:program/<name>/run` does `load` + `computer:cycle/run_until_end`.
 
 ## Run step by step
 
