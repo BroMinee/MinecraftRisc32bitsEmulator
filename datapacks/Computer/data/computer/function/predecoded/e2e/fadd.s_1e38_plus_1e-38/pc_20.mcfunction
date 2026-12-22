@@ -1,0 +1,4 @@
+# lui x3, 1065353216
+data modify storage computer:cpu x3 set value 1065353216
+data modify storage computer:cpu pc set value 24
+return 1

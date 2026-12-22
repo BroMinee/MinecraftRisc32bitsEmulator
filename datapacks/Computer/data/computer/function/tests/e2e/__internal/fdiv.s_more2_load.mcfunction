@@ -83,3 +83,7 @@ data remove storage computer:ram_160 float_value
 data modify storage computer:ram_164 value set value 403733203
 data remove storage computer:ram_164 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fdiv.s_more2"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 168
+scoreboard players set predecoded alu 1

@@ -57,3 +57,7 @@ data remove storage computer:ram_108 float_value
 data modify storage computer:ram_112 value set value 29179443
 data remove storage computer:ram_112 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/sltu"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 116
+scoreboard players set predecoded alu 1

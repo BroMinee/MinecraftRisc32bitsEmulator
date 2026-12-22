@@ -129,3 +129,7 @@ data remove storage computer:ram_252 float_value
 data modify storage computer:ram_256 value set value 271677651
 data remove storage computer:ram_256 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fmul.s_more"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 260
+scoreboard players set predecoded alu 1

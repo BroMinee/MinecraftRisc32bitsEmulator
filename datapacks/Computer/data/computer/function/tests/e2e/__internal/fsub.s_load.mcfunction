@@ -203,3 +203,7 @@ data remove storage computer:ram_400 float_value
 data modify storage computer:ram_404 value set value 134279635
 data remove storage computer:ram_404 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fsub.s"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 408
+scoreboard players set predecoded alu 1

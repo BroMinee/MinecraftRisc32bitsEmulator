@@ -2,6 +2,8 @@ import math
 import os
 import struct
 
+import predecode
+
 
 def hex_to_signed32(val):
     """Convert unsigned 32-bit int to signed 32-bit int (for Minecraft storage)."""
@@ -32,6 +34,22 @@ skip_float = os.environ.get("SKIP_FLOAT_PRECOMPUTE", "").lower() in ("1", "true"
 if skip_float:
     print("SKIP_FLOAT_PRECOMPUTE=1: omitting float_value precompute")
 
+# Pre-decoded instructions. Set NO_PREDECODE=1 to disable it.
+PREDECODED_PROG = "main"
+ELF_PATH = os.path.join("programs", "main.elf")
+use_predecode = os.environ.get("NO_PREDECODE", "").lower() not in ("1", "true", "yes", "on")
+if use_predecode:
+    text = predecode.elf_section(ELF_PATH, ".text")
+    if text is None:
+        raise Exception(f"No .text section in {ELF_PATH}")
+    text_addr, text_size = text
+    written, total = predecode.write_predecoded(
+        PREDECODED_PROG, predecode.words_from_bytes(program_bytes, text_addr, text_addr + text_size))
+    print(f"predecode: {written}/{total} instructions of .text pre-decoded into computer:predecoded/{PREDECODED_PROG}/")
+else:
+    predecode.clear_predecoded(PREDECODED_PROG)
+    print("NO_PREDECODE=1: predecoded code disabled")
+
 # Generate program_load.mcfunction using storage-based RAM
 with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
     for addr in range(0, len(program_bytes), 4):
@@ -48,6 +66,9 @@ with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
             if math.isfinite(float_val):
                 f.write(f"data modify storage computer:ram_{addr} float_value set value {float_val}f\n")
     f.write(f"function computer:reset\n")
+    if use_predecode:
+        for cmd in predecode.enable_commands(PREDECODED_PROG, text_addr, text_addr + text_size):
+            f.write(cmd + "\n")
 
 with open(os.path.join(FUNC_DIR, "program_run_until_end.mcfunction"), 'w') as f:
     f.write(f"execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..{MAX_CYCLE} run function computer:cycle/do_cycle\n")

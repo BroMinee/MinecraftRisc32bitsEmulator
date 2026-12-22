@@ -109,3 +109,7 @@ data remove storage computer:ram_212 float_value
 data modify storage computer:ram_216 value set value 672143699
 data remove storage computer:ram_216 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fmax.s"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 220
+scoreboard players set predecoded alu 1

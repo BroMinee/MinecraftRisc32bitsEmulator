@@ -2,6 +2,8 @@ import re
 import os
 import struct
 
+import predecode
+
 
 DATAPACK_DIR = "./Computer/data"
 
@@ -171,6 +173,10 @@ INTERNAL_DIR = os.path.join(OUTPUT_DIR, "__internal")
 PUBLIC_DIR = OUTPUT_DIR
 
 os.makedirs(INTERNAL_DIR, exist_ok=True)
+
+USE_PREDECODE = os.environ.get("NO_PREDECODE", "").lower() == "0"
+predecode.clear_predecoded("e2e")
+predecoded_written = predecoded_total = 0
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 files = sorted(
@@ -186,6 +192,8 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
     f_testsuite.write("scoreboard players set successed tests 0\n")
     f_testsuite.write("scoreboard players set total tests 0\n")
     f_testsuite.write("data modify storage computer:test failed set value []\n")
+    f_testsuite.write("scoreboard players set pc_predecoded_hit_total tests 0\n")
+    f_testsuite.write("scoreboard players set pc_predecoded_miss_total tests 0\n")
 
     skipped = 0
     generated = 0
@@ -256,6 +264,13 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
                 f_out.write(f"data modify storage computer:ram_{addr} value set value {signed_word}\n")
                 f_out.write(f"data remove storage computer:ram_{addr} float_value\n")
             f_out.write('function computer:reset\n')
+            if USE_PREDECODE:
+                prog_id = f"e2e/{test_name}"
+                written, total = predecode.write_predecoded(prog_id, predecode.words_from_bytes(program_bytes))
+                predecoded_written += written
+                predecoded_total += total
+                for cmd in predecode.enable_commands(prog_id, 0, len(program_bytes)):
+                    f_out.write(cmd + "\n")
 
         # _run: execute N cycles
         with open(os.path.join(INTERNAL_DIR, f"{test_name}_run.mcfunction"), "w", encoding="utf-8",) as f_out:
@@ -266,6 +281,8 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
         with open(os.path.join(INTERNAL_DIR, f"{test_name}_test.mcfunction"), "w", encoding="utf-8") as f_out:
             f_out.write(f'scoreboard players set {test_name} tests 1\n')
             f_out.write('scoreboard players add total tests 1\n')
+            f_out.write('scoreboard players operation pc_predecoded_hit_total tests += pc_predecoded_hit alu\n')
+            f_out.write('scoreboard players operation pc_predecoded_miss_total tests += pc_predecoded_miss alu\n')
 
             # Check PC
             signed_pc, cmd = test_register(test_name, "pc", meta_data["pc"])
@@ -304,7 +321,12 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
         f_testsuite.write(f"function computer:tests/e2e/{test_name}\n")
 
     f_testsuite.write('tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"Number of fails","bold":true,"color":"gold"},{"text":" (","bold":true,"color":"gold"},{"score":{"name":"failed","objective":"tests"},"bold":true,"color":"red"},{"text":" out of ","bold":true,"color":"green"},{"score":{"name":"total","objective":"tests"},"bold":true,"color":"gold"},{"text":" tests","bold":true,"color":"green"},{"text":")","bold":true,"color":"gold"}' + (f',{{"text":" ({skipped} skipped)","bold":true,"color":"gray"}}' if skipped > 0 else '') + ']\n')
+    f_testsuite.write('tellraw @a [{"text":"[PREDECODE] - ","bold":true,"color":"blue"},{"text":"pc_predecoded_hit: ","color":"gold"},{"score":{"name":"pc_predecoded_hit_total","objective":"tests"},"color":"green"},{"text":", pc_predecoded_miss: ","color":"gold"},{"score":{"name":"pc_predecoded_miss_total","objective":"tests"},"color":"yellow"}]\n')
     f_testsuite.write('execute if data storage computer:test failed[0] run function computer:tests/e2e/show_failed_tests\n')
     f_testsuite.write('scoreboard players operation debug stats = hasDebugTests tests\n')
 
 print(f"Generated {generated} tests, skipped {skipped} (not implemented)")
+if USE_PREDECODE:
+    print(f"predecode: {predecoded_written}/{predecoded_total} words pre-decoded into computer:predecoded/e2e/")
+else:
+    print("NO_PREDECODE=1: predecoded code disabled")

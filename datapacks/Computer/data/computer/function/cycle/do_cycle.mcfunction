@@ -13,14 +13,10 @@ function computer:cycle/input/write_keys_to_memory
 # cycleCount = SafeAdderInt.add(cycleCount, 1);
 scoreboard players add cycle stats 1
 
-# int instr = mem.readWord(pc);
-function computer:cycle/fetch with storage computer:cpu
-data modify storage computer:cpu instr set from storage computer:alu result
+# Fast path: pre-decoded function computer:predecoded/<predecoded_prog>/pc_<pc>.
+scoreboard players set _hit alu 0
+execute if score predecoded alu matches 1 store success score _hit alu run function computer:cycle/run_predecoded with storage computer:cpu
+execute if score _hit alu matches 1 run return run scoreboard players add pc_predecoded_hit alu 1
 
-# int opcode = SafeAdderInt.maskLowBits(instr, 7);
-#!jvmtimer start _opcode_decode
-data modify storage computer:cpu opcode set compute default integer computer:cpu/opcode
-#!jvmtimer end _opcode_decode
-
-# Decode + Execute
-function computer:cycle/execute_opcode
+# Slow path: fetch + decode + dispatch
+function computer:cycle/slow_path

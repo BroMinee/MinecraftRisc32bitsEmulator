@@ -1,0 +1,6 @@
+# fcvt.s.w f28, x1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+function computer:instruction/fcvt.s.w
+data modify storage computer:cpu f28 set from storage computer:alu result
+data modify storage computer:cpu pc set value 32
+return 1

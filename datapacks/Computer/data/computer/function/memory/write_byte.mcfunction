@@ -10,6 +10,9 @@ data modify storage computer:cpu _mem_val set from storage computer:alu a
 # Compute word-aligned address, byte offset, shift, read existing word
 function computer:memory/__internal/compute_addr
 
+# Store into pre-decoded code: its predecoded functions would be stale, so fall back to the slow path
+execute if score predecoded alu matches 1 run function computer:memory/__internal/check_code_write
+
 # SB is read-modify-write. If the cell holds only float_value (FSW), rebuild the int bits.
 function computer:memory/__internal/maybe_materialize with storage computer:cpu
 

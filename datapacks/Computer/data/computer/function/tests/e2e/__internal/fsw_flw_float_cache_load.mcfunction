@@ -11,3 +11,7 @@ data remove storage computer:ram_16 float_value
 data modify storage computer:ram_20 value set value 73863
 data remove storage computer:ram_20 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fsw_flw_float_cache"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 24
+scoreboard players set predecoded alu 1

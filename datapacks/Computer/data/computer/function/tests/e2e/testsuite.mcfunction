@@ -4,6 +4,8 @@ scoreboard players set failed tests 0
 scoreboard players set successed tests 0
 scoreboard players set total tests 0
 data modify storage computer:test failed set value []
+scoreboard players set pc_predecoded_hit_total tests 0
+scoreboard players set pc_predecoded_miss_total tests 0
 # add
 function computer:tests/e2e/add
 # addi
@@ -423,5 +425,6 @@ function computer:tests/e2e/xor
 # xori
 function computer:tests/e2e/xori
 tellraw @a [{"text":"[TEST] - ","bold":true,"color":"blue"},{"text":"Number of fails","bold":true,"color":"gold"},{"text":" (","bold":true,"color":"gold"},{"score":{"name":"failed","objective":"tests"},"bold":true,"color":"red"},{"text":" out of ","bold":true,"color":"green"},{"score":{"name":"total","objective":"tests"},"bold":true,"color":"gold"},{"text":" tests","bold":true,"color":"green"},{"text":")","bold":true,"color":"gold"}]
+tellraw @a [{"text":"[PREDECODE] - ","bold":true,"color":"blue"},{"text":"pc_predecoded_hit: ","color":"gold"},{"score":{"name":"pc_predecoded_hit_total","objective":"tests"},"color":"green"},{"text":", pc_predecoded_miss: ","color":"gold"},{"score":{"name":"pc_predecoded_miss_total","objective":"tests"},"color":"yellow"}]
 execute if data storage computer:test failed[0] run function computer:tests/e2e/show_failed_tests
 scoreboard players operation debug stats = hasDebugTests tests
