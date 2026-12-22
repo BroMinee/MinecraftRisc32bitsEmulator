@@ -1,2 +1,0 @@
-execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..5000 run function computer:cycle/do_cycle
-execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..5000 run function computer:program/fibo_c_47/fibo_c_47_run_until_end

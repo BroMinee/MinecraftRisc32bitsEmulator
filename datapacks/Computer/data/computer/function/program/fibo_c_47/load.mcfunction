@@ -1,0 +1,57 @@
+data modify storage computer:ram_0 value set value 1299
+data modify storage computer:ram_0 float_value set value 1.8202867051579374e-42f
+data modify storage computer:ram_4 value set value 32871
+data modify storage computer:ram_4 float_value set value 4.606208182082106e-41f
+data modify storage computer:ram_8 value set value 1050515
+data modify storage computer:ram_8 float_value set value 1.4720850562501852e-39f
+data modify storage computer:ram_12 value set value 329235
+data modify storage computer:ram_12 float_value set value 4.6135649990198115e-40f
+data modify storage computer:ram_16 value set value 44561507
+data modify storage computer:ram_16 float_value set value 2.4678715670732937e-37f
+data modify storage computer:ram_20 value set value 492819
+data modify storage computer:ram_20 float_value set value 6.90586507890092e-40f
+data modify storage computer:ram_24 value set value 1811
+data modify storage computer:ram_24 float_value set value 2.5377515188922437e-42f
+data modify storage computer:ram_28 value set value 2099091
+data modify storage computer:ram_28 float_value set value 2.9414529947780446e-39f
+data modify storage computer:ram_32 value set value 329363
+data modify storage computer:ram_32 float_value set value 4.615358661054147e-40f
+data modify storage computer:ram_36 value set value 1542035
+data modify storage computer:ram_36 float_value set value 2.1608512774351193e-39f
+data modify storage computer:ram_40 value set value 15009075
+data modify storage computer:ram_40 float_value set value 2.1032193748436004e-38f
+data modify storage computer:ram_44 value set value 427795
+data modify storage computer:ram_44 float_value set value 5.994684765458351e-40f
+data modify storage computer:ram_48 value set value -17401629
+data modify storage computer:ram_48 float_value set value -1.6380888334654676e+38f
+data modify storage computer:ram_52 value set value 32871
+data modify storage computer:ram_52 float_value set value 4.606208182082106e-41f
+data modify storage computer:ram_56 value set value 32871
+data modify storage computer:ram_56 float_value set value 4.606208182082106e-41f
+data modify storage computer:ram_60 value set value 16
+data modify storage computer:ram_60 float_value set value 2.2420775429197073e-44f
+data modify storage computer:ram_68 value set value 5405187
+data modify storage computer:ram_68 float_value set value 7.574280242488465e-39f
+data modify storage computer:ram_72 value set value 16874497
+data modify storage computer:ram_72 float_value set value 2.3782526448261715e-38f
+data modify storage computer:ram_76 value set value 134171
+data modify storage computer:ram_76 float_value set value 1.8801361625692503e-40f
+data modify storage computer:ram_80 value set value 16
+data modify storage computer:ram_80 float_value set value 2.2420775429197073e-44f
+data modify storage computer:ram_84 value set value 24
+data modify storage computer:ram_84 float_value set value 3.363116314379561e-44f
+data modify storage computer:ram_88 value set value -88
+data modify storage computer:ram_92 value set value 8
+data modify storage computer:ram_92 float_value set value 1.1210387714598537e-44f
+data modify storage computer:ram_100 value set value 16
+data modify storage computer:ram_100 float_value set value 2.2420775429197073e-44f
+data modify storage computer:ram_104 value set value 44
+data modify storage computer:ram_104 float_value set value 6.165713243029195e-44f
+data modify storage computer:ram_108 value set value -100
+data modify storage computer:ram_112 value set value 52
+data modify storage computer:ram_112 float_value set value 7.286752014489049e-44f
+function computer:reset
+data modify storage computer:cpu predecoded_prog set value "fibo_c_47"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 60
+scoreboard players set predecoded alu 1

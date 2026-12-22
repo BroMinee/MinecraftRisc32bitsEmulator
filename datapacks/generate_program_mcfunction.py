@@ -1,6 +1,7 @@
 import math
 import os
 import struct
+import sys
 
 import predecode
 
@@ -19,15 +20,20 @@ def parse_hexdump(lines):
     return [int(program[i:i+2], 16) for i in range(0, len(program), 2)]
 
 
-with open(os.path.join("programs", "output_dump.txt"), 'r') as f:
+FUNC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Computer", "data", "computer", "function")
+
+if len(sys.argv) != 2:
+    sys.exit(f"usage: {sys.argv[0]} <program name> (one of: {', '.join(sorted(os.listdir(os.path.join(FUNC_DIR, 'program'))))})")
+PROG = sys.argv[1]
+PROG_DIR = os.path.join(FUNC_DIR, "program", PROG)
+PROG_FN = f"computer:program/{PROG}"
+
+with open(os.path.join(PROG_DIR, "output_dump.txt"), 'r') as f:
     lines = f.readlines()
 
 program_bytes = parse_hexdump(lines)
 
-FUNC_DIR = os.path.join("Computer", "data", "computer", "function")
-MAX_CYCLE = 500000
-
-# Opt-out of the per-word float precompute to shrink program_load.mcfunction
+# Opt-out of the per-word float precompute to shrink load.mcfunction
 # by 2 when the program does not use floats. Set SKIP_FLOAT_PRECOMPUTE=1
 # in the environment to enable.
 skip_float = os.environ.get("SKIP_FLOAT_PRECOMPUTE", "").lower() in ("1", "true", "yes", "on")
@@ -35,8 +41,8 @@ if skip_float:
     print("SKIP_FLOAT_PRECOMPUTE=1: omitting float_value precompute")
 
 # Pre-decoded instructions. Set NO_PREDECODE=1 to disable it.
-PREDECODED_PROG = "main"
-ELF_PATH = os.path.join("programs", "main.elf")
+PREDECODED_PROG = PROG
+ELF_PATH = os.path.join(PROG_DIR, "program.elf")
 use_predecode = os.environ.get("NO_PREDECODE", "").lower() not in ("1", "true", "yes", "on")
 if use_predecode:
     text = predecode.elf_section(ELF_PATH, ".text")
@@ -50,8 +56,8 @@ else:
     predecode.clear_predecoded(PREDECODED_PROG)
     print("NO_PREDECODE=1: predecoded code disabled")
 
-# Generate program_load.mcfunction using storage-based RAM
-with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
+# Generate load.mcfunction using storage-based RAM
+with open(os.path.join(PROG_DIR, "load.mcfunction"), 'w') as f:
     for addr in range(0, len(program_bytes), 4):
         word = 0
         for i in range(4):
@@ -70,17 +76,16 @@ with open(os.path.join(FUNC_DIR, "program_load.mcfunction"), 'w') as f:
         for cmd in predecode.enable_commands(PREDECODED_PROG, text_addr, text_addr + text_size):
             f.write(cmd + "\n")
 
-with open(os.path.join(FUNC_DIR, "program_run_until_end.mcfunction"), 'w') as f:
-    f.write(f"execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..{MAX_CYCLE} run function computer:cycle/do_cycle\n")
-    f.write(f"execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..{MAX_CYCLE} run function computer:program_run_until_end\n")
+if os.path.exists(os.path.join(PROG_DIR, "run_until_end.mcfunction")):
+    os.remove(os.path.join(PROG_DIR, "run_until_end.mcfunction"))
 
-with open(os.path.join(FUNC_DIR, "program_run.mcfunction"), 'w') as f:
+with open(os.path.join(PROG_DIR, "run.mcfunction"), 'w') as f:
     f.write(f"# load\n")
-    f.write(f"function computer:program_load\n\n")
+    f.write(f"function {PROG_FN}/load\n\n")
     f.write(f"# run\n")
-    f.write(f"function computer:program_run_until_end\n\n")
+    f.write(f"function computer:cycle/run_until_end\n\n")
     f.write(f"# end\n")
     f.write('execute if score error stats matches 1 run function computer:debug/print_error {"message": \'{"text":"Program has been stopped","color":"red"}\'}\n')
     f.write('execute if score done stats matches 1 run function computer:debug/print_log {"message": \'{"text":"Program has been completed","bold":true,"color":"green"}\'}\n')
 
-print("Done")
+print(f"Done: {PROG_FN}/load, run")
