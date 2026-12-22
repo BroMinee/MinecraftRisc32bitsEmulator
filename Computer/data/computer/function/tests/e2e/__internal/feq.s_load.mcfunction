@@ -103,3 +103,7 @@ data remove storage computer:ram_200 float_value
 data modify storage computer:ram_204 value set value -1609552941
 data remove storage computer:ram_204 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/feq.s"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 208
+scoreboard players set predecoded alu 1

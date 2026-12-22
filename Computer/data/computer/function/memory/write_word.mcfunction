@@ -11,6 +11,9 @@ data modify storage computer:cpu _mem_word set from storage computer:alu a
 # A full-word write overwrites the cell, so no read and no materialization is needed.
 data modify storage computer:cpu _mem_word_addr set compute default integer computer:memory/word_addr
 
+# Store into pre-decoded code: its predecoded functions would be stale, so fall back to the slow path
+execute if score predecoded alu matches 1 run function computer:memory/__internal/check_code_write
+
 # Check MMIO ranges
 execute store result score _addr alu run data get storage computer:cpu _mem_word_addr
 

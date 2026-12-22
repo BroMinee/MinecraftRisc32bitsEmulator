@@ -17,3 +17,7 @@ data remove storage computer:ram_28 float_value
 data modify storage computer:ram_32 value set value -31421725
 data remove storage computer:ram_32 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/beq_forward_backward"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 36
+scoreboard players set predecoded alu 1

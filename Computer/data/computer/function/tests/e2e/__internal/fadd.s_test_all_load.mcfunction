@@ -187,3 +187,7 @@ data remove storage computer:ram_368 float_value
 data modify storage computer:ram_372 value set value 62419
 data remove storage computer:ram_372 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fadd.s_test_all"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 376
+scoreboard players set predecoded alu 1

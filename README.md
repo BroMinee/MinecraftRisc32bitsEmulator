@@ -56,7 +56,7 @@ This runs inside the Docker container:
 1. **Compiles** all source files (`main.c`, `lib/stdio.c`, `lib/display.c`) using `riscv32-unknown-linux-gnu-gcc` with `-march=rv32imf -mabi=ilp32f -O3`.
 2. **Links** the object files into `main.elf` at address `0x0000`.
 3. **Generates** `main.s` (disassembly of the final ELF), `main` (raw binary), and `output_dump.txt` (hexdump).
-4. **Converts** the hexdump into Minecraft functions via `generate_program_mcfunction.py`.
+4. **Converts** the hexdump into Minecraft functions via `generate_program_mcfunction.py`, including the [pre-decoded instructions](#pre-decoded-instructions-fast-path) of the `.text` section.
 
 All build artifacts are produced in `datapacks/programs/`.
 
@@ -369,6 +369,33 @@ The following table lists the supported and unsupported instructions.
 | ✅     | `fcvt.s.w`  |
 | ✅     | `fcvt.s.wu` |
 | ✅     | `fmv.w.x`   |
+
+# Pre-decoded Instructions (fast path)
+
+Decoding an instruction at runtime (opcode, registers and immediate extracted with shifts and masks, then a dispatch tree) costs more than many instructions themselves. Since the code does not change, `generate_program_mcfunction.py` decodes every instruction of the ELF `.text` section ahead of time with `predecode.py` and writes one function per PC:
+
+```mcfunction
+# computer:predecoded/main/pc_0
+# addi x2, x2, -896
+data modify storage computer:cpu rs1_val set from storage computer:cpu x2
+data modify storage computer:cpu imm set value -896
+function computer:instruction/addi
+data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu pc set value 4
+return 1
+```
+
+Registers, immediates and the next PC are hard-coded, so `cycle/do_cycle` runs a single macro call (`cycle/run_predecoded`) instead of fetch + decode + dispatch:
+
+* **Fast path:** `computer:predecoded/<predecoded_prog>/pc_<pc>` exists, it executes the instruction.
+* **Slow path:** no function for this PC (or the mode is off), `cycle/slow_path` runs the original fetch + decode + dispatch. With `debug` on, it logs `Slow path at PC=... opcode=...`.
+
+Every opcode is pre-decoded except `SYSTEM`.
+
+**Generation options** (environment variables of `generate_program_mcfunction.py` and `generate_test_suite.py`):
+
+* `NO_PREDECODE=1`: do not generate the pre-decoded functions (slow path only), useful to compare both paths.
+
 # Running the Test Suite in Minecraft
 
 Generate the test suite by running:
@@ -385,6 +412,8 @@ Then, in Minecraft, run:
 /function computer:tests/ut/testsuite
 /function computer:tests/e2e/testsuite
 ```
+
+Each e2e test gets its own pre-decoded functions (`computer:predecoded/e2e/<test>/`), so the suite runs on the fast path. The last line, `[PREDECODE] - pc_predecoded_hit: X, pc_predecoded_miss: Y`, shows how many cycles ran on the fast and slow path. Generate with `NO_PREDECODE=1 python3 generate_test_suite.py` to test the slow path only.
 
 # Additional Notes
 

@@ -31,3 +31,7 @@ data remove storage computer:ram_56 float_value
 data modify storage computer:ram_60 value set value 62163
 data remove storage computer:ram_60 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fadd.s_same_exponent"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 64
+scoreboard players set predecoded alu 1

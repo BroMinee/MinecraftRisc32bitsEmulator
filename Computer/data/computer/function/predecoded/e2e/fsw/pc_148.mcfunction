@@ -1,0 +1,6 @@
+# fsw f0, 0(x2)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
+data modify storage computer:cpu rs2_val set from storage computer:cpu f0
+function computer:instruction/fsw
+data modify storage computer:cpu pc set value 152
+return 1

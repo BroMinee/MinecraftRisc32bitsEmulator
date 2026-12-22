@@ -26,6 +26,11 @@ scoreboard players set done stats 0
 scoreboard players set screen_write stats 0
 scoreboard players set debug stats 0
 
+# Pre-decoded instructions: off until a program loader enables it (see predecode.py)
+scoreboard players set predecoded alu 0
+scoreboard players set pc_predecoded_hit alu 0
+scoreboard players set pc_predecoded_miss alu 0
+
 # Reset stdin control (0x0FFE_0600 = 268305920) to 0 = no stdin pending
 data modify storage computer:ram_268305920 value set value 0
 

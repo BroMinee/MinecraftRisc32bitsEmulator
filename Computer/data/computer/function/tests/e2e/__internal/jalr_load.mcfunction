@@ -15,3 +15,7 @@ data remove storage computer:ram_24 float_value
 data modify storage computer:ram_28 value set value 1081491
 data remove storage computer:ram_28 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/jalr"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 32
+scoreboard players set predecoded alu 1

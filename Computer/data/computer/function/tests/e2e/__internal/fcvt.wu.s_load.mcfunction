@@ -23,3 +23,7 @@ data remove storage computer:ram_40 float_value
 data modify storage computer:ram_44 value set value -1072660909
 data remove storage computer:ram_44 float_value
 function computer:reset
+data modify storage computer:cpu predecoded_prog set value "e2e/fcvt.wu.s"
+scoreboard players set code_start alu 0
+scoreboard players set code_end alu 48
+scoreboard players set predecoded alu 1
