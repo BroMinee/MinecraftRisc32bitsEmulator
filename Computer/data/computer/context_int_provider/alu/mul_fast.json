@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:storage",
+      "storage": "computer:cpu",
+      "path": "rs1_val"
+    },
+    {
+      "type": "minecraft:storage",
+      "storage": "computer:cpu",
+      "path": "rs2_val"
+    }
+  ]
+}
