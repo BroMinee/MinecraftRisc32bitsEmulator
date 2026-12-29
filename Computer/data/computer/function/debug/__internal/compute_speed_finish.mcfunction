@@ -40,3 +40,6 @@ scoreboard players operation _cycles_per_tick Time /= _20 Time
 tellraw @a [{"text":"[LOG] - ","bold":true,"color":"blue"},{"text":"Elapsed: ","color":"white","bold":false},{"score":{"name":"_elapsed","objective":"Time"},"color":"gold"},{"text": " seconds", "color": "white", "bold":false}]
 tellraw @a [{"text":"[LOG] - ","bold":true,"color":"blue"},{"text":"Cycles/s: ","color":"white","bold":false},{"score":{"name":"_cycles","objective":"Time"},"color":"gold"}]
 tellraw @a [{"text":"[LOG] - ","bold":true,"color":"blue"},{"text":"Cycles/tick: ","color":"white","bold":false},{"score":{"name":"_cycles_per_tick","objective":"Time"},"color":"gold"}]
+
+setblock 17 1 27 minecraft:repeating_command_block{Command:"/function computer:cycle/do_n_cycles",auto:0b}
+setblock 17 2 27 minecraft:lever[face=floor,facing=south,powered=false]
