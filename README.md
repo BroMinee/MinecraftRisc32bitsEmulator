@@ -52,6 +52,14 @@ Example programs are already in `program/`: `hello_world`, `mandelbrot`, `snake`
 
 Refer to [Documentation](#documentation) for more details.
 
+## Large programs: clean the RAM before reopening the world
+
+Each RAM word is an NBT storage (`computer:ram_<addr>`), saved with the world in `data/computer/command_storage.dat`. A large program like `llama2` fills hundreds of thousands of them, which makes this file huge.
+
+A `/reload` is fine. But reopening the world loads this whole file at once: the RAM usage of the game spikes and it crashes.
+
+**Before reopening the world, delete the `data/computer/` folder** (with the world closed). It only holds the state of the computer nbt storage: reload your program afterwards. The speed calibration (`_cycles_per_tick`) is a scoreboard and is kept.
+
 ## Documentation
 
 | Document | Content |
