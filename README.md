@@ -14,9 +14,22 @@ Programs are written in C or RISC-V assembly, cross-compiled with GCC, then conv
 ## Requirements
 
 * Minecraft `26.3`
-* Docker and Docker Compose (cross-compilation)
-* Python 3
+* To compile your own programs: Docker and Docker Compose, Python 3
 * **Optional**: GCC and SDL2 to debug your programs on your PC
+
+The example programs are already compiled: you only need Minecraft to run them.
+
+## Installation
+
+This repository is the `datapacks` folder of a world.
+
+1. Create a world: Creative, with cheats allowed. Then close it.
+2. Clone this repository as the `datapacks` folder of the world (it is empty in a new world):
+   ```bash
+   cd "<.minecraft>/saves/<world>"
+   git clone https://github.com/BroMinee/MinecraftRisc32bitsEmulator.git datapacks
+   ```
+3. Re-open the world.
 
 ## First launch: calibrate the speed
 
@@ -36,10 +49,9 @@ Run it before loading your program: the benchmark overwrites the program in memo
 
 ## Quick start
 
-1. Write a program in `datapacks/Computer/data/computer/function/program/<name>/` (e.g. `main.c`).
-2. Compile it:
+1. Write a program in `Computer/data/computer/function/program/<name>/` (e.g. `main.c`).
+2. Compile it, from the root of the repository:
    ```bash
-   cd datapacks
    PROG=<name> docker compose up
    ```
 3. Load and run it in Minecraft:
@@ -54,7 +66,7 @@ Refer to [Documentation](#documentation) for more details.
 
 ## Large programs: clean the RAM before reopening the world
 
-Each RAM word is an NBT storage (`computer:ram_<addr>`), saved with the world in `data/computer/command_storage.dat`. A large program like `llama2` fills hundreds of thousands of them, which makes this file huge.
+Each RAM word is an NBT storage (`computer:ram_<addr>`), saved in the world folder, in `data/computer/command_storage.dat`. A large program like `llama2` fills hundreds of thousands of them, which makes this file huge.
 
 A `/reload` is fine. But reopening the world loads this whole file at once: the RAM usage of the game spikes and it crashes.
 

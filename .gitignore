@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+tempCodeRunnerFile.py
+
+# Report written by measure_perf.py
+perf_report.md
+
+# Local CPU snapshots written by scripts/savestate.py
+Computer/data/computer/function/save_state/

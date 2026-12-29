@@ -4,13 +4,13 @@
 
 ## 1. Create a program
 
-A program is a folder of `datapacks/Computer/data/computer/function/program/<name>/` containing `.c` and/or `.s` files. Every source file of the folder is compiled.
+A program is a folder of `Computer/data/computer/function/program/<name>/` containing `.c` and/or `.s` files. Every source file of the folder is compiled.
 
 There is **no libc** (`-nostdlib`): use only the SDK below.
 
 ## 2. Use the SDK
 
-The SDK is in `datapacks/sdk/lib/`. Include its headers with the `lib/` prefix:
+The SDK is in `sdk/lib/`. Include its headers with the `lib/` prefix:
 
 ```c
 #include "lib/stdio.h"
@@ -54,7 +54,7 @@ Compile your program with your local GCC, SDL2 and the `-DLOCAL` flag: the SDK t
 
 ## 4. Compile for Minecraft
 
-From the `datapacks/` directory:
+From the root of the repository:
 
 ```bash
 PROG=<name> docker compose up

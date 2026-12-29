@@ -54,10 +54,10 @@ There are two suites:
 
 | Suite | Tests | Sources | Generator |
 | ----- | ----- | ------- | --------- |
-| `ut` | Unit tests of the ALU functions | `datapacks/tests_ut/` | `python3 generate_ut.py` |
-| `e2e` | One small program per instruction / case | `datapacks/tests_e2e/` | `python3 generate_test_suite.py` |
+| `ut` | Unit tests of the ALU functions | `tests_ut/` | `python3 generate_ut.py` |
+| `e2e` | One small program per instruction / case | `tests_e2e/` | `python3 generate_test_suite.py` |
 
-Generate them from the `datapacks/` directory, then run them in Minecraft:
+Generate them from the root of the repository, then run them in Minecraft:
 
 ```python
 /reload

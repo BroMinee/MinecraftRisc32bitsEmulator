@@ -34,7 +34,7 @@ pip install websockets
 
 ## Run commands from a terminal: `mc.py`
 
-From the `datapacks/` directory, with the world open:
+From the root of the repository, with the world open:
 
 | Command | Effect |
 | ------- | ------ |
@@ -65,7 +65,7 @@ Timers are kept across `/reload`: always reset them before a new measurement.
 
 ### 2. Generate the report
 
-From the `datapacks/` directory:
+From the root of the repository:
 
 ```bash
 python3 measure_perf.py
