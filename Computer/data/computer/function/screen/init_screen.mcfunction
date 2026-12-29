@@ -4112,3 +4112,6 @@ summon text_display 31.22 1.0 4.001 {UUID:[I;0,0,2,1748525704],transformation:{l
 summon text_display 31.72 1.0 4.001 {UUID:[I;0,0,2,1748525714],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.0f,2.0f]},text:{"text":"x", "bold": true}, text_opacity:4, background:-16777216,data:{px:61,py:63}}
 summon text_display 32.22 1.0 4.001 {UUID:[I;0,0,2,1748525718],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.0f,2.0f]},text:{"text":"x", "bold": true}, text_opacity:4, background:-16777216,data:{px:62,py:63}}
 summon text_display 32.72 1.0 4.001 {UUID:[I;0,0,2,1748525824],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[2.5f,2.0f,2.0f]},text:{"text":"x", "bold": true}, text_opacity:4, background:-16777216,data:{px:63,py:63}}
+
+function computer:screen/build_frame
+function computer:screen/build_floor

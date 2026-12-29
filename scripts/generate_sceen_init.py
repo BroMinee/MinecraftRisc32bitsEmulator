@@ -53,6 +53,8 @@ with open("../Computer/data/computer/function/screen/init_screen.mcfunction", 'w
                 f'text:{{"text":"x", "bold": true}}, text_opacity:4, background:-16777216,'
                 f'data:{{px:{x},py:{y}}}}}\n'
             )
+    f.write("\nfunction computer:screen/build_frame\n")
+    f.write("function computer:screen/build_floor\n")
 
 print("Done")
 print(f"Generated 4096 pixels with UUID-based addressing")

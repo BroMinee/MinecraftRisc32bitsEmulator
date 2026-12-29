@@ -112,7 +112,6 @@ data modify storage computer:cpu f31 set value 0.0f
 function computer:screen/init_screen
 function computer:cycle/stdout/init_ascii
 
-fill 0 0 3 33 0 32 minecraft:smooth_stone
 tp @a 17 1 30 facing 17.0 16 4
 
 # Reset mouse click flags
