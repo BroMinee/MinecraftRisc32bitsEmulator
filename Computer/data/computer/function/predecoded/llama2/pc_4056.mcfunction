@@ -1,0 +1,3 @@
+# jal x0, -756
+data modify storage computer:cpu pc set value 3300
+return 1

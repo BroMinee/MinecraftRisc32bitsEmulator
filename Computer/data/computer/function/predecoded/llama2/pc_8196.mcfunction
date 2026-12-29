@@ -1,0 +1,7 @@
+# add x26, x8, x22
+data modify storage computer:cpu rs1_val set from storage computer:cpu x8
+data modify storage computer:cpu rs2_val set from storage computer:cpu x22
+function computer:instruction/add
+data modify storage computer:cpu x26 set from storage computer:alu result
+data modify storage computer:cpu pc set value 8200
+return 1
