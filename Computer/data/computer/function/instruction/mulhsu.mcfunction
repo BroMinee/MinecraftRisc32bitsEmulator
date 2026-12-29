@@ -10,7 +10,7 @@
 
 function computer:debug/print_log {"message": {"text": "Running mulhsu", "color":"gold"}}
 
-data modify storage computer:alu a set from storage computer:cpu rs1_val
-data modify storage computer:alu b set from storage computer:cpu rs2_val
-function computer:alu/int/mulhsu
+execute store result score _b alu run data get storage computer:cpu rs2_val
+execute if score _b alu matches 0.. run return run data modify storage computer:alu result set compute default integer computer:alu/mulh_fast
+data modify storage computer:alu result set compute default integer computer:alu/mulhsu_neg
 
