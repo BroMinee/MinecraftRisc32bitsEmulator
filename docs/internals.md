@@ -1,0 +1,70 @@
+# Internals
+
+[← Back to README](../README.md)
+
+## Pre-decoded instructions (fast path)
+
+Decoding an instruction at runtime (extracting opcode, registers and immediate with shifts and masks, then a dispatch tree) costs more than executing most instructions. Since the opcode never changes, `generate_program_mcfunction.py` decodes every instruction of the ELF `.text` section ahead of time (with `predecode.py`) and writes one function per PC address:
+
+```python
+# computer:predecoded/main/pc_0
+# addi x2, x2, -896
+data modify storage computer:cpu rs1_val set from storage computer:cpu x2
+data modify storage computer:cpu imm set value -896
+function computer:instruction/addi
+data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu pc set value 4
+return 1
+```
+
+Registers, immediate and next PC are hard-coded, so `cycle/do_cycle` makes a single macro call (`cycle/run_predecoded`) instead of fetch + decode + dispatch:
+
+* **Fast path**: `computer:predecoded/<predecoded_prog>/pc_<pc>` exists, it executes the instruction.
+* **Slow path**: there is no function for this PC (or pre-decoding is off), `cycle/slow_path` runs the original fetch + decode + dispatch. With `debug` on, it logs `Slow path at PC=... opcode=...`.
+
+Set `NO_PREDECODE=1` when generating a program or the test suite to disable it (useful to compare both paths).
+
+## Float memory cache (`flw` hit / miss)
+
+Each RAM word is a storage `computer:ram_<addr>` holding the word as an int in `value`. Float registers hold native floats, so `flw` would have to convert the int bits into a float (`alu/float/int_bits_to_float`) on every load, which is expensive.
+
+To avoid it, a word can also hold `float_value`: the same 32 bits, already as a float.
+
+| Operation | `value` (int) | `float_value` (float) |
+| --------- | ------------- | --------------------- |
+| Program `load` | Set | Set, unless `SKIP_FLOAT_PRECOMPUTE=1` or the word is `NaN` / infinite |
+| `fsw` | Removed | Set |
+| `sw`, `sh`, `sb` | Set | Removed (set to `0.0f` if the word is `0`, such as calloc) |
+| `lw`, `lh`, `lb`... on a word with only `float_value` | Rebuilt from `float_value` | Removed |
+
+When `flw` reads a word:
+
+* **Hit**: `float_value` exists, it is returned as is. Counted in `flw_cache_hit`.
+* **Miss**: no `float_value`, the int bits are converted. Counted in `flw_cache_miss`.
+
+`fsw` is lazy the same way: it does not compute the int bits. They are only rebuilt (with `alu/float/float_to_raw_int_bits`) if an integer instruction reads the word later, counted in `int_load_from_float_cache`.
+
+Many misses mean floats are mostly read from words written by integer instructions; many `int_load_from_float_cache` mean floats are often read back as ints.
+
+The [random value and clock](hardware.md#random-value) have no cache: a `flw` on them always converts.
+
+## Test suite
+
+There are two suites:
+
+| Suite | Tests | Sources | Generator |
+| ----- | ----- | ------- | --------- |
+| `ut` | Unit tests of the ALU functions | `datapacks/tests_ut/` | `python3 generate_ut.py` |
+| `e2e` | One small program per instruction / case | `datapacks/tests_e2e/` | `python3 generate_test_suite.py` |
+
+Generate them from the `datapacks/` directory, then run them in Minecraft:
+
+```python
+/reload
+/function computer:tests/ut/testsuite
+/function computer:tests/e2e/testsuite
+```
+
+Each e2e test has its own pre-decoded functions (`computer:predecoded/e2e/<test>/`).
+
+The last line of the e2e suite, `[PREDECODE] - pc_predecoded_hit: X, pc_predecoded_miss: Y`, shows how many cycles ran on the fast and slow path. Generate with `NO_PREDECODE=1 python3 generate_test_suite.py` to test the slow path only.
