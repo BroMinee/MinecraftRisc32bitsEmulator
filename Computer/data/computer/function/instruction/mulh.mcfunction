@@ -10,7 +10,5 @@
 
 function computer:debug/print_log {"message": {"text": "Running mulh", "color":"gold"}}
 
-data modify storage computer:alu a set from storage computer:cpu rs1_val
-data modify storage computer:alu b set from storage computer:cpu rs2_val
-function computer:alu/int/mulh
+data modify storage computer:alu result set compute default integer computer:alu/mulh_fast
 
