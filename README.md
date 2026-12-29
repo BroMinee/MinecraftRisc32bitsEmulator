@@ -59,3 +59,4 @@ Refer to [Documentation](#documentation) for more details.
 | [Writing programs](docs/programming.md) | SDK, compilation, running a program in Minecraft |
 | [Hardware reference](docs/hardware.md) | Instruction set, memory map, display, peripherals |
 | [Internals](docs/internals.md) | Pre-decoded instructions (fast path), test suite |
+| [Debugging and profiling](docs/debugging.md) | Sniffer mod (optional): run commands from a terminal, profile and optimize your program from the emulator |
