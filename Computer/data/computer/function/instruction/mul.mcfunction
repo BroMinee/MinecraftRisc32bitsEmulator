@@ -11,7 +11,10 @@ function computer:debug/print_log {"message": {"text": "Running mul", "color":"g
 execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer computer:alu/mul_fast
 execute if score _ok alu matches 1 run return 0
 
-data modify storage computer:alu a set from storage computer:cpu rs1_val
-data modify storage computer:alu b set from storage computer:cpu rs2_val
-function computer:alu/int/mul
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer computer:alu/mul_wrap_try
+execute if score _ok alu matches 1 run return 0
+
+execute store result score _cs alu run compute default integer computer:alu/mul_wrap_cs
+execute if score _cs alu matches 0.. run return run data modify storage computer:alu result set compute default integer computer:alu/mul_wrap_pos
+data modify storage computer:alu result set compute default integer computer:alu/mul_wrap_neg
 
