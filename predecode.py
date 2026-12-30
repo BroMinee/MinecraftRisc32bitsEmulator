@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -89,8 +90,55 @@ def _op_imm(pc, word):
         name = "slli"
     else:  # funct3 == 5
         name = "srai" if funct7 >= 32 else "srli"
-    setup = [load_rs1, f"data modify storage computer:cpu shamt set value {shamt}"]
-    return f"{name} x{rd}, x{rs1}, {shamt}", _call(name, pc + 4, rd, setup)
+    asm = f"{name} x{rd}, x{rs1}, {shamt}"
+    if rd == 0:
+        return asm, [_pc(pc + 4)]
+    if shamt == 0:
+        return asm, [_xload(f"x{rd}", rs1), _pc(pc + 4)]
+    provider = _json(_SHIFT_PROVIDERS[name]({"type": "minecraft:storage", "storage": "computer:cpu", "path": f"x{rs1}"}, shamt))
+    return asm, [f"data modify storage computer:cpu x{rd} set compute default integer {provider}", _pc(pc + 4)]
+
+
+def _json(obj):
+    return json.dumps(obj, separators=(",", ":"))
+
+
+def _p_add(*inputs):
+    return {"type": "minecraft:add", "inputs": list(inputs)}
+
+
+def _p_mul(*inputs):
+    return {"type": "minecraft:mul", "inputs": list(inputs)}
+
+
+def _p_mod(left, right):
+    return {"type": "minecraft:floor_mod", "left": left, "right": right}
+
+
+def _p_div2k(x, k):
+    if k <= 30:
+        return {"type": "minecraft:floor_div", "left": x, "right": 1 << k}
+    return {"type": "minecraft:floor_div", "left": _p_div2k(x, 30), "right": 2}
+
+
+def _p_srai(x, k):
+    return _p_div2k(x, k)
+
+
+def _p_srli(x, k):
+    if k >= 2:
+        return _p_mod(_p_div2k(x, k), 1 << (32 - k))
+    return _p_add(_p_mod(_p_div2k(x, 1), 1 << 30), _p_mul(_p_div2k(x, 31), -(1 << 30)))
+
+
+def _p_slli(x, k):
+    if k == 31:
+        return _p_mul(_p_mod(x, 2), -(1 << 31))
+    m = 31 - k
+    return _p_add(_p_mul(_p_mod(x, 1 << m), 1 << k), _p_mul(_p_mod(_p_div2k(x, m), 2), -(1 << 31)))
+
+
+_SHIFT_PROVIDERS = {"slli": _p_slli, "srli": _p_srli, "srai": _p_srai}
 
 
 def _lui(pc, word):
