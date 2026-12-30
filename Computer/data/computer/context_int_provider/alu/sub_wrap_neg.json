@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:sub",
+  "left": {
+    "type": "minecraft:add",
+    "inputs": [
+      {
+        "type": "minecraft:storage",
+        "storage": "computer:alu",
+        "path": "a"
+      },
+      2147483647,
+      1
+    ]
+  },
+  "right": {
+    "type": "minecraft:add",
+    "inputs": [
+      {
+        "type": "minecraft:storage",
+        "storage": "computer:alu",
+        "path": "b"
+      },
+      -2147483648
+    ]
+  }
+}

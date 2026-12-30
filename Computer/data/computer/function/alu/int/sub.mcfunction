@@ -2,19 +2,7 @@
 # Outputs: computer:alu result
 # public static int sub(int a, int b) { return add(a, negate(b)); }
 
-# push new frame context
-function computer:alu/stack/push
-data modify storage computer:alu stack[-1].a set from storage computer:alu a
-data modify storage computer:alu stack[-1].b set from storage computer:alu b
-
-# negate(b)
-data modify storage computer:alu a set from storage computer:alu stack[-1].b
-function computer:alu/int/negate
-
-# add(a, negate(b))
-data modify storage computer:alu b set from storage computer:alu result
-data modify storage computer:alu a set from storage computer:alu stack[-1].a
-function computer:alu/int/add
-
-# pop frame
-function computer:alu/stack/pop
+# Fast path: plain a - b. The number provider fails (_ok = 0) only on int32 overflow.
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer computer:alu/sub_fast
+# Slow path (rare): wrap the result around 2^32
+execute if score _ok alu matches 0 run function computer:alu/int/sub_overflow
