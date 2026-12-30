@@ -68,7 +68,7 @@ All other addresses are RAM.
 
 ## Keyboard
 
-`0x0FFE_0100` holds the keys currently held by the player, updated every cycle:
+`0x0FFE_0100` holds the keys currently held by the player, updated every tick:
 
 | Bit | Mask | Key | SDK constant |
 | --- | ---- | --- | ------------ |
