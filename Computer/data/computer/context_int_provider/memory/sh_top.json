@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:add",
+          "inputs": [
+            {
+              "type": "minecraft:floor_mod",
+              "left": {
+                "type": "minecraft:add",
+                "inputs": [
+                  {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                      "type": "minecraft:storage",
+                      "storage": "computer:cpu",
+                      "path": "_mem_val"
+                    },
+                    "right": 65536
+                  },
+                  32768
+                ]
+              },
+              "right": 65536
+            },
+            -32768
+          ]
+        },
+        65536
+      ]
+    },
+    {
+      "type": "minecraft:floor_mod",
+      "left": {
+        "type": "minecraft:storage",
+        "storage": "computer:cpu",
+        "path": "_mem_word"
+      },
+      "right": 65536
+    }
+  ]
+}

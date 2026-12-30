@@ -12,6 +12,5 @@
 function computer:debug/print_log {"message": {"text": "Running lb", "color":"gold"}}
 
 function computer:memory/read_byte
-data modify storage computer:alu a set from storage computer:alu result
-function computer:alu/int/sign_extend_8
+data modify storage computer:alu result set compute default integer computer:alu/sign_extend_8_fast
 

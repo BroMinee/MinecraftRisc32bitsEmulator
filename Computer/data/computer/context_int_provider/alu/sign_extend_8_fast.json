@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:floor_mod",
+      "left": {
+        "type": "minecraft:add",
+        "inputs": [
+          {
+            "type": "minecraft:storage",
+            "storage": "computer:alu",
+            "path": "result"
+          },
+          128
+        ]
+      },
+      "right": 256
+    },
+    -128
+  ]
+}

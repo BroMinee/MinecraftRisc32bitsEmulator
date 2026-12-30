@@ -12,6 +12,5 @@
 function computer:debug/print_log {"message": {"text": "Running lh", "color":"gold"}}
 
 function computer:memory/read_half
-data modify storage computer:alu a set from storage computer:alu result
-function computer:alu/int/sign_extend_16
+data modify storage computer:alu result set compute default integer computer:alu/sign_extend_16_fast
 

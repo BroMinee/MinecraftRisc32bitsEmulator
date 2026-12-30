@@ -8,11 +8,8 @@
 
 function computer:debug/print_log {"message": {"text": "Running sll", "color":"gold"}}
 
-data modify storage computer:alu a set from storage computer:cpu rs2_val
-data modify storage computer:alu bits set value 5
-function computer:alu/int/mask_low_bits
-
-data modify storage computer:alu shift set from storage computer:alu result
-data modify storage computer:alu a set from storage computer:cpu rs1_val
-function computer:alu/int/shl
+execute store result score _shamt alu run compute default integer computer:alu/shamt_rs2
+execute if score _shamt alu matches 0 run return run data modify storage computer:alu result set from storage computer:cpu rs1_val
+execute if score _shamt alu matches 31 run return run data modify storage computer:alu result set compute default integer computer:alu/sll31
+data modify storage computer:alu result set compute default integer computer:alu/sll_var
 

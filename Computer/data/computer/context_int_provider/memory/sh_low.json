@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:add",
+          "inputs": [
+            {
+              "type": "minecraft:mul",
+              "inputs": [
+                {
+                  "type": "minecraft:floor_div",
+                  "left": {
+                    "type": "minecraft:floor_div",
+                    "left": {
+                      "type": "minecraft:storage",
+                      "storage": "computer:cpu",
+                      "path": "_mem_word"
+                    },
+                    "right": {
+                      "type": "minecraft:pow",
+                      "base": 256,
+                      "exponent": {
+                        "type": "minecraft:storage",
+                        "storage": "computer:cpu",
+                        "path": "_mem_byte_off"
+                      }
+                    }
+                  },
+                  "right": 65536
+                },
+                65536
+              ]
+            },
+            {
+              "type": "minecraft:floor_mod",
+              "left": {
+                "type": "minecraft:storage",
+                "storage": "computer:cpu",
+                "path": "_mem_val"
+              },
+              "right": 65536
+            }
+          ]
+        },
+        {
+          "type": "minecraft:pow",
+          "base": 256,
+          "exponent": {
+            "type": "minecraft:storage",
+            "storage": "computer:cpu",
+            "path": "_mem_byte_off"
+          }
+        }
+      ]
+    },
+    {
+      "type": "minecraft:floor_mod",
+      "left": {
+        "type": "minecraft:storage",
+        "storage": "computer:cpu",
+        "path": "_mem_word"
+      },
+      "right": {
+        "type": "minecraft:pow",
+        "base": 256,
+        "exponent": {
+          "type": "minecraft:storage",
+          "storage": "computer:cpu",
+          "path": "_mem_byte_off"
+        }
+      }
+    }
+  ]
+}

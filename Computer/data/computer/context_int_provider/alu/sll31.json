@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:floor_mod",
+      "left": {
+        "type": "minecraft:storage",
+        "storage": "computer:cpu",
+        "path": "rs1_val"
+      },
+      "right": 2
+    },
+    -2147483648
+  ]
+}

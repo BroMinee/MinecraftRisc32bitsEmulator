@@ -1,0 +1,99 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:floor_mod",
+          "left": {
+            "type": "minecraft:storage",
+            "storage": "computer:cpu",
+            "path": "rs1_val"
+          },
+          "right": {
+            "type": "minecraft:pow",
+            "base": 2,
+            "exponent": {
+              "type": "minecraft:add",
+              "inputs": [
+                31,
+                {
+                  "type": "minecraft:mul",
+                  "inputs": [
+                    {
+                      "type": "minecraft:floor_mod",
+                      "left": {
+                        "type": "minecraft:storage",
+                        "storage": "computer:cpu",
+                        "path": "rs2_val"
+                      },
+                      "right": 32
+                    },
+                    -1
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "minecraft:pow",
+          "base": 2,
+          "exponent": {
+            "type": "minecraft:floor_mod",
+            "left": {
+              "type": "minecraft:storage",
+              "storage": "computer:cpu",
+              "path": "rs2_val"
+            },
+            "right": 32
+          }
+        }
+      ]
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:floor_mod",
+          "left": {
+            "type": "minecraft:floor_div",
+            "left": {
+              "type": "minecraft:storage",
+              "storage": "computer:cpu",
+              "path": "rs1_val"
+            },
+            "right": {
+              "type": "minecraft:pow",
+              "base": 2,
+              "exponent": {
+                "type": "minecraft:add",
+                "inputs": [
+                  31,
+                  {
+                    "type": "minecraft:mul",
+                    "inputs": [
+                      {
+                        "type": "minecraft:floor_mod",
+                        "left": {
+                          "type": "minecraft:storage",
+                          "storage": "computer:cpu",
+                          "path": "rs2_val"
+                        },
+                        "right": 32
+                      },
+                      -1
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "right": 2
+        },
+        -2147483648
+      ]
+    }
+  ]
+}

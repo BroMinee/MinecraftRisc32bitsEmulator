@@ -14,9 +14,4 @@ function computer:memory/__internal/maybe_materialize with storage computer:cpu
 ##!data modify storage computer:alu b set value 65535
 ##!execute store result storage computer:alu result int 1 run compute-java and computer:alu result computer:alu b
 ##!return 0
-data modify storage computer:alu a set from storage computer:cpu _mem_word
-data modify storage computer:alu shift set from storage computer:cpu _mem_shift
-function computer:alu/int/shr_u
-data modify storage computer:alu a set from storage computer:alu result
-data modify storage computer:alu bits set value 16
-function computer:alu/int/mask_low_bits
+data modify storage computer:alu result set compute default integer computer:memory/lhu_extract

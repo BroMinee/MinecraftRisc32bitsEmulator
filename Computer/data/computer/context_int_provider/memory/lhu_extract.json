@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:floor_mod",
+  "left": {
+    "type": "minecraft:floor_div",
+    "left": {
+      "type": "minecraft:storage",
+      "storage": "computer:cpu",
+      "path": "_mem_word"
+    },
+    "right": {
+      "type": "minecraft:pow",
+      "base": 256,
+      "exponent": {
+        "type": "minecraft:storage",
+        "storage": "computer:cpu",
+        "path": "_mem_byte_off"
+      }
+    }
+  },
+  "right": 65536
+}
