@@ -1,0 +1,32 @@
+# 2^e * [1, 2) = |a|: e = _fhb - _fk, _fhb = highest bit of _fx (1 .. 2^31 - 2) for float_to_raw_int_bits
+execute if score _fx alu matches 1073741824.. run return run data modify storage computer:alu _fhb set value 30
+execute if score _fx alu matches 536870912.. run return run data modify storage computer:alu _fhb set value 29
+execute if score _fx alu matches 268435456.. run return run data modify storage computer:alu _fhb set value 28
+execute if score _fx alu matches 134217728.. run return run data modify storage computer:alu _fhb set value 27
+execute if score _fx alu matches 67108864.. run return run data modify storage computer:alu _fhb set value 26
+execute if score _fx alu matches 33554432.. run return run data modify storage computer:alu _fhb set value 25
+execute if score _fx alu matches 16777216.. run return run data modify storage computer:alu _fhb set value 24
+execute if score _fx alu matches 8388608.. run return run data modify storage computer:alu _fhb set value 23
+execute if score _fx alu matches 4194304.. run return run data modify storage computer:alu _fhb set value 22
+execute if score _fx alu matches 2097152.. run return run data modify storage computer:alu _fhb set value 21
+execute if score _fx alu matches 1048576.. run return run data modify storage computer:alu _fhb set value 20
+execute if score _fx alu matches 524288.. run return run data modify storage computer:alu _fhb set value 19
+execute if score _fx alu matches 262144.. run return run data modify storage computer:alu _fhb set value 18
+execute if score _fx alu matches 131072.. run return run data modify storage computer:alu _fhb set value 17
+execute if score _fx alu matches 65536.. run return run data modify storage computer:alu _fhb set value 16
+execute if score _fx alu matches 32768.. run return run data modify storage computer:alu _fhb set value 15
+execute if score _fx alu matches 16384.. run return run data modify storage computer:alu _fhb set value 14
+execute if score _fx alu matches 8192.. run return run data modify storage computer:alu _fhb set value 13
+execute if score _fx alu matches 4096.. run return run data modify storage computer:alu _fhb set value 12
+execute if score _fx alu matches 2048.. run return run data modify storage computer:alu _fhb set value 11
+execute if score _fx alu matches 1024.. run return run data modify storage computer:alu _fhb set value 10
+execute if score _fx alu matches 512.. run return run data modify storage computer:alu _fhb set value 9
+execute if score _fx alu matches 256.. run return run data modify storage computer:alu _fhb set value 8
+execute if score _fx alu matches 128.. run return run data modify storage computer:alu _fhb set value 7
+execute if score _fx alu matches 64.. run return run data modify storage computer:alu _fhb set value 6
+execute if score _fx alu matches 32.. run return run data modify storage computer:alu _fhb set value 5
+execute if score _fx alu matches 16.. run return run data modify storage computer:alu _fhb set value 4
+execute if score _fx alu matches 8.. run return run data modify storage computer:alu _fhb set value 3
+execute if score _fx alu matches 4.. run return run data modify storage computer:alu _fhb set value 2
+execute if score _fx alu matches 2.. run return run data modify storage computer:alu _fhb set value 1
+data modify storage computer:alu _fhb set value 0

@@ -1,0 +1,67 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:from_int",
+      "input": {
+        "type": "minecraft:add",
+        "inputs": [
+          {
+            "type": "minecraft:floor_mod",
+            "left": {
+              "type": "minecraft:storage",
+              "storage": "computer:alu",
+              "path": "a"
+            },
+            "right": 8388608
+          },
+          8388608
+        ]
+      }
+    },
+    {
+      "type": "minecraft:pow",
+      "base": 2.0,
+      "exponent": {
+        "type": "minecraft:from_int",
+        "input": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:storage",
+            "storage": "computer:alu",
+            "path": "_fe"
+          },
+          "right": 150
+        }
+      }
+    },
+    {
+      "type": "minecraft:from_int",
+      "input": {
+        "type": "minecraft:add",
+        "inputs": [
+          1,
+          {
+            "type": "minecraft:mul",
+            "inputs": [
+              2,
+              {
+                "type": "minecraft:floor_div",
+                "left": {
+                  "type": "minecraft:floor_div",
+                  "left": {
+                    "type": "minecraft:storage",
+                    "storage": "computer:alu",
+                    "path": "a"
+                  },
+                  "right": 1073741824
+                },
+                "right": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

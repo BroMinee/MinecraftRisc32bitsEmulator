@@ -20,11 +20,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fsgnjn.s f31, f0, f1
-data modify storage computer:cpu pc set value 16
 data modify storage computer:cpu rs1_val set from storage computer:cpu f0
 data modify storage computer:cpu rs2_val set from storage computer:cpu f1
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f31 set from storage computer:alu result
 # lui x1, 1077936128
 data modify storage computer:cpu x1 set value 1077936128
@@ -43,11 +41,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fsgnjn.s f30, f0, f1
-data modify storage computer:cpu pc set value 36
 data modify storage computer:cpu rs1_val set from storage computer:cpu f0
 data modify storage computer:cpu rs2_val set from storage computer:cpu f1
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f30 set from storage computer:alu result
 # lui x1, -1069547520
 data modify storage computer:cpu x1 set value -1069547520
@@ -66,11 +62,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fsgnjn.s f29, f0, f1
-data modify storage computer:cpu pc set value 56
 data modify storage computer:cpu rs1_val set from storage computer:cpu f0
 data modify storage computer:cpu rs2_val set from storage computer:cpu f1
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f29 set from storage computer:alu result
 # lui x1, 1109917696
 data modify storage computer:cpu x1 set value 1109917696
@@ -81,11 +75,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 # fsgnjn.s f28, f0, f0
-data modify storage computer:cpu pc set value 68
 data modify storage computer:cpu rs1_val set from storage computer:cpu f0
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f28 set from storage computer:alu result
 # lui x1, -1037565952
 data modify storage computer:cpu x1 set value -1037565952
@@ -96,11 +88,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 # fsgnjn.s f27, f0, f0
-data modify storage computer:cpu pc set value 80
 data modify storage computer:cpu rs1_val set from storage computer:cpu f0
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f27 set from storage computer:alu result
 data modify storage computer:cpu pc set value 84
 return 1

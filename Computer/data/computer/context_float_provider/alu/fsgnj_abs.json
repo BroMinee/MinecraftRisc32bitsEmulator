@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:abs",
+  "input": {
+    "type": "minecraft:storage",
+    "storage": "computer:cpu",
+    "path": "rs1_val"
+  }
+}

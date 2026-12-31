@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:floor_mod",
+  "left": {
+    "type": "minecraft:floor_div",
+    "left": {
+      "type": "minecraft:storage",
+      "storage": "computer:alu",
+      "path": "a"
+    },
+    "right": 8388608
+  },
+  "right": 256
+}

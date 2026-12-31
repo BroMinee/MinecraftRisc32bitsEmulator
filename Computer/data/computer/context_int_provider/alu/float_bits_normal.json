@@ -1,0 +1,66 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:from_float",
+      "input": {
+        "type": "minecraft:mul",
+        "inputs": [
+          {
+            "type": "minecraft:storage",
+            "storage": "computer:alu",
+            "path": "_fabs"
+          },
+          {
+            "type": "minecraft:pow",
+            "base": 2.0,
+            "exponent": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:storage",
+                "storage": "computer:alu",
+                "path": "_fk"
+              },
+              "right": {
+                "type": "minecraft:storage",
+                "storage": "computer:alu",
+                "path": "_fhb"
+              }
+            }
+          },
+          8388608.0
+        ]
+      }
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:add",
+            "inputs": [
+              {
+                "type": "minecraft:storage",
+                "storage": "computer:alu",
+                "path": "_fhb"
+              },
+              126
+            ]
+          },
+          "right": {
+            "type": "minecraft:storage",
+            "storage": "computer:alu",
+            "path": "_fk"
+          }
+        },
+        8388608
+      ]
+    },
+    {
+      "type": "minecraft:storage",
+      "storage": "computer:alu",
+      "path": "_fsign"
+    }
+  ]
+}

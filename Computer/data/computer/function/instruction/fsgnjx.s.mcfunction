@@ -2,6 +2,7 @@
 # Input:  computer:cpu rs1_val, computer:cpu rs2_val (float)
 # Output: computer:alu result (float)
 # f[rd] = intBitsToFloat(xorSignBit(floatToRawIntBits(f[r1]), floatToRawIntBits(f[r2])))
+# |f[rs1]| with the sign of f[rs1] xor the sign of f[rs2], read with data get (-0.0 counts as positive, as before)
 
 
 ##!execute store result storage computer:alu result int 1 run compute-java float_to_raw_int_bits computer:cpu rs1_val
@@ -17,20 +18,8 @@
 
 function computer:debug/print_log {"message": {"text": "Running fsgnjx.s", "color":"gold"}}
 
-# convert floats to int bits
-data modify storage computer:alu a set from storage computer:cpu rs1_val
-function computer:alu/float/float_to_raw_int_bits
-data modify storage computer:cpu _bits1 set from storage computer:alu result
-
-data modify storage computer:alu a set from storage computer:cpu rs2_val
-function computer:alu/float/float_to_raw_int_bits
-
-# xorSignBit(bits1, bits2)
-data modify storage computer:alu b set from storage computer:alu result
-data modify storage computer:alu a set from storage computer:cpu _bits1
-function computer:alu/int/xor_sign_bit
-
-# convert result int bits back to float
-data modify storage computer:alu a set from storage computer:alu result
-function computer:alu/float/int_bits_to_float
-
+execute store result score _fs alu run data get storage computer:cpu rs1_val
+execute store result score _ft alu run data get storage computer:cpu rs2_val
+execute if score _fs alu matches ..-1 if score _ft alu matches 0.. run return run data modify storage computer:alu result set compute default float computer:alu/fsgnj_neg_abs
+execute if score _fs alu matches 0.. if score _ft alu matches ..-1 run return run data modify storage computer:alu result set compute default float computer:alu/fsgnj_neg_abs
+data modify storage computer:alu result set compute default float computer:alu/fsgnj_abs
