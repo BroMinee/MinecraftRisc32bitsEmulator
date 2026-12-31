@@ -49,9 +49,9 @@ if use_predecode:
     if text is None:
         raise Exception(f"No .text section in {ELF_PATH}")
     text_addr, text_size = text
-    written, total = predecode.write_predecoded(
+    written, total, blocks = predecode.write_predecoded(
         PREDECODED_PROG, predecode.words_from_bytes(program_bytes, text_addr, text_addr + text_size))
-    print(f"predecode: {written}/{total} instructions of .text pre-decoded into computer:predecoded/{PREDECODED_PROG}/")
+    print(f"predecode: {written}/{total} instructions of .text pre-decoded into computer:predecoded/{PREDECODED_PROG}/ ({blocks} blocks)")
 else:
     predecode.clear_predecoded(PREDECODED_PROG)
     print("NO_PREDECODE=1: predecoded code disabled")

@@ -2,5 +2,6 @@
 # Input:  RAM and CPU state set by a program loader (computer:program/<name>/load)
 # Output: None
 # Update: CPU state, RAM
-execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..500000 run function computer:cycle/do_cycle
-execute unless score error stats matches 1 run execute unless score done stats matches 1 run execute if score cycle stats matches ..500000 run function computer:cycle/run_until_end
+scoreboard players set _n_cycles Time 500001
+scoreboard players operation _n_cycles Time -= cycle stats
+function computer:cycle/__internal/do_n_cycles_loop

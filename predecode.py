@@ -338,32 +338,112 @@ EMITTERS = {
 }
 
 
-def emit(pc, word):
+def emit_lines(pc, word):
+    """(asm comment, lines) of the instruction at pc, or None to leave it to the slow path."""
     emitter = EMITTERS.get(word & 0x7F)
     if emitter is None:
         return None
-    emitted = emitter(pc, word)
+    return emitter(pc, word)
+
+
+def emit(pc, word):
+    emitted = emit_lines(pc, word)
     if emitted is None:
         return None
     asm, lines = emitted
     return f"# {asm}\n" + "\n".join(lines) + "\nreturn 1\n"
 
 
+# Basic blocks: blk_<pc> runs every instruction from pc to the next jump in one call of cycle/do_block.
+CONTROL_OPCODES = (0x63, 0x67, 0x6F)  # branches, jalr, jal: they end a block
+STORE_OPCODES = (0x23, 0x27)           # sw/sh/sb, fsw: may ask for stdin or overwrite the code
+MAX_BLOCK = 32
+
+
+def _jump_target(pc, word):
+    opcode = word & 0x7F
+    if opcode == 0x63:
+        return pc + _fields(word)["imm_b"]
+    if opcode == 0x6F:
+        return pc + _fields(word)["imm_j"]
+    return None
+
+
+def split_blocks(emitted):
+    """Basic blocks of at least 2 instructions, as lists of pc, from {pc: (word, asm, lines)}."""
+    leaders = set()
+    for pc, (word, _, _) in emitted.items():
+        if (word & 0x7F) in CONTROL_OPCODES:
+            leaders.add(pc + 4)
+            target = _jump_target(pc, word)
+            if target is not None:
+                leaders.add(target)
+    blocks, block = [], []
+    for pc in sorted(emitted):
+        if block and (pc in leaders or pc != block[-1] + 4 or len(block) == MAX_BLOCK):
+            blocks.append(block)
+            block = []
+        block.append(pc)
+        if (emitted[pc][0] & 0x7F) in CONTROL_OPCODES:
+            blocks.append(block)
+            block = []
+    if block:
+        blocks.append(block)
+    return [b for b in blocks if len(b) >= 2]
+
+
+def _block_exit(pc_next, rest):
+    return f"return run function computer:cycle/__internal/block_exit {{pc:{s32(pc_next)},rest:{rest}}}"
+
+
+def emit_block(block, emitted):
+    """Text of blk_<block[0]>: the instructions of the block, pc and counters updated once."""
+    n = len(block)
+    out = [f"# {n} instructions, from pc {s32(block[0])} to {s32(block[-1])}",
+           f"execute unless score _n_cycles Time matches {n}.. run return fail",
+           f"scoreboard players remove _n_cycles Time {n}",
+           f"scoreboard players add cycle stats {n}",
+           f"scoreboard players add pc_predecoded_hit alu {n}"]
+    for i, pc in enumerate(block):
+        word, asm, lines = emitted[pc]
+        last = i == n - 1
+        if not last:
+            assert lines and lines[-1] == _pc(pc + 4), f"pc {pc}: {asm} does not end with pc = pc + 4"
+            lines = lines[:-1]
+        out.append(f"# {asm}")
+        if i > 0 and GUARD in lines:
+            out.append(_pc(pc))  # an error stops at this instruction, as with pc_<pc>
+        out += lines
+        if not last and (word & 0x7F) in STORE_OPCODES:
+            out.append(f"execute if data storage computer:ram_268305920 {{value:1}} run {_block_exit(pc + 4, n - 1 - i)}")
+            out.append(f"execute if score predecoded alu matches 0 run {_block_exit(pc + 4, n - 1 - i)}")
+    out.append("return 1")
+    return "\n".join(out) + "\n"
+
+
 def write_predecoded(prog_id, words):
+    """Write pc_<pc> for every instruction and blk_<pc> for every basic block.
+
+    Returns (instructions written, words, blocks written)."""
     out_dir = os.path.join(PREDECODED_DIR, *prog_id.split("/"))
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
-    written = total = 0
+    emitted = {}
+    total = 0
     for pc, word in words:
         total += 1
-        text = emit(pc, word)
-        if text is None:
+        lines = emit_lines(pc, word)
+        if lines is None:
             continue
+        emitted[pc] = (word,) + tuple(lines)
         with open(os.path.join(out_dir, f"pc_{s32(pc)}.mcfunction"), "w", encoding="utf-8") as f:
-            f.write(text)
-        written += 1
-    return written, total
+            f.write(emit(pc, word))
+    blocks = split_blocks(emitted)
+    for block in blocks:
+        with open(os.path.join(out_dir, f"blk_{s32(block[0])}.mcfunction"), "w", encoding="utf-8") as f:
+            f.write(emit_block(block, emitted))
+    return len(emitted), total, len(blocks)
 
 
 def clear_predecoded(prog_id):

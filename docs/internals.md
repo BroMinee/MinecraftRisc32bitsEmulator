@@ -24,6 +24,25 @@ Registers, immediate and next PC are hard-coded, so `cycle/do_cycle` makes a sin
 
 Set `NO_PREDECODE=1` when generating a program or the test suite to disable it (useful to compare both paths).
 
+### Basic blocks
+
+Calling one function per instruction still costs a macro call, the stdin check and the counter updates for each one. So `predecode.py` also cuts `.text` into basic blocks and writes one more function per block, `blk_<pc>`, named after the PC of its first instruction:
+
+* A block ends after a branch, a `jal` or a `jalr`, or before an instruction that is the target of a branch or a `jal`. It holds at most 32 instructions, all pre-decoded (an instruction left to the slow path cuts the block). A block of 1 instruction is not written: `pc_<pc>` does the same.
+* The PC is written only before an instruction that can stop the CPU (loads, stores...), so an error still shows the PC of the right instruction, and after the last instruction.
+* `cycle stats`, `pc_predecoded_hit` and the `_n_cycles` budget are increased (decreased) once, by the length of the block.
+
+`cycle/do_n_cycles` and `cycle/run_until_end` call `cycle/do_block`:
+
+* **Block**: `blk_<pc>` exists and its length fits in what is left of `_n_cycles`, it runs the whole block. `_n_cycles` therefore never goes past its budget: the e2e tests run exactly the number of cycles they ask for.
+* **Otherwise** (no block starts at this PC: `jalr` to the middle of a block, end of the budget...), it runs one instruction with `cycle/do_cycle`, pre-decoded (`pc_<pc>`) or not.
+
+`cycle/do_cycle` still runs exactly one instruction (step by step).
+
+After each store in the middle of a block, the block stops (`cycle/__internal/block_exit`) if the program asked for stdin (`0x0FFE_0600` set to `1`) or if the store overwrote the code (pre-decoding turned off): the rest of the block is not run, and its instructions are taken back from the counters.
+
+The [clock](hardware.md#clock) read in the middle of a block is ahead by up to the number of instructions left in the block.
+
 ## Float memory cache (`flw` hit / miss)
 
 Each RAM word is a storage `computer:ram_<addr>` holding the word as an int in `value`. Float registers hold native floats, so `flw` would have to convert the int bits into a float (`alu/float/int_bits_to_float`) on every load, which is expensive.

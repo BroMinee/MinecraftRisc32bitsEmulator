@@ -1,0 +1,33 @@
+# 6 instructions, from pc 0 to 20
+execute unless score _n_cycles Time matches 6.. run return fail
+scoreboard players remove _n_cycles Time 6
+scoreboard players add cycle stats 6
+scoreboard players add pc_predecoded_hit alu 6
+# lui x1, 1036832768
+data modify storage computer:cpu x1 set value 1036832768
+# addi x1, x1, -819
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+data modify storage computer:cpu imm set value -819
+function computer:instruction/addi
+data modify storage computer:cpu x1 set from storage computer:alu result
+# fmv.w.x f0, x1
+data modify storage computer:cpu pc set value 8
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+function computer:instruction/fmv.w.x
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f0 set from storage computer:alu result
+# lui x2, 1045221376
+data modify storage computer:cpu x2 set value 1045221376
+# addi x2, x2, -819
+data modify storage computer:cpu rs1_val set from storage computer:cpu x2
+data modify storage computer:cpu imm set value -819
+function computer:instruction/addi
+data modify storage computer:cpu x2 set from storage computer:alu result
+# fmv.w.x f1, x2
+data modify storage computer:cpu pc set value 20
+data modify storage computer:cpu rs1_val set from storage computer:cpu x2
+function computer:instruction/fmv.w.x
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f1 set from storage computer:alu result
+data modify storage computer:cpu pc set value 24
+return 1

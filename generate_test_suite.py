@@ -176,7 +176,7 @@ os.makedirs(INTERNAL_DIR, exist_ok=True)
 
 USE_PREDECODE = os.environ.get("NO_PREDECODE", "").lower() == "0"
 predecode.clear_predecoded("e2e")
-predecoded_written = predecoded_total = 0
+predecoded_written = predecoded_total = predecoded_blocks = 0
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 
 files = sorted(
@@ -266,16 +266,17 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
             f_out.write('function computer:reset\n')
             if USE_PREDECODE:
                 prog_id = f"e2e/{test_name}"
-                written, total = predecode.write_predecoded(prog_id, predecode.words_from_bytes(program_bytes))
+                written, total, blocks = predecode.write_predecoded(prog_id, predecode.words_from_bytes(program_bytes))
                 predecoded_written += written
                 predecoded_total += total
+                predecoded_blocks += blocks
                 for cmd in predecode.enable_commands(prog_id, 0, len(program_bytes)):
                     f_out.write(cmd + "\n")
 
-        # _run: execute N cycles
+        # _run: execute exactly N instructions, by pre-decoded blocks when possible (as cycle/do_n_cycles)
         with open(os.path.join(INTERNAL_DIR, f"{test_name}_run.mcfunction"), "w", encoding="utf-8",) as f_out:
-            for i in range(meta_data["cycle"]):
-                f_out.write("function computer:cycle/do_cycle\n")
+            f_out.write(f"scoreboard players set _n_cycles Time {meta_data['cycle']}\n")
+            f_out.write("function computer:cycle/__internal/do_n_cycles_loop\n")
 
         # _test: verify register and memory values
         with open(os.path.join(INTERNAL_DIR, f"{test_name}_test.mcfunction"), "w", encoding="utf-8") as f_out:
@@ -327,6 +328,6 @@ with open(f"{OUTPUT_DIR}/testsuite.mcfunction", "w", encoding="utf-8") as f_test
 
 print(f"Generated {generated} tests, skipped {skipped} (not implemented)")
 if USE_PREDECODE:
-    print(f"predecode: {predecoded_written}/{predecoded_total} words pre-decoded into computer:predecoded/e2e/")
+    print(f"predecode: {predecoded_written}/{predecoded_total} words pre-decoded into computer:predecoded/e2e/ ({predecoded_blocks} blocks)")
 else:
     print("NO_PREDECODE=1: predecoded code disabled")

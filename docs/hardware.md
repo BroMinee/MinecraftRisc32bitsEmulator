@@ -105,6 +105,8 @@ A 32-bit read (`lw`) at `0x0FFE_0300` returns the number of cycles executed sinc
 
 > **Lazy access:** the clock is not written to memory every cycle: the cycle counter is only copied when an instruction reads it. For your program, this is the same as a value updated every cycle.
 
+> **Pre-decoded blocks:** a [basic block](internals.md#basic-blocks) counts all its instructions when it starts, so a read in the middle of a block is ahead by up to 31 cycles.
+
 ## Chat (stdout / stdin)
 
 * **Stdout**: write a null-terminated string (max 251 chars) to the buffer at `0x0FFE_0504`, then write `1` to `0x0FFE_0500` to send it to the chat.
