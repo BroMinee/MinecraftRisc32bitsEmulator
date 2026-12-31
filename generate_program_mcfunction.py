@@ -56,15 +56,20 @@ else:
     predecode.clear_predecoded(PREDECODED_PROG)
     print("NO_PREDECODE=1: predecoded code disabled")
 
+bss = predecode.elf_section(ELF_PATH, ".bss")
+image_end = len(program_bytes)
+if bss is not None:
+    bss_addr, bss_size = bss
+    image_end = max(image_end, bss_addr + bss_size)
+    print(f".bss: {bss_size} bytes from {bss_addr} set to 0 by load")
+
 # Generate load.mcfunction using storage-based RAM
 with open(os.path.join(PROG_DIR, "load.mcfunction"), 'w') as f:
-    for addr in range(0, len(program_bytes), 4):
+    for addr in range(0, image_end, 4):
         word = 0
         for i in range(4):
             if addr + i < len(program_bytes):
                 word |= program_bytes[addr + i] << (i * 8)
-        if word == 0:
-            continue  # skip zero words (uninitialized memory)
         signed_word = hex_to_signed32(word)
         f.write(f"data modify storage computer:ram_{addr} value set value {signed_word}\n")
         if not skip_float:
