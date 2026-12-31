@@ -1,6 +1,4 @@
-# fadd.s f15, f10, f13
-data modify storage computer:cpu f15 set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"}]}
-execute if data storage computer:cpu {f15:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f10",b:"f13",c:"f13",rd:"f15"}
-execute if score error stats matches 1.. run return 1
+# addi x15, x0, 0
+data modify storage computer:cpu x15 set value 0
 data modify storage computer:cpu pc set value 8296
 return 1

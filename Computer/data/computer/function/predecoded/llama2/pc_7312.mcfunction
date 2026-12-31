@@ -1,6 +1,7 @@
-# blt x15, x13, -8
-execute store result score _rs1 alu run data get storage computer:cpu x15
-execute store result score _rs2 alu run data get storage computer:cpu x13
+# fadd.s f14, f2, f14
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f2"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f2",b:"f14",c:"f14",rd:"f14"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7316
-execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 7304
 return 1

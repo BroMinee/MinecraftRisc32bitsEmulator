@@ -1,7 +1,4 @@
-# bgeu x15, x27, 188
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu rs2_val set from storage computer:cpu x27
-function computer:instruction/bgeu
+# srli x8, x8, 1
+data modify storage computer:cpu x8 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x8"},"right":2},"right":1073741824},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_div","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x8"},"right":1073741824},"right":2},-1073741824]}]}
 data modify storage computer:cpu pc set value 11004
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 11188
 return 1

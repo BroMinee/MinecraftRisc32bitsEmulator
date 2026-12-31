@@ -1,4 +1,7 @@
-# jal x1, 2724
-data modify storage computer:cpu x1 set value 4104
-data modify storage computer:cpu pc set value 6824
+# andi x15, x15, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 1
+function computer:instruction/andi
+data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu pc set value 4104
 return 1

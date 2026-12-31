@@ -1,4 +1,7 @@
-# srai x15, x15, 1
-data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":2}
+# bltu x5, x12, -24
+data modify storage computer:cpu rs1_val set from storage computer:cpu x5
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+function computer:instruction/bltu
 data modify storage computer:cpu pc set value 8576
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 8548
 return 1

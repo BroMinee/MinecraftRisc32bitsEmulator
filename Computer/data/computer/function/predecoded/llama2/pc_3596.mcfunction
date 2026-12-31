@@ -1,7 +1,7 @@
-# andi x15, x15, 255
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 255
-function computer:instruction/andi
-data modify storage computer:cpu x15 set from storage computer:alu result
+# fmv.w.x f15, x0
+data modify storage computer:cpu rs1_val set from storage computer:cpu x0
+function computer:instruction/fmv.w.x
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 3600
 return 1

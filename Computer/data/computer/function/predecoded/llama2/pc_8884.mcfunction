@@ -1,4 +1,7 @@
-# srli x14, x13, 28
-data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":268435456},"right":16}
+# sb x13, 0(x14)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x13
+function computer:instruction/fast/sb
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 8888
 return 1

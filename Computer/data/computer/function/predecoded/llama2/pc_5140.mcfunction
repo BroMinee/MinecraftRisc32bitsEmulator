@@ -1,6 +1,7 @@
-# fsw f15, 0(x14)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fast/fsw
+# fmadd f14, f4, f14, f13
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f4"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]},{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmadd",a:"f4",b:"f14",c:"f13",rd:"f14"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5144
 return 1

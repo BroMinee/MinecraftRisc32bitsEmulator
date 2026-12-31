@@ -1,6 +1,4 @@
-# bge x0, x19, 64
-execute store result score _rs1 alu run data get storage computer:cpu x0
-execute store result score _rs2 alu run data get storage computer:cpu x19
+# addi x12, x18, 0
+data modify storage computer:cpu x12 set from storage computer:cpu x18
 data modify storage computer:cpu pc set value 3844
-execute unless score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 3904
 return 1

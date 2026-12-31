@@ -1,4 +1,6 @@
-# slli x14, x14, 1
-data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},"right":1073741824},2]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},"right":1073741824},"right":2},-2147483648]}]}
+# beq x15, x14, -1040
+execute store result score _rs1 alu run data get storage computer:cpu x15
+execute store result score _rs2 alu run data get storage computer:cpu x14
 data modify storage computer:cpu pc set value 9384
+execute if score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 8340
 return 1

@@ -26,7 +26,7 @@ data modify storage computer:cpu rs2_val set from storage computer:cpu x6
 function computer:instruction/div
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x8 set from storage computer:alu result
-# jal x1, 10168
+# jal x1, 9724
 data modify storage computer:cpu x1 set value 280
-data modify storage computer:cpu pc set value 10444
+data modify storage computer:cpu pc set value 10000
 return 1

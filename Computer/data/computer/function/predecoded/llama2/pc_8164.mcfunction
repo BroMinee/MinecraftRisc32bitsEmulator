@@ -1,7 +1,5 @@
-# flt.s x15, f15, f11
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f11
-function computer:instruction/flt.s
-data modify storage computer:cpu x15 set from storage computer:alu result
+# beq x15, x0, -480
+execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 8168
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 7684
 return 1

@@ -1,3 +1,7 @@
-# jal x0, -360
-data modify storage computer:cpu pc set value 8152
+# lw x30, 0(x14)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+function computer:instruction/fast/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x30 set from storage computer:alu result
+data modify storage computer:cpu pc set value 8516
 return 1

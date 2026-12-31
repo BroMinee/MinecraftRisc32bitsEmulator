@@ -1,7 +1,6 @@
-# bltu x9, x31, -32
-data modify storage computer:cpu rs1_val set from storage computer:cpu x9
-data modify storage computer:cpu rs2_val set from storage computer:cpu x31
-function computer:instruction/bltu
+# and x13, x13, x12
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+data modify storage computer:cpu x13 set compute default integer computer:alu/and_regs
 data modify storage computer:cpu pc set value 9088
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 9052
 return 1

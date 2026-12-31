@@ -1,6 +1,6 @@
-# fdiv.s f16, f14, f4
-data modify storage computer:cpu f16 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f4"}}
-execute if data storage computer:cpu {f16:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f4",c:"f4",rd:"f16"}
-execute if score error stats matches 1.. run return 1
+# sub x13, x0, x13
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:sub","left":0,"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"}}
+execute if score _ok alu matches 0 run function computer:alu/int/sub_overflow_regs {a:"x0",b:"x13"}
+data modify storage computer:cpu x13 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2820
 return 1

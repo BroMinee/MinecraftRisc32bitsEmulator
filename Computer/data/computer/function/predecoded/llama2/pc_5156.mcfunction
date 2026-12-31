@@ -1,7 +1,4 @@
-# flw f13, 0(x14)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f13 set from storage computer:alu result
+# addi x17, x0, 31
+data modify storage computer:cpu x17 set value 31
 data modify storage computer:cpu pc set value 5160
 return 1

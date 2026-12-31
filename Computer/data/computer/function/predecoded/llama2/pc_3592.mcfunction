@@ -1,6 +1,4 @@
-# or x15, x15, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-data modify storage computer:cpu x15 set compute default integer computer:alu/or_regs
+# addi x11, x23, 0
+data modify storage computer:cpu x11 set from storage computer:cpu x23
 data modify storage computer:cpu pc set value 3596
 return 1

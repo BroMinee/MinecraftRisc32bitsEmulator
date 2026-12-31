@@ -1,7 +1,7 @@
-# sb x12, 0(x14)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/fast/sb
-execute if score error stats matches 1.. run return 1
+# bgeu x15, x10, 128
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x10
+function computer:instruction/bgeu
 data modify storage computer:cpu pc set value 9816
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 9940
 return 1

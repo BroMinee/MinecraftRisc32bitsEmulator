@@ -94,67 +94,85 @@ function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x27 set from storage computer:alu result
 # flw f8, 636(x2)
-data modify storage computer:cpu pc set value 3592
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},636]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:636}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3592,next:3596,rd:"f8",rest:11}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f8 set from storage computer:alu result
 # flw f9, 632(x2)
-data modify storage computer:cpu pc set value 3596
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},632]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:632}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3596,next:3600,rd:"f9",rest:10}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f9 set from storage computer:alu result
 # flw f18, 628(x2)
-data modify storage computer:cpu pc set value 3600
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},628]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:628}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3600,next:3604,rd:"f18",rest:9}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f18 set from storage computer:alu result
 # flw f19, 624(x2)
-data modify storage computer:cpu pc set value 3604
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},624]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:624}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3604,next:3608,rd:"f19",rest:8}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f19 set from storage computer:alu result
 # flw f20, 620(x2)
-data modify storage computer:cpu pc set value 3608
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},620]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:620}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3608,next:3612,rd:"f20",rest:7}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f20 set from storage computer:alu result
 # flw f21, 616(x2)
-data modify storage computer:cpu pc set value 3612
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},616]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:616}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3612,next:3616,rd:"f21",rest:6}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f21 set from storage computer:alu result
 # flw f22, 612(x2)
-data modify storage computer:cpu pc set value 3616
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},612]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:612}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3616,next:3620,rd:"f22",rest:5}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f22 set from storage computer:alu result
 # flw f23, 608(x2)
-data modify storage computer:cpu pc set value 3620
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},608]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:608}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3620,next:3624,rd:"f23",rest:4}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f23 set from storage computer:alu result
 # flw f24, 604(x2)
-data modify storage computer:cpu pc set value 3624
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},604]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:604}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:3624,next:3628,rd:"f24",rest:3}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f24 set from storage computer:alu result
 # addi x10, x0, 0
 data modify storage computer:cpu x10 set value 0

@@ -1,6 +1,6 @@
-# beq x6, x11, 64
-execute store result score _rs1 alu run data get storage computer:cpu x6
-execute store result score _rs2 alu run data get storage computer:cpu x11
+# addi x2, x2, 64
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},64]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:64}
+data modify storage computer:cpu x2 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8756
-execute if score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 8816
 return 1

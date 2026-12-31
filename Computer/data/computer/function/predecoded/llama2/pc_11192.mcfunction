@@ -1,6 +1,7 @@
-# sub x26, x26, x23
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:sub","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x26"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x23"}}
-execute if score _ok alu matches 0 run function computer:alu/int/sub_overflow_regs {a:"x26",b:"x23"}
-data modify storage computer:cpu x26 set from storage computer:alu result
+# andi x17, x15, 3
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 3
+function computer:instruction/andi
+data modify storage computer:cpu x17 set from storage computer:alu result
 data modify storage computer:cpu pc set value 11196
 return 1

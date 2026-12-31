@@ -1,6 +1,6 @@
-# fmul.s f11, f13, f15
-data modify storage computer:cpu f11 set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
-execute if data storage computer:cpu {f11:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f13",b:"f15",c:"f15",rd:"f11"}
+# fmul.s f11, f12, f14
+data modify storage computer:cpu f11 set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f12"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]}
+execute if data storage computer:cpu {f11:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f12",b:"f14",c:"f14",rd:"f11"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 1852
 return 1

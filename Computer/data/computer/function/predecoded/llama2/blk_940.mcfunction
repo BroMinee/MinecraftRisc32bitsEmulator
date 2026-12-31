@@ -9,8 +9,8 @@ execute if score _ok alu matches 0 run function computer:memory/__internal/addr_
 function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x15 set from storage computer:alu result
-# beq x15, x0, 3616
+# beq x15, x0, 3464
 execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 948
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 4560
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 4408
 return 1

@@ -1,8 +1,6 @@
-# flw f13, 144(x13)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},144]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x13",imm:144}
-function computer:instruction/fast/flw
+# fmul.s f10, f2, f3
+data modify storage computer:cpu f10 set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f2"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f3"}]}
+execute if data storage computer:cpu {f10:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f2",b:"f3",c:"f3",rd:"f10"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f13 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7040
 return 1

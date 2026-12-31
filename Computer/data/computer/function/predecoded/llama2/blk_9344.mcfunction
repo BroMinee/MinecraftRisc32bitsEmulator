@@ -1,19 +1,18 @@
-# 5 instructions, from pc 9344 to 9360
-execute unless score _n_cycles Time matches 5.. run return fail
-scoreboard players remove _n_cycles Time 5
-scoreboard players add cycle stats 5
-scoreboard players add pc_predecoded_hit alu 5
-# lui x31, -858992640
-data modify storage computer:cpu x31 set value -858992640
-# addi x31, x31, -819
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},-819]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x31",imm:-819}
-data modify storage computer:cpu x31 set from storage computer:alu result
-# addi x13, x30, 0
-data modify storage computer:cpu x13 set from storage computer:cpu x30
-# addi x14, x0, 1
-data modify storage computer:cpu x14 set value 1
-# addi x5, x0, 99
-data modify storage computer:cpu x5 set value 99
-data modify storage computer:cpu pc set value 9364
+# 3 instructions, from pc 9344 to 9352
+execute unless score _n_cycles Time matches 3.. run return fail
+scoreboard players remove _n_cycles Time 3
+scoreboard players add cycle stats 3
+scoreboard players add pc_predecoded_hit alu 3
+# addi x6, x0, 9
+data modify storage computer:cpu x6 set value 9
+# addi x12, x14, 48
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},48]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x14",imm:48}
+data modify storage computer:cpu x12 set from storage computer:alu result
+# bltu x6, x14, 252
+data modify storage computer:cpu rs1_val set from storage computer:cpu x6
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/bltu
+data modify storage computer:cpu pc set value 9356
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 9604
 return 1

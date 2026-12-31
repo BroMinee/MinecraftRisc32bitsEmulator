@@ -1,4 +1,8 @@
-# slli x21, x21, 2
-data modify storage computer:cpu x21 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x21"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x21"},"right":536870912},"right":2},-2147483648]}]}
-data modify storage computer:cpu pc set value 6144
+# jalr x0, 0(x1)
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+data modify storage computer:cpu imm set value 0
+function computer:instruction/jalr
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu pc set from storage computer:alu result
+execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
 return 1

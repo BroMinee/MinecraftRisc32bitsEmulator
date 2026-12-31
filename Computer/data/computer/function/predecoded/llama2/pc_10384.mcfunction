@@ -1,6 +1,8 @@
-# addi x15, x10, 48
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},48]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:48}
-data modify storage computer:cpu x15 set from storage computer:alu result
+# lbu x14, 2(x26)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x26"},2]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x26",imm:2}
+function computer:instruction/fast/lbu
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 10388
 return 1

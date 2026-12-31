@@ -1,4 +1,4 @@
-# srli x14, x13, 12
-data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":4096},"right":1048576}
+# addi x5, x0, 99
+data modify storage computer:cpu x5 set value 99
 data modify storage computer:cpu pc set value 8920
 return 1

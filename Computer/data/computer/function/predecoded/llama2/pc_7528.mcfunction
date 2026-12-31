@@ -1,7 +1,7 @@
-# fmul.s f13, f12, f13
-data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f12"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"}]}
-execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f12",b:"f13",c:"f13",rd:"f13"}
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f13 set from storage computer:alu result
+# bgeu x13, x14, 588
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/bgeu
 data modify storage computer:cpu pc set value 7532
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 8116
 return 1

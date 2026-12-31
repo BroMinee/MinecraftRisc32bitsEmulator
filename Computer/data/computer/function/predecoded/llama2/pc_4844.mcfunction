@@ -1,5 +1,4 @@
-# bne x15, x0, 428
-execute store result score _rs1 alu run data get storage computer:cpu x15
+# slli x13, x13, 23
+data modify storage computer:cpu x13 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":256},8388608]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":256},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 4848
-execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 5272
 return 1

@@ -1,7 +1,6 @@
-# bgeu x14, x15, 316
+# or x14, x14, x13
 data modify storage computer:cpu rs1_val set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/bgeu
+data modify storage computer:cpu rs2_val set from storage computer:cpu x13
+data modify storage computer:cpu x14 set compute default integer computer:alu/or_regs
 data modify storage computer:cpu pc set value 11632
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 11944
 return 1

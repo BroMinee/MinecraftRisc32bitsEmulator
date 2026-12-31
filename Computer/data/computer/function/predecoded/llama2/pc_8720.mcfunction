@@ -1,4 +1,5 @@
-# lui x28, 12288
-data modify storage computer:cpu x28 set value 12288
+# bne x6, x0, -384
+execute store result score _rs1 alu run data get storage computer:cpu x6
 data modify storage computer:cpu pc set value 8724
+execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8336
 return 1

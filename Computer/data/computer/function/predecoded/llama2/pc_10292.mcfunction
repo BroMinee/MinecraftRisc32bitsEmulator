@@ -1,4 +1,7 @@
-# addi x13, x14, 0
-data modify storage computer:cpu x13 set from storage computer:cpu x14
+# slt x15, x20, x15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x20
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/slt
+data modify storage computer:cpu x15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 10296
 return 1

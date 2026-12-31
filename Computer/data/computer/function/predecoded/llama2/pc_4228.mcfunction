@@ -1,7 +1,4 @@
-# andi x15, x15, 255
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 255
-function computer:instruction/andi
-data modify storage computer:cpu x15 set from storage computer:alu result
+# addi x10, x0, 0
+data modify storage computer:cpu x10 set value 0
 data modify storage computer:cpu pc set value 4232
 return 1

@@ -11,7 +11,7 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x8 set from storage computer:alu result
 # addi x10, x8, 0
 data modify storage computer:cpu x10 set from storage computer:cpu x8
-# jal x1, 10488
+# jal x1, 10044
 data modify storage computer:cpu x1 set value 56
-data modify storage computer:cpu pc set value 10540
+data modify storage computer:cpu pc set value 10096
 return 1

@@ -1,5 +1,4 @@
-# beq x14, x0, 984
-execute store result score _rs1 alu run data get storage computer:cpu x14
+# srli x13, x6, 3
+data modify storage computer:cpu x13 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x6"},"right":8},"right":536870912}
 data modify storage computer:cpu pc set value 8944
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 9924
 return 1

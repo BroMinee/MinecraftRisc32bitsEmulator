@@ -1,8 +1,6 @@
-# jalr x0, 0(x1)
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 0
-function computer:instruction/jalr
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu pc set from storage computer:alu result
-execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
+# bne x12, x15, 24
+execute store result score _rs1 alu run data get storage computer:cpu x12
+execute store result score _rs2 alu run data get storage computer:cpu x15
+data modify storage computer:cpu pc set value 10384
+execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 10404
 return 1

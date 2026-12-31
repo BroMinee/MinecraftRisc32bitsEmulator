@@ -8,18 +8,22 @@ data modify storage computer:cpu rs1_val set from storage computer:cpu x20
 function computer:instruction/fcvt.s.w
 data modify storage computer:cpu f26 set from storage computer:alu result
 # flw f15, -1796(x25)
-data modify storage computer:cpu pc set value 152
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x25"},-1796]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x25",imm:-1796}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:152,next:156,rd:"f15",rest:17}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # flw f19, -1792(x24)
-data modify storage computer:cpu pc set value 156
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x24"},-1792]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x24",imm:-1792}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:156,next:160,rd:"f19",rest:16}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f19 set from storage computer:alu result
 # slli x19, x20, 16
 data modify storage computer:cpu x19 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},"right":32768},65536]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},"right":32768},"right":2},-2147483648]}]}
@@ -52,18 +56,22 @@ data modify storage computer:cpu f9 set compute default float {"type":"minecraft
 execute if data storage computer:cpu {f9:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f26",b:"f26",c:"f26",rd:"f9"}
 execute if score error stats matches 1.. run return 1
 # flw f21, -1800(x22)
-data modify storage computer:cpu pc set value 196
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x22"},-1800]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x22",imm:-1800}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:196,next:200,rd:"f21",rest:6}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f21 set from storage computer:alu result
 # flw f20, -1788(x15)
-data modify storage computer:cpu pc set value 200
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},-1788]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:-1788}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:200,next:204,rd:"f20",rest:5}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f20 set from storage computer:alu result
 # fmul.s f18, f18, f26
 data modify storage computer:cpu pc set value 204
@@ -72,11 +80,13 @@ execute if data storage computer:alu {result:0.0f} run function computer:instruc
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f18 set from storage computer:alu result
 # flw f24, -1776(x21)
-data modify storage computer:cpu pc set value 208
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x21"},-1776]}
 execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x21",imm:-1776}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:208,next:212,rd:"f24",rest:3}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
 data modify storage computer:cpu f24 set from storage computer:alu result
 # srli x18, x18, 16
 data modify storage computer:cpu x18 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x18"},"right":65536},"right":65536}

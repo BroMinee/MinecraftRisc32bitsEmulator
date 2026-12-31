@@ -1,7 +1,4 @@
-# lbu x16, 0(x13)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x13
-function computer:instruction/fast/lbu
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x16 set from storage computer:alu result
+# addi x15, x10, 0
+data modify storage computer:cpu x15 set from storage computer:cpu x10
 data modify storage computer:cpu pc set value 11860
 return 1

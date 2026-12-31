@@ -1,6 +1,4 @@
-# addi x14, x14, -55
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},-55]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x14",imm:-55}
-data modify storage computer:cpu x14 set from storage computer:alu result
+# addi x12, x10, 0
+data modify storage computer:cpu x12 set from storage computer:cpu x10
 data modify storage computer:cpu pc set value 3592
 return 1

@@ -5,9 +5,9 @@ scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # lui x10, 12288
 data modify storage computer:cpu x10 set value 12288
-# addi x10, x10, 40
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},40]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:40}
+# addi x10, x10, -404
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},-404]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:-404}
 data modify storage computer:cpu x10 set from storage computer:alu result
 # lw x20, 140(x2)
 data modify storage computer:cpu pc set value 668
@@ -16,7 +16,7 @@ execute if score _ok alu matches 0 run function computer:memory/__internal/addr_
 function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x20 set from storage computer:alu result
-# jal x1, 8000
+# jal x1, 7556
 data modify storage computer:cpu x1 set value 676
-data modify storage computer:cpu pc set value 8672
+data modify storage computer:cpu pc set value 8228
 return 1

@@ -1,8 +1,8 @@
-# jalr x0, 0(x1)
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 0
-function computer:instruction/jalr
+# sb x15, 1(x26)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x26"},1]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x26",imm:1}
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu pc set from storage computer:alu result
-execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
+data modify storage computer:cpu pc set value 10376
 return 1

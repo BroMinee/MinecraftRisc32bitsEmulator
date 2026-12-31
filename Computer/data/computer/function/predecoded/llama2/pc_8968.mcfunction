@@ -1,7 +1,4 @@
-# bgeu x13, x30, 1116
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x30
-function computer:instruction/bgeu
+# addi x13, x12, 0
+data modify storage computer:cpu x13 set from storage computer:cpu x12
 data modify storage computer:cpu pc set value 8972
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 10084
 return 1

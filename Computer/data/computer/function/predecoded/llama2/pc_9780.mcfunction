@@ -1,4 +1,8 @@
-# srli x14, x13, 12
-data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":4096},"right":1048576}
-data modify storage computer:cpu pc set value 9784
+# jalr x0, 0(x1)
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+data modify storage computer:cpu imm set value 0
+function computer:instruction/jalr
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu pc set from storage computer:alu result
+execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
 return 1

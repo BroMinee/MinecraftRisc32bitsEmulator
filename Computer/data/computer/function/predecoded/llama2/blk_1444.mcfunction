@@ -13,7 +13,7 @@ data modify storage computer:cpu pc set value 1448
 data modify storage computer:cpu f10 set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f19"}]}
 execute if data storage computer:cpu {f10:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f14",b:"f19",c:"f19",rd:"f10"}
 execute if score error stats matches 1.. run return 1
-# jal x1, 5372
+# jal x1, 4928
 data modify storage computer:cpu x1 set value 1456
-data modify storage computer:cpu pc set value 6824
+data modify storage computer:cpu pc set value 6380
 return 1

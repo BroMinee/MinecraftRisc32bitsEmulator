@@ -1,8 +1,4 @@
-# sw x14, 1280(x15)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1280]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:1280}
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/fast/sw
-execute if score error stats matches 1.. run return 1
+# srli x14, x13, 24
+data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":16777216},"right":256}
 data modify storage computer:cpu pc set value 9196
 return 1

@@ -7,7 +7,7 @@ scoreboard players add pc_predecoded_hit alu 2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x19
 function computer:instruction/fcvt.s.w
 data modify storage computer:cpu f10 set from storage computer:alu result
-# jal x1, 5596
+# jal x1, 5152
 data modify storage computer:cpu x1 set value 1232
-data modify storage computer:cpu pc set value 6824
+data modify storage computer:cpu pc set value 6380
 return 1

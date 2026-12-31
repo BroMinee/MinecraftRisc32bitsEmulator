@@ -42,7 +42,7 @@ data modify storage computer:cpu x12 set from storage computer:alu result
 data modify storage computer:cpu x11 set from storage computer:cpu x9
 # addi x13, x20, 0
 data modify storage computer:cpu x13 set from storage computer:cpu x20
-# jal x1, 2928
+# jal x1, 2484
 data modify storage computer:cpu x1 set value 2388
-data modify storage computer:cpu pc set value 5312
+data modify storage computer:cpu pc set value 4868
 return 1

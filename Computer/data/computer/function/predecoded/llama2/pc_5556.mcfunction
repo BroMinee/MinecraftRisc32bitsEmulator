@@ -1,7 +1,6 @@
-# fmadd f21, f29, f21, f22
-data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f29"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f21"}]},{"type":"minecraft:storage","storage":"computer:cpu","path":"f22"}]}
-execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmadd",a:"f29",b:"f21",c:"f22",rd:"f21"}
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f21 set from storage computer:alu result
+# addi x14, x17, 14
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"},14]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x17",imm:14}
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5560
 return 1

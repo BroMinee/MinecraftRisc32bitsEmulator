@@ -93,7 +93,7 @@ data modify storage computer:cpu x14 set compute default integer {"type":"minecr
 execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"}]}
 execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x11",b:"x14"}
 data modify storage computer:cpu x11 set from storage computer:alu result
-# jal x1, 10468
+# jal x1, 10024
 data modify storage computer:cpu x1 set value 1136
-data modify storage computer:cpu pc set value 11600
+data modify storage computer:cpu pc set value 11156
 return 1

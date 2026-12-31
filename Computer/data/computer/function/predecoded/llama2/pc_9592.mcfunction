@@ -1,4 +1,3 @@
-# addi x6, x0, 9
-data modify storage computer:cpu x6 set value 9
-data modify storage computer:cpu pc set value 9596
+# jal x0, -332
+data modify storage computer:cpu pc set value 9260
 return 1

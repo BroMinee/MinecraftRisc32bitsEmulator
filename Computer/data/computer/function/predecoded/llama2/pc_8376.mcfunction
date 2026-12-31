@@ -1,7 +1,6 @@
-# fsgnj.s f14, f13, f13
-data modify storage computer:cpu rs1_val set from storage computer:cpu f13
-data modify storage computer:cpu rs2_val set from storage computer:cpu f13
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f14 set from storage computer:alu result
+# beq x14, x6, 1148
+execute store result score _rs1 alu run data get storage computer:cpu x14
+execute store result score _rs2 alu run data get storage computer:cpu x6
 data modify storage computer:cpu pc set value 8380
+execute if score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 9524
 return 1

@@ -28,7 +28,7 @@ execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_re
 data modify storage computer:cpu x10 set from storage computer:alu result
 # srai x10, x10, 1
 data modify storage computer:cpu x10 set compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},"right":2}
-# jal x1, 9904
+# jal x1, 9460
 data modify storage computer:cpu x1 set value 544
-data modify storage computer:cpu pc set value 10444
+data modify storage computer:cpu pc set value 10000
 return 1

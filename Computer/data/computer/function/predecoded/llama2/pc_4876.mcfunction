@@ -1,7 +1,6 @@
-# fsw f20, 28(x2)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},28]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:28}
-data modify storage computer:cpu rs2_val set from storage computer:cpu f20
-function computer:instruction/fast/fsw
+# bge x15, x13, 1268
+execute store result score _rs1 alu run data get storage computer:cpu x15
+execute store result score _rs2 alu run data get storage computer:cpu x13
 data modify storage computer:cpu pc set value 4880
+execute unless score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 6144
 return 1

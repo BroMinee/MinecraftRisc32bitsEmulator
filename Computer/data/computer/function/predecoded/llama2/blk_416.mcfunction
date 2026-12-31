@@ -32,7 +32,7 @@ data modify storage computer:cpu rs1_val set from storage computer:cpu x10
 data modify storage computer:cpu rs2_val set from storage computer:cpu x15
 function computer:instruction/mul
 data modify storage computer:cpu x10 set from storage computer:alu result
-# jal x1, 10008
+# jal x1, 9564
 data modify storage computer:cpu x1 set value 440
-data modify storage computer:cpu pc set value 10444
+data modify storage computer:cpu pc set value 10000
 return 1

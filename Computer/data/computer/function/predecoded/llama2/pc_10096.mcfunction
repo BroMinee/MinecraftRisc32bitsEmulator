@@ -1,3 +1,4 @@
-# jal x0, -1064
-data modify storage computer:cpu pc set value 9032
+# srai x15, x10, 31
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},"right":1073741824},"right":2}
+data modify storage computer:cpu pc set value 10100
 return 1

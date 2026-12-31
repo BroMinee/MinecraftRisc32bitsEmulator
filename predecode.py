@@ -53,6 +53,8 @@ def _pc(pc_next):
 
 
 GUARD = "execute if score error stats matches 1.. run return 1"
+# Placeholder for the number of instructions of the block after this one (0 in pc_<pc>), see emit_block
+REST = "$REST"
 
 
 def _call(name, pc_next, rd, setup, dest="x", side_effects=False):
@@ -371,7 +373,7 @@ def _mem_addr(rs1, imm):
 
 # Memory accesses: instruction/fast/<name> reads or writes the RAM cell directly (words: when the address is
 # aligned and outside the MMIO area; stores: outside the code), and falls back to instruction/<name> otherwise.
-FAST_MEMORY = {name: f"fast/{name}" for name in ("lw", "sw", "flw", "fsw", "lb", "lbu", "lh", "lhu", "sb", "sh")}
+FAST_MEMORY = {name: f"fast/{name}" for name in ("lw", "sw", "fsw", "lb", "lbu", "lh", "lhu", "sb", "sh")}
 
 
 def _load(pc, word):
@@ -397,10 +399,24 @@ def _store(pc, word):
 
 
 def _load_fp(pc, word):
-    """Same as cpu/execute/load_fp: funct3 is not checked, always flw."""
+    """Same as cpu/execute/load_fp: funct3 is not checked, always flw.
+
+    Reads the float_value of computer:ram_<addr> in place. A cell without float_value (int bits written by
+    sw, unaligned address: no such cell, peripherals) goes to instruction/fast/flw_slow, which runs
+    instruction/flw and leaves the block, so no error guard is needed on the fast path."""
     f = _fields(word)
-    setup = _mem_addr(f["rs1"], f["imm_i"])
-    return f"flw f{f['rd']}, {f['imm_i']}(x{f['rs1']})", _call(FAST_MEMORY["flw"], pc + 4, f["rd"], setup, dest="f")
+    rd = f["rd"]
+    slow = (f'function computer:instruction/fast/flw_slow '
+            f'{{pc:{s32(pc)},next:{s32(pc + 4)},rd:"f{rd}",rest:{REST}}}')
+    lines = _mem_addr(f["rs1"], f["imm_i"]) + [
+        'data modify storage computer:alu result set value "none"',
+        "function computer:memory/__internal/fast_read_word_float with storage computer:cpu",
+        f'execute if data storage computer:alu {{result:"none"}} run return run {slow}',
+        "scoreboard players add read stats 1",
+        "scoreboard players add flw_cache_hit stats 1",
+        f"data modify storage computer:cpu f{rd} set from storage computer:alu result",
+        _pc(pc + 4)]
+    return f"flw f{rd}, {f['imm_i']}(x{f['rs1']})", lines
 
 
 def _store_fp(pc, word):
@@ -453,7 +469,7 @@ def emit(pc, word):
     if emitted is None:
         return None
     asm, lines = emitted
-    return f"# {asm}\n" + "\n".join(lines) + "\nreturn 1\n"
+    return f"# {asm}\n" + "\n".join(lines).replace(REST, "0") + "\nreturn 1\n"
 
 
 # Basic blocks: blk_<pc> runs every instruction from pc to the next jump in one call of cycle/do_block.
@@ -515,7 +531,7 @@ def emit_block(block, emitted):
         out.append(f"# {asm}")
         if i > 0 and GUARD in lines:
             out.append(_pc(pc))  # an error stops at this instruction, as with pc_<pc>
-        out += lines
+        out += [line.replace(REST, str(n - 1 - i)) for line in lines]
         if not last and (word & 0x7F) in STORE_OPCODES:
             out.append(f"execute if data storage computer:ram_268305920 {{value:1}} run {_block_exit(pc + 4, n - 1 - i)}")
             out.append(f"execute if score predecoded alu matches 0 run {_block_exit(pc + 4, n - 1 - i)}")

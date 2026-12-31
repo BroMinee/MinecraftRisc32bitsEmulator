@@ -1,7 +1,5 @@
-# andi x14, x15, 1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 1
-function computer:instruction/andi
-data modify storage computer:cpu x14 set from storage computer:alu result
+# beq x14, x0, -168
+execute store result score _rs1 alu run data get storage computer:cpu x14
 data modify storage computer:cpu pc set value 8580
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8408
 return 1

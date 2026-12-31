@@ -1,8 +1,6 @@
-# jalr x0, 0(x1)
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 0
-function computer:instruction/jalr
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu pc set from storage computer:alu result
-execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
+# or x15, x15, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+data modify storage computer:cpu x15 set compute default integer computer:alu/or_regs
+data modify storage computer:cpu pc set value 4392
 return 1

@@ -130,7 +130,8 @@ static void build_transformer(Transformer *t) {
 // ----------------------------------------------------------------------------
 // neural net blocks
 
-// Copy of the lib expf, inlined in the hot loops (softmax, SiLU)
+// expf inlined in the hot loops (softmax, SiLU): same range reduction as the lib expf,
+// e^r by a polynomial in Horner form (much cheaper on the emulator than the lib's 12 divisions)
 static inline __attribute__((always_inline)) float expf_inline(float x) {
     if (x > 88.0f) return 3.4028235e+38f;
     if (x < -88.0f) return 0.0f;
@@ -142,19 +143,22 @@ static inline __attribute__((always_inline)) float expf_inline(float x) {
     int k = (int)(kf + (kf > 0.0f ? 0.5f : -0.5f));
     float r = x - k * ln2;
 
-    float term = 1.0f;
-    float sum = 1.0f;
-    for (int i = 1; i <= 12; i++) {
-        term *= r / i;
-        sum += term;
-    }
+    // e^r for |r| <= ln2/2: degree 7 Taylor polynomial in Horner form (7 fmadd instead of 12 divisions)
+    float sum = 1.0f / 5040.0f;
+    sum = sum * r + 1.0f / 720.0f;
+    sum = sum * r + 1.0f / 120.0f;
+    sum = sum * r + 1.0f / 24.0f;
+    sum = sum * r + 1.0f / 6.0f;
+    sum = sum * r + 0.5f;
+    sum = sum * r + 1.0f;
+    sum = sum * r + 1.0f;
 
     float pow2 = 1.0f;
     if (k >= -126) {
-        // 2^k is a normal float: built from its exponent bits, same value as the loops below
-        union { unsigned int u; float f; } bits_pow2;
-        bits_pow2.u = (unsigned int)(k + 127) << 23;
-        pow2 = bits_pow2.f;
+        // 2^k is a normal float: built from its exponent bits, same value as the loops below.
+        // fmv.w.x keeps it in a register (a union goes through the stack: sw then a slow flw)
+        unsigned int bits_pow2 = (unsigned int)(k + 127) << 23;
+        __asm__("fmv.w.x %0, %1" : "=f"(pow2) : "r"(bits_pow2));
     } else if (k > 0) {
         for (int i = 0; i < k; i++) pow2 *= 2.0f;
     } else {

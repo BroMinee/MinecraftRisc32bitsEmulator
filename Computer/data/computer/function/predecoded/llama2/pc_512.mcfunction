@@ -1,4 +1,4 @@
-# jal x1, 9932
+# jal x1, 9488
 data modify storage computer:cpu x1 set value 516
-data modify storage computer:cpu pc set value 10444
+data modify storage computer:cpu pc set value 10000
 return 1

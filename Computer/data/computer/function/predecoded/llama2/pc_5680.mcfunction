@@ -1,8 +1,4 @@
-# flw f6, 108(x28)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x28"},108]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x28",imm:108}
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f6 set from storage computer:alu result
+# slli x5, x7, 2
+data modify storage computer:cpu x5 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x7"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x7"},"right":536870912},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 5684
 return 1

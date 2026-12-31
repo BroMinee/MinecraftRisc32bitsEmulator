@@ -13,7 +13,7 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:700,rest:2}
 # addi x10, x8, 0
 data modify storage computer:cpu x10 set from storage computer:cpu x8
-# jal x1, 9700
+# jal x1, 9256
 data modify storage computer:cpu x1 set value 708
-data modify storage computer:cpu pc set value 10404
+data modify storage computer:cpu pc set value 9960
 return 1

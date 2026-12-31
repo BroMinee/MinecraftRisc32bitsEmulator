@@ -1,6 +1,11 @@
-# bne x12, x14, -472
-execute store result score _rs1 alu run data get storage computer:cpu x12
-execute store result score _rs2 alu run data get storage computer:cpu x14
+# flw f24, 12(x17)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"},12]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x17",imm:12}
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:5284,next:5288,rd:"f24",rest:0}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
+data modify storage computer:cpu f24 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5288
-execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 4812
 return 1

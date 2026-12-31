@@ -1,7 +1,7 @@
-# mul x9, x8, x21
-data modify storage computer:cpu rs1_val set from storage computer:cpu x8
-data modify storage computer:cpu rs2_val set from storage computer:cpu x21
-function computer:instruction/mul
-data modify storage computer:cpu x9 set from storage computer:alu result
+# bgeu x14, x12, 76
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+function computer:instruction/bgeu
 data modify storage computer:cpu pc set value 11456
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 11528
 return 1

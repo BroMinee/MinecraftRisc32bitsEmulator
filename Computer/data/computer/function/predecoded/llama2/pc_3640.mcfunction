@@ -1,7 +1,6 @@
-# fmv.w.x f20, x0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-function computer:instruction/fmv.w.x
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f20 set from storage computer:alu result
+# addi x12, x12, 4
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},4]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:4}
+data modify storage computer:cpu x12 set from storage computer:alu result
 data modify storage computer:cpu pc set value 3644
 return 1

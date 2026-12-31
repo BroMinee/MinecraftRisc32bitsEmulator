@@ -1,8 +1,4 @@
-# lbu x13, 5(x11)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},5]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x11",imm:5}
-function computer:instruction/fast/lbu
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x13 set from storage computer:alu result
-data modify storage computer:cpu pc set value 4120
+# jal x1, 4112
+data modify storage computer:cpu x1 set value 4120
+data modify storage computer:cpu pc set value 8228
 return 1

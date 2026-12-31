@@ -58,9 +58,9 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:88,rest:24}
 # lui x12, 20480
 data modify storage computer:cpu x12 set value 20480
-# addi x12, x12, -360
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},-360]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:-360}
+# addi x12, x12, -816
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},-816]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:-816}
 data modify storage computer:cpu x12 set from storage computer:alu result
 # sw x12, 144(x2)
 data modify storage computer:cpu pc set value 96
