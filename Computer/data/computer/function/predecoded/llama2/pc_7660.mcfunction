@@ -1,4 +1,5 @@
-# addi x14, x10, 0
-data modify storage computer:cpu x14 set from storage computer:cpu x10
+# beq x14, x0, 220
+execute store result score _rs1 alu run data get storage computer:cpu x14
 data modify storage computer:cpu pc set value 7664
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 7880
 return 1

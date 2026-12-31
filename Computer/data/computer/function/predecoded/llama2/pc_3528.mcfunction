@@ -1,4 +1,7 @@
-# jal x1, 796
-data modify storage computer:cpu x1 set value 3532
-data modify storage computer:cpu pc set value 4324
+# bltu x13, x15, 732
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/bltu
+data modify storage computer:cpu pc set value 3532
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 4260
 return 1

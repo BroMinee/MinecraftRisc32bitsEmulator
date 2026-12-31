@@ -1,4 +1,4 @@
-# addi x10, x15, 0
-data modify storage computer:cpu x10 set from storage computer:cpu x15
+# lui x14, 268304384
+data modify storage computer:cpu x14 set value 268304384
 data modify storage computer:cpu pc set value 9756
 return 1

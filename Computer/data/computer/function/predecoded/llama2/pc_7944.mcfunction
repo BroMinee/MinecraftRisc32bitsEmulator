@@ -1,7 +1,5 @@
-# mul x12, x10, x11
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu rs2_val set from storage computer:cpu x11
-function computer:instruction/mul
-data modify storage computer:cpu x12 set from storage computer:alu result
+# bne x15, x0, 184
+execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 7948
+execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8128
 return 1

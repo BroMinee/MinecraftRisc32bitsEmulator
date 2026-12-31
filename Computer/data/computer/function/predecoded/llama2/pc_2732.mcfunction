@@ -1,6 +1,7 @@
-# fsw f15, 0(x9)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x9
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fast/fsw
+# fmv.w.x f14, x0
+data modify storage computer:cpu rs1_val set from storage computer:cpu x0
+function computer:instruction/fmv.w.x
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2736
 return 1

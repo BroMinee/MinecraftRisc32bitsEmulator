@@ -1,4 +1,4 @@
-# jal x1, 8540
-data modify storage computer:cpu x1 set value 564
-data modify storage computer:cpu pc set value 9100
+# lui x14, 12288
+data modify storage computer:cpu x14 set value 12288
+data modify storage computer:cpu pc set value 564
 return 1

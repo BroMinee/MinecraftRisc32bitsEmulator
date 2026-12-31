@@ -1,8 +1,8 @@
-# flw f14, 1768(x14)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},1768]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x14",imm:1768}
+# flw f24, 12(x17)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"},12]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x17",imm:12}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f14 set from storage computer:alu result
+data modify storage computer:cpu f24 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5732
 return 1

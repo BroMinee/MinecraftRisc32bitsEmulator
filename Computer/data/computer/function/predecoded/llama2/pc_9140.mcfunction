@@ -1,5 +1,6 @@
-# beq x17, x0, 52
-execute store result score _rs1 alu run data get storage computer:cpu x17
+# and x13, x13, x12
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+data modify storage computer:cpu x13 set compute default integer computer:alu/and_regs
 data modify storage computer:cpu pc set value 9144
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 9192
 return 1

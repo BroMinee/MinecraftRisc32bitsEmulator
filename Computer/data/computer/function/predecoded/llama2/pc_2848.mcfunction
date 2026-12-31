@@ -1,7 +1,6 @@
-# flw f14, 0(x28)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x28
-function computer:instruction/fast/flw
+# fdiv.s f30, f14, f1
+data modify storage computer:cpu f30 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:cpu {f30:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f1",c:"f1",rd:"f30"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2852
 return 1

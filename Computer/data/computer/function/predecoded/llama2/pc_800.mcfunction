@@ -1,4 +1,4 @@
-# lui x14, 8192
-data modify storage computer:cpu x14 set value 8192
+# addi x11, x8, 0
+data modify storage computer:cpu x11 set from storage computer:cpu x8
 data modify storage computer:cpu pc set value 804
 return 1

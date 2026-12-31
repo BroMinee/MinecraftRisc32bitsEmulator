@@ -1,7 +1,7 @@
-# mul x12, x27, x22
-data modify storage computer:cpu rs1_val set from storage computer:cpu x27
-data modify storage computer:cpu rs2_val set from storage computer:cpu x22
+# mul x14, x23, x21
+data modify storage computer:cpu rs1_val set from storage computer:cpu x23
+data modify storage computer:cpu rs2_val set from storage computer:cpu x21
 function computer:instruction/mul
-data modify storage computer:cpu x12 set from storage computer:alu result
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1088
 return 1

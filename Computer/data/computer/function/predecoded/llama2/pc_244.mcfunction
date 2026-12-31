@@ -1,6 +1,4 @@
-# add x15, x15, x10
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"}]}
-execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x15",b:"x10"}
-data modify storage computer:cpu x15 set from storage computer:alu result
+# slli x15, x15, 1
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":1073741824},2]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":1073741824},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 248
 return 1

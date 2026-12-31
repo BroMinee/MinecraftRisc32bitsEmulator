@@ -1,6 +1,7 @@
-# addi x10, x15, -48
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},-48]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x15",imm:-48}
-data modify storage computer:cpu x10 set from storage computer:alu result
+# fdiv.s f1, f10, f1
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f10",b:"f1",c:"f1",rd:"f1"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f1 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7708
 return 1

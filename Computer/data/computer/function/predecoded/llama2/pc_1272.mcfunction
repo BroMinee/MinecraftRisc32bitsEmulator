@@ -1,4 +1,6 @@
-# addi x28, x12, 0
-data modify storage computer:cpu x28 set from storage computer:cpu x12
+# fcvt.s.w f22, x21
+data modify storage computer:cpu rs1_val set from storage computer:cpu x21
+function computer:instruction/fcvt.s.w
+data modify storage computer:cpu f22 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1276
 return 1

@@ -1,7 +1,7 @@
-# divu x6, x30, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x30
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/divu
-data modify storage computer:cpu x6 set from storage computer:alu result
+# fsgnj.s f15, f10, f10
+data modify storage computer:cpu rs1_val set from storage computer:cpu f10
+data modify storage computer:cpu rs2_val set from storage computer:cpu f10
+function computer:instruction/fsgnj.s
+data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 6928
 return 1

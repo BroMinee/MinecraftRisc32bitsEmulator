@@ -1,7 +1,7 @@
-# andi x13, x17, -4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x17
-data modify storage computer:cpu imm set value -4
-function computer:instruction/andi
-data modify storage computer:cpu x13 set from storage computer:alu result
+# sw x13, 0(x2)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
+data modify storage computer:cpu rs2_val set from storage computer:cpu x13
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 9584
 return 1

@@ -1,45 +1,25 @@
-# 7 instructions, from pc 7908 to 7932
-execute unless score _n_cycles Time matches 7.. run return fail
-scoreboard players remove _n_cycles Time 7
-scoreboard players add cycle stats 7
-scoreboard players add pc_predecoded_hit alu 7
-# lui x14, 1073152
-data modify storage computer:cpu x14 set value 1073152
-# addi x15, x10, 3
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},3]}
-execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:3}
-data modify storage computer:cpu x15 set from storage computer:alu result
-# lw x10, 788(x14)
-data modify storage computer:cpu pc set value 7916
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},788]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x14",imm:788}
-function computer:instruction/fast/lw
+# 4 instructions, from pc 7908 to 7920
+execute unless score _n_cycles Time matches 4.. run return fail
+scoreboard players remove _n_cycles Time 4
+scoreboard players add cycle stats 4
+scoreboard players add pc_predecoded_hit alu 4
+# fmv.w.x f14, x0
+data modify storage computer:cpu rs1_val set from storage computer:cpu x0
+function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x10 set from storage computer:alu result
-# andi x15, x15, -4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value -4
-function computer:instruction/andi
+data modify storage computer:cpu f14 set from storage computer:alu result
+# fsgnj.s f15, f10, f10
+data modify storage computer:cpu rs1_val set from storage computer:cpu f10
+data modify storage computer:cpu rs2_val set from storage computer:cpu f10
+function computer:instruction/fsgnj.s
+data modify storage computer:cpu f15 set from storage computer:alu result
+# feq.s x15, f11, f14
+data modify storage computer:cpu rs1_val set from storage computer:cpu f11
+data modify storage computer:cpu rs2_val set from storage computer:cpu f14
+function computer:instruction/feq.s
 data modify storage computer:cpu x15 set from storage computer:alu result
-# add x15, x10, x15
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"}]}
-execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x10",b:"x15"}
-data modify storage computer:cpu x15 set from storage computer:alu result
-# sw x15, 788(x14)
-data modify storage computer:cpu pc set value 7928
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},788]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x14",imm:788}
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/fast/sw
-execute if score error stats matches 1.. run return 1
-execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:7932,rest:1}
-execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:7932,rest:1}
-# jalr x0, 0(x1)
-data modify storage computer:cpu pc set value 7932
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 0
-function computer:instruction/jalr
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu pc set from storage computer:alu result
-execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
+# bne x15, x0, 212
+execute store result score _rs1 alu run data get storage computer:cpu x15
+data modify storage computer:cpu pc set value 7924
+execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8132
 return 1

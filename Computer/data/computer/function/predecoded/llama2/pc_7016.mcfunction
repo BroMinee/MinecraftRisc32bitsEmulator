@@ -1,7 +1,6 @@
-# sltu x12, x0, x12
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/sltu
-data modify storage computer:cpu x12 set from storage computer:alu result
+# fcvt.s.w f10, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+function computer:instruction/fcvt.s.w
+data modify storage computer:cpu f10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7020
 return 1

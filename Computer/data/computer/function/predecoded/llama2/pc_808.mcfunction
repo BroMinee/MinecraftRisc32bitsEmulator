@@ -1,7 +1,6 @@
-# fsw f21, 808(x2)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},808]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:808}
-data modify storage computer:cpu rs2_val set from storage computer:cpu f21
-function computer:instruction/fast/fsw
+# add x10, x10, x19
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x10",b:"x19"}
+data modify storage computer:cpu x10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 812
 return 1

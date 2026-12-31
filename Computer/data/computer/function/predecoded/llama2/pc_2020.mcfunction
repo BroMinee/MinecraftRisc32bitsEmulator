@@ -1,4 +1,8 @@
-# addi x24, x0, 0
-data modify storage computer:cpu x24 set value 0
+# flw f3, 20(x20)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},20]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x20",imm:20}
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f3 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2024
 return 1

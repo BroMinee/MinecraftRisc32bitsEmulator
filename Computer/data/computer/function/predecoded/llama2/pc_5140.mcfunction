@@ -1,7 +1,6 @@
-# flt.s x14, f10, f15
-data modify storage computer:cpu rs1_val set from storage computer:cpu f10
+# fsw f15, 0(x14)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
 data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/flt.s
-data modify storage computer:cpu x14 set from storage computer:alu result
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 5144
 return 1

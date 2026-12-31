@@ -3,12 +3,11 @@ execute unless score _n_cycles Time matches 2.. run return fail
 scoreboard players remove _n_cycles Time 2
 scoreboard players add cycle stats 2
 scoreboard players add pc_predecoded_hit alu 2
-# addi x30, x13, 0
-data modify storage computer:cpu x30 set from storage computer:cpu x13
-# bgeu x12, x13, 1024
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu rs2_val set from storage computer:cpu x13
-function computer:instruction/bgeu
+# addi x17, x0, 0
+data modify storage computer:cpu x17 set value 0
+# blt x17, x13, -660
+execute store result score _rs1 alu run data get storage computer:cpu x17
+execute store result score _rs2 alu run data get storage computer:cpu x13
 data modify storage computer:cpu pc set value 6596
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 7616
+execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 5932
 return 1

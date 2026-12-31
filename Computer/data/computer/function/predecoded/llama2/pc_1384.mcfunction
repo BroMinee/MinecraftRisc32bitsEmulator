@@ -1,7 +1,7 @@
-# fmv.w.x f15, x0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-function computer:instruction/fmv.w.x
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f15 set from storage computer:alu result
+# mul x14, x27, x12
+data modify storage computer:cpu rs1_val set from storage computer:cpu x27
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+function computer:instruction/mul
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1388
 return 1

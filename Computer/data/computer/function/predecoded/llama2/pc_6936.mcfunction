@@ -1,7 +1,4 @@
-# mulhu x7, x14, x8
-data modify storage computer:cpu rs1_val set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x8
-function computer:instruction/mulhu
-data modify storage computer:cpu x7 set from storage computer:alu result
+# lui x15, 12288
+data modify storage computer:cpu x15 set value 12288
 data modify storage computer:cpu pc set value 6940
 return 1

@@ -1,7 +1,7 @@
-# feq.s x14, f13, f11
-data modify storage computer:cpu rs1_val set from storage computer:cpu f13
-data modify storage computer:cpu rs2_val set from storage computer:cpu f11
-function computer:instruction/feq.s
-data modify storage computer:cpu x14 set from storage computer:alu result
+# flw f13, 0(x17)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x17
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f13 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5460
 return 1

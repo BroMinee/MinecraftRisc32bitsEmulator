@@ -1,7 +1,8 @@
-# fle.s x15, f15, f14
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-function computer:instruction/fle.s
-data modify storage computer:cpu x15 set from storage computer:alu result
+# flw f23, 20(x17)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"},20]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x17",imm:20}
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f23 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5484
 return 1

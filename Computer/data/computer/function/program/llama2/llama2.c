@@ -54,6 +54,9 @@ typedef struct {
     float *logits;
     float* key_cache;
     float* value_cache;
+    float* rope_freq;
+    float* rope_cos;
+    float* rope_sin;
 } RunState;
 
 typedef struct {
@@ -74,6 +77,14 @@ static void malloc_run_state(RunState* s, Config* p) {
     s->value_cache = calloc(p->n_layers * p->seq_len * kv_dim, sizeof(float));
     s->att = calloc(p->n_heads * p->seq_len, sizeof(float));
     s->logits = calloc(p->vocab_size, sizeof(float));
+    int head_size = p->dim / p->n_heads;
+    s->rope_freq = calloc(p->dim / 2, sizeof(float));
+    s->rope_cos = calloc(p->dim / 2, sizeof(float));
+    s->rope_sin = calloc(p->dim / 2, sizeof(float));
+    for (int i = 0; i < p->dim; i += 2) {
+        int head_dim = i % head_size;
+        s->rope_freq[i / 2] = 1.0f / powf(10000.0f, head_dim / (float)head_size);
+    }
 }
 
 static void memory_map_weights(TransformerWeights *w, Config* p, float* ptr, int shared_weights) {
@@ -119,6 +130,40 @@ static void build_transformer(Transformer *t) {
 // ----------------------------------------------------------------------------
 // neural net blocks
 
+// Copy of the lib expf, inlined in the hot loops (softmax, SiLU)
+static inline __attribute__((always_inline)) float expf_inline(float x) {
+    if (x > 88.0f) return 3.4028235e+38f;
+    if (x < -88.0f) return 0.0f;
+
+    float ln2 = 0.6931471805599453f;
+    float inv_ln2 = 1.4426950408889634f;
+
+    float kf = x * inv_ln2;
+    int k = (int)(kf + (kf > 0.0f ? 0.5f : -0.5f));
+    float r = x - k * ln2;
+
+    float term = 1.0f;
+    float sum = 1.0f;
+    for (int i = 1; i <= 12; i++) {
+        term *= r / i;
+        sum += term;
+    }
+
+    float pow2 = 1.0f;
+    if (k >= -126) {
+        // 2^k is a normal float: built from its exponent bits, same value as the loops below
+        union { unsigned int u; float f; } bits_pow2;
+        bits_pow2.u = (unsigned int)(k + 127) << 23;
+        pow2 = bits_pow2.f;
+    } else if (k > 0) {
+        for (int i = 0; i < k; i++) pow2 *= 2.0f;
+    } else {
+        for (int i = 0; i < -k; i++) pow2 *= 0.5f;
+    }
+
+    return sum * pow2;
+}
+
 static void rmsnorm(float* o, float* x, float* weight, int size) {
     float ss = 0.0f;
     for (int j = 0; j < size; j++) {
@@ -141,7 +186,7 @@ static void softmax(float* x, int size) {
     }
     float sum = 0.0f;
     for (int i = 0; i < size; i++) {
-        x[i] = expf(x[i] - max_val);
+        x[i] = expf_inline(x[i] - max_val);
         sum += x[i];
     }
     for (int i = 0; i < size; i++) {
@@ -149,15 +194,41 @@ static void softmax(float* x, int size) {
     }
 }
 
-static void matmul(float* xout, float* x, float* w, int n, int d) {
-    for (int i = 0; i < d; i++) {
-        float val = 0.0f;
-        for (int j = 0; j < n; j++) {
-            val += w[i * n + j] * x[j];
+#define MM_LOAD(k) float x##k = x[j + k];
+#define MM_MAC(k) val += wr[k] * x##k;
+#define MM_REP(M) M(0) M(1) M(2) M(3) M(4) M(5) M(6) M(7) M(8) M(9) M(10) M(11) M(12) M(13) M(14) M(15)
+
+// xout = w (d x n) . x, same operations in the same order as the plain loop:
+// x is read 16 values at a time into registers, the partial sums go through xout.
+static __attribute__((noinline)) void matmul(float* xout, float* x, float* w, int n, int d) {
+    int j = 0;
+    for (; j + 16 <= n; j += 16) {
+        MM_REP(MM_LOAD)
+        float* wr = w + j;
+        for (int i = 0; i < d; i++) {
+            float val = j == 0 ? 0.0f : xout[i];
+            MM_REP(MM_MAC)
+            xout[i] = val;
+            wr += n;
         }
-        xout[i] = val;
+    }
+    if (j < n) {
+        for (int i = 0; i < d; i++) {
+            float val = j == 0 ? 0.0f : xout[i];
+            for (int k = j; k < n; k++) {
+                val += w[i * n + k] * x[k];
+            }
+            xout[i] = val;
+        }
     }
 }
+
+#define HS_REP(M) M(0) M(1) M(2) M(3) M(4) M(5) M(6) M(7)
+#define HS_LOAD_Q(n) float q##n = q[n];
+#define HS_DOT(n) score += q##n * k[n];
+#define HS_ZERO(n) float xb##n = 0.0f;
+#define HS_ACC(n) xb##n += a * v[n];
+#define HS_STORE(n) xb[n] = xb##n;
 
 static float* forward(Transformer* transformer, int token, int pos) {
     Config* p = &transformer->config;
@@ -173,6 +244,14 @@ static float* forward(Transformer* transformer, int token, int pos) {
     float* content_row = w->token_embedding_table + token * dim;
     memcpy(x, content_row, dim * sizeof(*x));
 
+    // RoPE rotation factors depend only on pos: computed once for all layers
+    for (int i = 0; i < dim; i += 2) {
+        float val = pos * s->rope_freq[i / 2];
+        s->rope_cos[i / 2] = cosf(val);
+        s->rope_sin[i / 2] = sinf(val);
+    }
+    float score_scale = sqrtf(head_size);
+
     for (unsigned long long l = 0; l < p->n_layers; l++) {
         rmsnorm(s->xb, x, w->rms_att_weight + l*dim, dim);
         int loff = l * p->seq_len * kv_dim;
@@ -183,11 +262,8 @@ static float* forward(Transformer* transformer, int token, int pos) {
         matmul(s->v, s->xb, w->wv + l*dim*kv_dim, dim, kv_dim);
 
         for (int i = 0; i < dim; i += 2) {
-            int head_dim = i % head_size;
-            float freq = 1.0f / powf(10000.0f, head_dim / (float)head_size);
-            float val = pos * freq;
-            float fcr = cosf(val);
-            float fci = sinf(val);
+            float fcr = s->rope_cos[i / 2];
+            float fci = s->rope_sin[i / 2];
             int rotn = i < kv_dim ? 2 : 1;
             for (int v = 0; v < rotn; v++) {
                 float* vec = v == 0 ? s->q : s->k;
@@ -198,7 +274,29 @@ static float* forward(Transformer* transformer, int token, int pos) {
             }
         }
 
-        for (int h = 0; h < p->n_heads; h++) {
+        for (int h = 0; h < p->n_heads && head_size == 8; h++) {
+            // head_size 8: q and the xb accumulators stay in registers, same operations in the same order
+            float* q = s->q + h * 8;
+            float* att = s->att + h * p->seq_len;
+            HS_REP(HS_LOAD_Q)
+            for (int t = 0; t <= pos; t++) {
+                float* k = s->key_cache + loff + t * kv_dim + (h / kv_mul) * 8;
+                float score = 0.0f;
+                HS_REP(HS_DOT)
+                score /= score_scale;
+                att[t] = score;
+            }
+            softmax(att, pos + 1);
+            HS_REP(HS_ZERO)
+            for (int t = 0; t <= pos; t++) {
+                float* v = s->value_cache + loff + t * kv_dim + (h / kv_mul) * 8;
+                float a = att[t];
+                HS_REP(HS_ACC)
+            }
+            float* xb = s->xb + h * 8;
+            HS_REP(HS_STORE)
+        }
+        for (int h = 0; h < p->n_heads && head_size != 8; h++) {
             float* q = s->q + h * head_size;
             float* att = s->att + h * p->seq_len;
             for (int t = 0; t <= pos; t++) {
@@ -207,7 +305,7 @@ static float* forward(Transformer* transformer, int token, int pos) {
                 for (int i = 0; i < head_size; i++) {
                     score += q[i] * k[i];
                 }
-                score /= sqrtf(head_size);
+                score /= score_scale;
                 att[t] = score;
             }
             softmax(att, pos + 1);
@@ -231,7 +329,7 @@ static float* forward(Transformer* transformer, int token, int pos) {
         matmul(s->hb2, s->xb, w->w3 + l*dim*hidden_dim, dim, hidden_dim);
         for (int i = 0; i < hidden_dim; i++) {
             float val = s->hb[i];
-            val *= (1.0f / (1.0f + expf(-val)));
+            val *= (1.0f / (1.0f + expf_inline(-val)));
             val *= s->hb2[i];
             s->hb[i] = val;
         }

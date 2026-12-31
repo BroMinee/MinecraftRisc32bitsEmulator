@@ -1,4 +1,6 @@
-# lui x14, 268304384
-data modify storage computer:cpu x14 set value 268304384
+# fmul.s f7, f10, f3
+data modify storage computer:cpu f7 set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f3"}]}
+execute if data storage computer:cpu {f7:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f10",b:"f3",c:"f3",rd:"f7"}
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 7056
 return 1

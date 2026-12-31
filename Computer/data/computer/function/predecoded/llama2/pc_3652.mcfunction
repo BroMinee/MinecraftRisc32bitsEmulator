@@ -1,6 +1,8 @@
-# blt x0, x27, -2276
-execute store result score _rs1 alu run data get storage computer:cpu x0
-execute store result score _rs2 alu run data get storage computer:cpu x27
+# sw x19, 64(x2)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},64]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:64}
+data modify storage computer:cpu rs2_val set from storage computer:cpu x19
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 3656
-execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 1376
 return 1

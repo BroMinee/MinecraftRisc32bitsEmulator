@@ -1,6 +1,4 @@
-# fsw f15, 0(x11)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x11
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fast/fsw
+# addi x13, x20, 0
+data modify storage computer:cpu x13 set from storage computer:cpu x20
 data modify storage computer:cpu pc set value 1676
 return 1

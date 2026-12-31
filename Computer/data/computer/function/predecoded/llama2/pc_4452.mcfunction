@@ -1,5 +1,4 @@
-# bne x15, x0, 320
-execute store result score _rs1 alu run data get storage computer:cpu x15
+# addi x14, x0, 0
+data modify storage computer:cpu x14 set value 0
 data modify storage computer:cpu pc set value 4456
-execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 4772
 return 1

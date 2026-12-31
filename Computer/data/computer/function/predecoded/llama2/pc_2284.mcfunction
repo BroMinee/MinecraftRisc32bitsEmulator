@@ -1,4 +1,7 @@
-# addi x10, x17, 0
-data modify storage computer:cpu x10 set from storage computer:cpu x17
+# fsw f11, 16(x26)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x26"},16]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x26",imm:16}
+data modify storage computer:cpu rs2_val set from storage computer:cpu f11
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 2288
 return 1

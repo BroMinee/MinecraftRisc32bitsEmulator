@@ -1,7 +1,4 @@
-# flw f14, 0(x15)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x15
-function computer:instruction/fast/flw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f14 set from storage computer:alu result
+# slli x15, x15, 23
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":256},8388608]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":256},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 2808
 return 1

@@ -1,7 +1,7 @@
-# andi x14, x14, 15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x14
-data modify storage computer:cpu imm set value 15
-function computer:instruction/andi
-data modify storage computer:cpu x14 set from storage computer:alu result
+# fmadd f10, f10, f12, f15
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f12"}]},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmadd",a:"f10",b:"f12",c:"f15",rd:"f10"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7240
 return 1

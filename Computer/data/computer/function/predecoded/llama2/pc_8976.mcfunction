@@ -1,5 +1,6 @@
-# blt x10, x0, 64
-execute store result score _rs1 alu run data get storage computer:cpu x10
+# addi x31, x31, -819
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},-819]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x31",imm:-819}
+data modify storage computer:cpu x31 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8980
-execute if score _rs1 alu matches ..-1 run data modify storage computer:cpu pc set value 9040
 return 1
