@@ -25,7 +25,7 @@ execute if score predecoded alu matches 0 run return run function computer:cycle
 data modify storage computer:cpu pc set value 20
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
 data modify storage computer:cpu rs2_val set from storage computer:cpu x3
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:24,rest:1}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:24,rest:1}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:floor_mod",
+  "left": {
+    "type": "minecraft:floor_div",
+    "left": {
+      "type": "minecraft:storage",
+      "storage": "computer:alu",
+      "path": "result"
+    },
+    "right": {
+      "type": "minecraft:pow",
+      "base": 256,
+      "exponent": {
+        "type": "minecraft:floor_mod",
+        "left": {
+          "type": "minecraft:storage",
+          "storage": "computer:cpu",
+          "path": "_mem_addr"
+        },
+        "right": 4
+      }
+    }
+  },
+  "right": 65536
+}

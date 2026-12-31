@@ -19,51 +19,41 @@ data modify storage computer:cpu x2 set from storage computer:alu result
 data modify storage computer:cpu pc set value 20
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x0
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:24,rest:4}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:24,rest:4}
 # sb x2, 8(x0)
 data modify storage computer:cpu pc set value 24
-data modify storage computer:alu a set from storage computer:cpu x0
-data modify storage computer:alu b set value 8
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+data modify storage computer:cpu _mem_addr set value 8
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:28,rest:3}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:28,rest:3}
 # sb x2, 4(x0)
 data modify storage computer:cpu pc set value 28
-data modify storage computer:alu a set from storage computer:cpu x0
-data modify storage computer:alu b set value 4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+data modify storage computer:cpu _mem_addr set value 4
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:32,rest:2}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:32,rest:2}
 # sb x2, -3(x1)
 data modify storage computer:cpu pc set value 32
-data modify storage computer:alu a set from storage computer:cpu x1
-data modify storage computer:alu b set value -3
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-3]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x1",imm:-3}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:36,rest:1}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:36,rest:1}
 # sb x2, -7(x1)
 data modify storage computer:cpu pc set value 36
-data modify storage computer:alu a set from storage computer:cpu x1
-data modify storage computer:alu b set value -7
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-7]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x1",imm:-7}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
-function computer:instruction/sb
+function computer:instruction/fast/sb
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 40
 return 1

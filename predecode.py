@@ -311,18 +311,21 @@ def _op(pc, word):
 
 
 def _mem_addr(rs1, imm):
-    """Lines computing computer:cpu _mem_addr = x[rs1] + imm (as cpu/execute/load and store)."""
+    """Lines computing computer:cpu _mem_addr = x[rs1] + imm (as cpu/execute/load and store).
+
+    The number provider fails only on int32 overflow: then memory/__internal/addr_overflow wraps it."""
     if imm == 0:
         return [f"data modify storage computer:cpu _mem_addr set from storage computer:cpu x{rs1}"]
-    return [f"data modify storage computer:alu a set from storage computer:cpu x{rs1}",
-            f"data modify storage computer:alu b set value {imm}",
-            "function computer:alu/int/add",
-            "data modify storage computer:cpu _mem_addr set from storage computer:alu result"]
+    if rs1 == 0:
+        return [f"data modify storage computer:cpu _mem_addr set value {imm}"]
+    add = {"type": "minecraft:add", "inputs": [_xnode(rs1), imm]}
+    return [f"execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run {_compute(add)}",
+            f'execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {{a:"x{rs1}",imm:{imm}}}']
 
 
-# Word accesses: instruction/fast/<name> reads or writes the RAM cell directly when the address is aligned,
-# below the MMIO area (and outside the code for stores), and falls back to instruction/<name> otherwise.
-FAST_MEMORY = {"lw": "fast/lw", "sw": "fast/sw", "flw": "fast/flw", "fsw": "fast/fsw"}
+# Memory accesses: instruction/fast/<name> reads or writes the RAM cell directly (words: when the address is
+# aligned and outside the MMIO area; stores: outside the code), and falls back to instruction/<name> otherwise.
+FAST_MEMORY = {name: f"fast/{name}" for name in ("lw", "sw", "flw", "fsw", "lb", "lbu", "lh", "lhu", "sb", "sh")}
 
 
 def _load(pc, word):

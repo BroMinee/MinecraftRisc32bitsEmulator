@@ -13,22 +13,17 @@ execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_r
 data modify storage computer:cpu x1 set from storage computer:alu result
 # lhu x3, 4(x0)
 data modify storage computer:cpu pc set value 8
-data modify storage computer:alu a set from storage computer:cpu x0
-data modify storage computer:alu b set value 4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lhu
+data modify storage computer:cpu _mem_addr set value 4
+function computer:instruction/fast/lhu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x3 set from storage computer:alu result
 # addi x1, x0, 8
 data modify storage computer:cpu x1 set value 8
 # lhu x4, -4(x1)
 data modify storage computer:cpu pc set value 16
-data modify storage computer:alu a set from storage computer:cpu x1
-data modify storage computer:alu b set value -4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lhu
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-4]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x1",imm:-4}
+function computer:instruction/fast/lhu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x4 set from storage computer:alu result
 data modify storage computer:cpu pc set value 20

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:floor_div",
+      "left": {
+        "type": "minecraft:storage",
+        "storage": "computer:cpu",
+        "path": "_mem_addr"
+      },
+      "right": 4
+    },
+    4
+  ]
+}

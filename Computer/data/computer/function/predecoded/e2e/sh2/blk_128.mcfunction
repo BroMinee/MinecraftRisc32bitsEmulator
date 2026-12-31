@@ -13,7 +13,7 @@ data modify storage computer:cpu x2 set value 128
 data modify storage computer:cpu pc set value 136
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
 data modify storage computer:cpu rs2_val set from storage computer:cpu x1
-function computer:instruction/sh
+function computer:instruction/fast/sh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 140
 return 1
