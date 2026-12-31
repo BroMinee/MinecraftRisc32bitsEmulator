@@ -25,11 +25,9 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fdiv.s f31, f0, f1
 data modify storage computer:cpu pc set value 20
-data modify storage computer:cpu rs1_val set from storage computer:cpu f0
-data modify storage computer:cpu rs2_val set from storage computer:cpu f1
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f31 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f0"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:cpu {f31:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f0",b:"f1",c:"f1",rd:"f31"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f31 set from storage computer:alu result
 # lui x1, 1078530048
 data modify storage computer:cpu x1 set value 1078530048
 # addi x1, x1, -37
@@ -56,11 +54,9 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fdiv.s f29, f0, f1
 data modify storage computer:cpu pc set value 48
-data modify storage computer:cpu rs1_val set from storage computer:cpu f0
-data modify storage computer:cpu rs2_val set from storage computer:cpu f1
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f29 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f0"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:cpu {f29:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f0",b:"f1",c:"f1",rd:"f29"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f29 set from storage computer:alu result
 # lui x1, 1900670976
 data modify storage computer:cpu x1 set value 1900670976
 # addi x1, x1, 714
@@ -87,11 +83,9 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fdiv.s f28, f0, f1
 data modify storage computer:cpu pc set value 76
-data modify storage computer:cpu rs1_val set from storage computer:cpu f0
-data modify storage computer:cpu rs2_val set from storage computer:cpu f1
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f28 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f0"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:cpu {f28:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f0",b:"f1",c:"f1",rd:"f28"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f28 set from storage computer:alu result
 # lui x1, 241905664
 data modify storage computer:cpu x1 set value 241905664
 # addi x1, x1, -1706
@@ -118,11 +112,9 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # fdiv.s f27, f0, f1
 data modify storage computer:cpu pc set value 104
-data modify storage computer:cpu rs1_val set from storage computer:cpu f0
-data modify storage computer:cpu rs2_val set from storage computer:cpu f1
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f27 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f0"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f1"}}
+execute if data storage computer:cpu {f27:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f0",b:"f1",c:"f1",rd:"f27"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f27 set from storage computer:alu result
 # lui x1, -940498944
 data modify storage computer:cpu x1 set value -940498944
 # addi x1, x1, 101

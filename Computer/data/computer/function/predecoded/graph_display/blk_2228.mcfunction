@@ -19,9 +19,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f9 set from storage computer:alu result
 # fmul.s f14, f14, f15
 data modify storage computer:cpu pc set value 2240
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fmul.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f14",b:"f15",c:"f15",rd:"f14"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # lui x29, 8192
@@ -44,9 +43,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f19 set from storage computer:alu result
 # fdiv.s f9, f14, f9
 data modify storage computer:cpu pc set value 2260
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f9
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f9",c:"f9",rd:"f9"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f9 set from storage computer:alu result
 # lui x29, 8192
@@ -78,9 +76,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f23 set from storage computer:alu result
 # fdiv.s f20, f14, f20
 data modify storage computer:cpu pc set value 2288
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f20
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f20"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f20",c:"f20",rd:"f20"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f20 set from storage computer:alu result
 # lui x29, 8192
@@ -112,9 +109,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f29 set from storage computer:alu result
 # fdiv.s f19, f14, f19
 data modify storage computer:cpu pc set value 2316
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f19
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f19"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f19",c:"f19",rd:"f19"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f19 set from storage computer:alu result
 # lui x29, 8192
@@ -134,44 +130,37 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f31 set from storage computer:alu result
 # fmul.s f9, f9, f15
 data modify storage computer:cpu pc set value 2332
-data modify storage computer:cpu rs1_val set from storage computer:cpu f9
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fmul.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f9",b:"f15",c:"f15",rd:"f9"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f9 set from storage computer:alu result
 # fdiv.s f21, f14, f21
 data modify storage computer:cpu pc set value 2336
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f21
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f21"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f21",c:"f21",rd:"f21"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f21 set from storage computer:alu result
 # fadd.s f15, f15, f9
 data modify storage computer:cpu pc set value 2340
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f9
-function computer:instruction/fadd.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f15",b:"f9",c:"f9",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # fmul.s f9, f20, f9
 data modify storage computer:cpu pc set value 2344
-data modify storage computer:cpu rs1_val set from storage computer:cpu f20
-data modify storage computer:cpu rs2_val set from storage computer:cpu f9
-function computer:instruction/fmul.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f20"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f20",b:"f9",c:"f9",rd:"f9"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f9 set from storage computer:alu result
 # fdiv.s f20, f14, f24
 data modify storage computer:cpu pc set value 2348
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f24
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f20 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f24"}}
+execute if data storage computer:cpu {f20:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f24",c:"f24",rd:"f20"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f20 set from storage computer:alu result
 # fadd.s f15, f15, f9
 data modify storage computer:cpu pc set value 2352
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f9
-function computer:instruction/fadd.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f15",b:"f9",c:"f9",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2356

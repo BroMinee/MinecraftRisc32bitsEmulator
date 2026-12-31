@@ -23,20 +23,14 @@ data modify storage computer:cpu f18 set from storage computer:alu result
 data modify storage computer:cpu x20 set value 0
 # fnmsub f8, f15, f14, f11
 data modify storage computer:cpu pc set value 1164
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-data modify storage computer:cpu rs3_val set from storage computer:cpu f11
-function computer:instruction/fnmsub
+data modify storage computer:cpu f8 set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:negate","input":{"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]}},{"type":"minecraft:storage","storage":"computer:cpu","path":"f11"}]}
+execute if data storage computer:cpu {f8:0.0f} run function computer:instruction/fast/float_slow {op:"fnmsub",a:"f15",b:"f14",c:"f11",rd:"f8"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f8 set from storage computer:alu result
 # fmadd f19, f15, f14, f12
 data modify storage computer:cpu pc set value 1168
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-data modify storage computer:cpu rs3_val set from storage computer:cpu f12
-function computer:instruction/fmadd
+data modify storage computer:cpu f19 set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]},{"type":"minecraft:storage","storage":"computer:cpu","path":"f12"}]}
+execute if data storage computer:cpu {f19:0.0f} run function computer:instruction/fast/float_slow {op:"fmadd",a:"f15",b:"f14",c:"f12",rd:"f19"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f19 set from storage computer:alu result
 # addi x21, x0, -1
 data modify storage computer:cpu x21 set value -1
 # addi x22, x0, 63
@@ -45,11 +39,9 @@ data modify storage computer:cpu x22 set value 63
 data modify storage computer:cpu x23 set value 64
 # fsub.s f9, f19, f8
 data modify storage computer:cpu pc set value 1184
-data modify storage computer:cpu rs1_val set from storage computer:cpu f19
-data modify storage computer:cpu rs2_val set from storage computer:cpu f8
-function computer:instruction/fsub.s
+data modify storage computer:cpu f9 set compute default float {"type":"minecraft:sub","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f19"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f8"}}
+execute if data storage computer:cpu {f9:0.0f} run function computer:instruction/fast/float_slow {op:"fsub.s",a:"f19",b:"f8",c:"f8",rd:"f9"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f9 set from storage computer:alu result
 # jal x0, 68
 data modify storage computer:cpu pc set value 1256
 return 1

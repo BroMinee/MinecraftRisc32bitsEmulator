@@ -28,9 +28,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
 # fdiv.s f13, f13, f10
 data modify storage computer:cpu pc set value 2440
-data modify storage computer:cpu rs1_val set from storage computer:cpu f13
-data modify storage computer:cpu rs2_val set from storage computer:cpu f10
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f13",b:"f10",c:"f10",rd:"f13"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f13 set from storage computer:alu result
 # lw x13, 8(x2)

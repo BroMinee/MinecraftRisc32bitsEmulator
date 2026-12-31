@@ -4,11 +4,9 @@ scoreboard players remove _n_cycles Time 4
 scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # fdiv.s f10, f20, f27
-data modify storage computer:cpu rs1_val set from storage computer:cpu f20
-data modify storage computer:cpu rs2_val set from storage computer:cpu f27
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f10 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f20"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f27"}}
+execute if data storage computer:cpu {f10:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f20",b:"f27",c:"f27",rd:"f10"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f10 set from storage computer:alu result
 # sw x13, 8(x2)
 data modify storage computer:cpu pc set value 3520
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},8]}
@@ -20,9 +18,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:3524,rest:2}
 # fadd.s f10, f10, f22
 data modify storage computer:cpu pc set value 3524
-data modify storage computer:cpu rs1_val set from storage computer:cpu f10
-data modify storage computer:cpu rs2_val set from storage computer:cpu f22
-function computer:instruction/fadd.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f22"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f10",b:"f22",c:"f22",rd:"f10"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f10 set from storage computer:alu result
 # jal x1, 796

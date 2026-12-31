@@ -4,11 +4,9 @@ scoreboard players remove _n_cycles Time 11
 scoreboard players add cycle stats 11
 scoreboard players add pc_predecoded_hit alu 11
 # fadd.s f15, f10, f23
-data modify storage computer:cpu rs1_val set from storage computer:cpu f10
-data modify storage computer:cpu rs2_val set from storage computer:cpu f23
-function computer:instruction/fadd.s
+data modify storage computer:cpu f15 set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f23"}]}
+execute if data storage computer:cpu {f15:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f10",b:"f23",c:"f23",rd:"f15"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f15 set from storage computer:alu result
 # lw x15, 220(x2)
 data modify storage computer:cpu pc set value 2700
 execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},220]}
@@ -29,9 +27,8 @@ execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_re
 data modify storage computer:cpu x15 set from storage computer:alu result
 # fdiv.s f15, f23, f15
 data modify storage computer:cpu pc set value 2712
-data modify storage computer:cpu rs1_val set from storage computer:cpu f23
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f23"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f23",b:"f15",c:"f15",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # flw f14, 0(x15)
@@ -46,16 +43,14 @@ execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_re
 data modify storage computer:cpu x9 set from storage computer:alu result
 # fmul.s f15, f15, f9
 data modify storage computer:cpu pc set value 2724
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f9
-function computer:instruction/fmul.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f9"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f15",b:"f9",c:"f9",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # fmul.s f15, f14, f15
 data modify storage computer:cpu pc set value 2728
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fmul.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f14",b:"f15",c:"f15",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # fsw f15, 0(x9)

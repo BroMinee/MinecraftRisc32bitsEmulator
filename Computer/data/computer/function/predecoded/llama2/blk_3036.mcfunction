@@ -4,9 +4,8 @@ scoreboard players remove _n_cycles Time 5
 scoreboard players add cycle stats 5
 scoreboard players add pc_predecoded_hit alu 5
 # fdiv.s f15, f15, f8
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f8
-function computer:instruction/fdiv.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f8"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f15",b:"f8",c:"f8",rd:"f15"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # lui x15, 8192
@@ -20,9 +19,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f10 set from storage computer:alu result
 # fadd.s f10, f15, f10
 data modify storage computer:cpu pc set value 3048
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-data modify storage computer:cpu rs2_val set from storage computer:cpu f10
-function computer:instruction/fadd.s
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f15",b:"f10",c:"f10",rd:"f10"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f10 set from storage computer:alu result
 # jal x1, 1272

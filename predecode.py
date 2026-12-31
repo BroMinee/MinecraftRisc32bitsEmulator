@@ -73,6 +73,46 @@ def _call(name, pc_next, rd, setup, dest="x", side_effects=False):
     return lines
 
 
+def _fnode(reg):
+    return {"type": "minecraft:storage", "storage": "computer:cpu", "path": f"f{reg}"}
+
+
+def _float_formula(name, rs1, rs2, rs3=None):
+    """Float number provider of instruction/<name>, same operations in the same order (so the same roundings)."""
+    a, b = _fnode(rs1), _fnode(rs2)
+    if name in ("fadd.s", "fmul.s"):
+        return {"type": "minecraft:add" if name == "fadd.s" else "minecraft:mul", "inputs": [a, b]}
+    if name in ("fsub.s", "fdiv.s"):
+        return {"type": "minecraft:sub" if name == "fsub.s" else "minecraft:div", "left": a, "right": b}
+    product = {"type": "minecraft:mul", "inputs": [a, b]}
+    if name in ("fnmadd", "fnmsub"):
+        product = {"type": "minecraft:negate", "input": product}
+    if name in ("fmadd", "fnmsub"):
+        return {"type": "minecraft:add", "inputs": [product, _fnode(rs3)]}
+    return {"type": "minecraft:sub", "left": product, "right": _fnode(rs3)}  # fmsub, fnmadd
+
+
+def _float_op(name, pc, rd, rs1, rs2, rs3=None):
+    """Lines for f[rd] = instruction/<name>(f[rs1], f[rs2][, f[rs3]]) in one compute.
+
+    A compute that fails (inf/NaN) writes 0.0f: on 0.0f, instruction/fast/float_slow runs instruction/<name>,
+    which gives the same zero or prints the same error. Goes through computer:alu result when rd is a source."""
+    sources = (rs1, rs2) if rs3 is None else (rs1, rs2, rs3)
+    regs = ",".join(f'{k}:"f{r}"' for k, r in zip("abc", sources + (rs2,) * (3 - len(sources))))
+    slow = f'function computer:instruction/fast/float_slow {{op:"{name}",{regs},rd:"f{rd}"}}'
+    compute = f"compute default float {_json(_float_formula(name, *sources))}"
+    if rd in sources:
+        return [f"data modify storage computer:alu result set {compute}",
+                f"execute if data storage computer:alu {{result:0.0f}} run {slow}",
+                GUARD,
+                f"data modify storage computer:cpu f{rd} set from storage computer:alu result",
+                _pc(pc + 4)]
+    return [f"data modify storage computer:cpu f{rd} set {compute}",
+            f"execute if data storage computer:cpu {{f{rd}:0.0f}} run {slow}",
+            GUARD,
+            _pc(pc + 4)]
+
+
 def _xnode(reg):
     return {"type": "minecraft:storage", "storage": "computer:cpu", "path": f"x{reg}"}
 
@@ -203,7 +243,8 @@ def _op_fp(pc, word):
     funct7 = (word >> 25) & 0x7F
     f1, f2, x1 = _fload("rs1_val", rs1), _fload("rs2_val", rs2), _xload("rs1_val", rs1)
     if funct7 in (0x00, 0x04, 0x08, 0x0C):
-        name, setup, dest, args = {0x00: "fadd.s", 0x04: "fsub.s", 0x08: "fmul.s", 0x0C: "fdiv.s"}[funct7], [f1, f2], "f", f"f{rs1}, f{rs2}"
+        name = {0x00: "fadd.s", 0x04: "fsub.s", 0x08: "fmul.s", 0x0C: "fdiv.s"}[funct7]
+        return f"{name} f{rd}, f{rs1}, f{rs2}", _float_op(name, pc, rd, rs1, rs2)
     elif funct7 == 0x10 and funct3 in (0, 1, 2):
         name, setup, dest, args = ("fsgnj.s", "fsgnjn.s", "fsgnjx.s")[funct3], [f1, f2], "f", f"f{rs1}, f{rs2}"
     elif funct7 == 0x14 and funct3 in (0, 1):
@@ -372,9 +413,8 @@ def _store_fp(pc, word):
 def _fma(name):
     def emit_fma(pc, word):
         f = _fields(word)
-        setup = [_fload("rs1_val", f["rs1"]), _fload("rs2_val", f["rs2"]), _fload("rs3_val", f["rs3"])]
         return (f"{name} f{f['rd']}, f{f['rs1']}, f{f['rs2']}, f{f['rs3']}",
-                _call(name, pc + 4, f["rd"], setup, dest="f"))
+                _float_op(name, pc, f["rd"], f["rs1"], f["rs2"], f["rs3"]))
     return emit_fma
 
 

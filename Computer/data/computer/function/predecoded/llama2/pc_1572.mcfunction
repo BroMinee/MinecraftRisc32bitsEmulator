@@ -1,8 +1,6 @@
 # fdiv.s f24, f25, f10
-data modify storage computer:cpu rs1_val set from storage computer:cpu f25
-data modify storage computer:cpu rs2_val set from storage computer:cpu f10
-function computer:instruction/fdiv.s
+data modify storage computer:cpu f24 set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f25"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f10"}}
+execute if data storage computer:cpu {f24:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f25",b:"f10",c:"f10",rd:"f24"}
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f24 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1576
 return 1
