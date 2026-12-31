@@ -29,9 +29,8 @@ data modify storage computer:cpu f31 set from storage computer:alu result
 # lui x1, 897986560
 data modify storage computer:cpu x1 set value 897986560
 # addi x1, x1, 1981
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 1981
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},1981]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:1981}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 28
@@ -57,9 +56,8 @@ data modify storage computer:cpu f30 set from storage computer:alu result
 # lui x1, -956153856
 data modify storage computer:cpu x1 set value -956153856
 # addi x1, x1, 341
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 341
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},341]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:341}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 52
@@ -70,9 +68,8 @@ data modify storage computer:cpu f0 set from storage computer:alu result
 # lui x2, 786161664
 data modify storage computer:cpu x2 set value 786161664
 # addi x2, x2, 1791
-data modify storage computer:cpu rs1_val set from storage computer:cpu x2
-data modify storage computer:cpu imm set value 1791
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},1791]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:1791}
 data modify storage computer:cpu x2 set from storage computer:alu result
 # fmv.w.x f1, x2
 data modify storage computer:cpu pc set value 64
@@ -98,9 +95,8 @@ data modify storage computer:cpu f0 set from storage computer:alu result
 # lui x2, 1088679936
 data modify storage computer:cpu x2 set value 1088679936
 # addi x2, x2, -98
-data modify storage computer:cpu rs1_val set from storage computer:cpu x2
-data modify storage computer:cpu imm set value -98
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},-98]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:-98}
 data modify storage computer:cpu x2 set from storage computer:alu result
 # fmv.w.x f1, x2
 data modify storage computer:cpu pc set value 88
@@ -118,9 +114,8 @@ data modify storage computer:cpu f28 set from storage computer:alu result
 # lui x1, 1206984704
 data modify storage computer:cpu x1 set value 1206984704
 # addi x1, x1, 96
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 96
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},96]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:96}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 104
@@ -146,9 +141,8 @@ data modify storage computer:cpu f27 set from storage computer:alu result
 # lui x1, 786161664
 data modify storage computer:cpu x1 set value 786161664
 # addi x1, x1, 1791
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 1791
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},1791]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:1791}
 data modify storage computer:cpu x1 set from storage computer:alu result
 data modify storage computer:cpu pc set value 128
 return 1

@@ -27,10 +27,7 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # addi x1, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 0
 # fmv.w.x f2, x1
 data modify storage computer:cpu pc set value 152
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
@@ -48,9 +45,8 @@ data modify storage computer:cpu f26 set from storage computer:alu result
 # lui x1, 1073741824
 data modify storage computer:cpu x1 set value 1073741824
 # addi x1, x1, -1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value -1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:-1}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 168
@@ -61,9 +57,8 @@ data modify storage computer:cpu f0 set from storage computer:alu result
 # lui x2, 1073741824
 data modify storage computer:cpu x2 set value 1073741824
 # addi x2, x2, -1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x2
-data modify storage computer:cpu imm set value -1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},-1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:-1}
 data modify storage computer:cpu x2 set from storage computer:alu result
 # fmv.w.x f1, x2
 data modify storage computer:cpu pc set value 180
@@ -72,10 +67,7 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # addi x1, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 0
 # fmv.w.x f2, x1
 data modify storage computer:cpu pc set value 188
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
@@ -93,9 +85,8 @@ data modify storage computer:cpu f24 set from storage computer:alu result
 # lui x1, 1078530048
 data modify storage computer:cpu x1 set value 1078530048
 # addi x1, x1, -37
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value -37
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-37]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:-37}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 204
@@ -106,9 +97,8 @@ data modify storage computer:cpu f0 set from storage computer:alu result
 # lui x2, 1076756480
 data modify storage computer:cpu x2 set value 1076756480
 # addi x2, x2, -1964
-data modify storage computer:cpu rs1_val set from storage computer:cpu x2
-data modify storage computer:cpu imm set value -1964
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},-1964]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:-1964}
 data modify storage computer:cpu x2 set from storage computer:alu result
 # fmv.w.x f1, x2
 data modify storage computer:cpu pc set value 216
@@ -119,9 +109,8 @@ data modify storage computer:cpu f1 set from storage computer:alu result
 # lui x1, 1068826624
 data modify storage computer:cpu x1 set value 1068826624
 # addi x1, x1, 1267
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 1267
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},1267]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:1267}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f2, x1
 data modify storage computer:cpu pc set value 228
@@ -140,9 +129,8 @@ data modify storage computer:cpu f22 set from storage computer:alu result
 # lui x1, -8388608
 data modify storage computer:cpu x1 set value -8388608
 # addi x1, x1, -1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value -1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},-1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:-1}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 244

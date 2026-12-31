@@ -6,10 +6,7 @@ scoreboard players add pc_predecoded_hit alu 4
 # lui x1, -1352667136
 data modify storage computer:cpu x1 set value -1352667136
 # addi x1, x0, 1802
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 1802
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 1802
 # andi x2, x1, 1175
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu imm set value 1175

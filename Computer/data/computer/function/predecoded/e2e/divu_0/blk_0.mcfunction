@@ -4,10 +4,7 @@ scoreboard players remove _n_cycles Time 3
 scoreboard players add cycle stats 3
 scoreboard players add pc_predecoded_hit alu 3
 # addi x1, x0, 16
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 16
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 16
 # divu x2, x0, x1
 data modify storage computer:cpu rs1_val set from storage computer:cpu x0
 data modify storage computer:cpu rs2_val set from storage computer:cpu x1

@@ -32,10 +32,7 @@ function computer:instruction/fcvt.wu.s
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x30 set from storage computer:alu result
 # addi x1, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 0
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 28
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1

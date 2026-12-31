@@ -4,14 +4,12 @@ scoreboard players remove _n_cycles Time 5
 scoreboard players add cycle stats 5
 scoreboard players add pc_predecoded_hit alu 5
 # addi x2, x2, 256
-data modify storage computer:cpu rs1_val set from storage computer:cpu x2
-data modify storage computer:cpu imm set value 256
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},256]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x2",imm:256}
 data modify storage computer:cpu x2 set from storage computer:alu result
 # addi x1, x1, 256
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value 256
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"},256]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x1",imm:256}
 data modify storage computer:cpu x1 set from storage computer:alu result
 # lhu x3, 4(x0)
 data modify storage computer:cpu pc set value 8
@@ -23,10 +21,7 @@ function computer:instruction/lhu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x3 set from storage computer:alu result
 # addi x1, x0, 8
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 8
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 8
 # lhu x4, -4(x1)
 data modify storage computer:cpu pc set value 16
 data modify storage computer:alu a set from storage computer:cpu x1

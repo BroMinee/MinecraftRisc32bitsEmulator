@@ -1,6 +1,6 @@
 # Inputs: computer:alu a, computer:alu b (a + b overflowed int32, so a and b have the same sign)
 # Outputs: computer:alu result
-# Called only by alu/int/add when the fast path failed.
+# Called by alu/int/add (and add_overflow_regs, from pre-decoded code) when the fast path failed.
 
 execute store result score _a alu run data get storage computer:alu a
 # a >= 0: positive overflow, result = a + b - 2^32 = a + b + MIN + MIN

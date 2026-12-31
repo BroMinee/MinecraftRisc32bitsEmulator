@@ -4,10 +4,7 @@ scoreboard players remove _n_cycles Time 32
 scoreboard players add cycle stats 32
 scoreboard players add pc_predecoded_hit alu 32
 # addi x1, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 0
 # fmv.w.x f0, x1
 data modify storage computer:cpu pc set value 4
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
@@ -47,10 +44,7 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 # addi x2, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value 0
 # fmv.w.x f1, x2
 data modify storage computer:cpu pc set value 40
 data modify storage computer:cpu rs1_val set from storage computer:cpu x2
@@ -90,10 +84,7 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # addi x1, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 0
 # fmv.w.x f2, x1
 data modify storage computer:cpu pc set value 76
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1

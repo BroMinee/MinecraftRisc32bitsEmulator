@@ -73,6 +73,44 @@ def _call(name, pc_next, rd, setup, dest="x", side_effects=False):
     return lines
 
 
+def _xnode(reg):
+    return {"type": "minecraft:storage", "storage": "computer:cpu", "path": f"x{reg}"}
+
+
+def _compute(provider):
+    return f"compute default integer {_json(provider)}"
+
+
+def _add_sub(pc, rd, rs1, rs2=None, imm=None, sub=False):
+    """Lines for x[rd] = x[rs1] +/- (x[rs2] or imm), same results as alu/int/add and alu/int/sub.
+
+    The plain number provider fails only on int32 overflow: then alu/int/<add|addi|sub>_overflow_regs computes
+    the wrapped result with alu/int/add_overflow / sub_overflow. Goes through computer:alu result, so rd may
+    be rs1."""
+    rest = [_pc(pc + 4)]
+    if rd == 0:
+        return rest
+    right_zero = imm == 0 if rs2 is None else rs2 == 0
+    if right_zero:
+        return ([f"data modify storage computer:cpu x{rd} set value 0"] if rs1 == 0 else
+                [] if rs1 == rd else [_xload(f"x{rd}", rs1)]) + rest
+    if rs1 == 0 and not sub:
+        if rs2 is None:
+            return [f"data modify storage computer:cpu x{rd} set value {imm}"] + rest
+        return ([] if rs2 == rd else [_xload(f"x{rd}", rs2)]) + rest
+    a = _xnode(rs1) if rs1 != 0 else 0
+    b = _xnode(rs2) if rs2 is not None else imm
+    fast = {"type": "minecraft:sub", "left": a, "right": b} if sub else {"type": "minecraft:add", "inputs": [a, b]}
+    lines = [f"execute store success score _ok alu store result storage computer:alu result int 1 run {_compute(fast)}"]
+    if rs2 is None:
+        overflow = f'addi_overflow_regs {{a:"x{rs1}",imm:{imm}}}'
+    else:
+        overflow = f'{"sub" if sub else "add"}_overflow_regs {{a:"x{rs1}",b:"x{rs2}"}}'
+    lines.append(f"execute if score _ok alu matches 0 run function computer:alu/int/{overflow}")
+    lines.append(f"data modify storage computer:cpu x{rd} set from storage computer:alu result")
+    return lines + rest
+
+
 def _op_imm(pc, word):
     rd = (word >> 7) & 0x1F
     funct3 = (word >> 12) & 0x7
@@ -88,6 +126,8 @@ def _op_imm(pc, word):
                           "right": {"type": "minecraft:storage", "storage": "computer:cpu", "path": f"x{rs1}"}})
         return (f"xori x{rd}, x{rs1}, -1",
                 [f"data modify storage computer:cpu x{rd} set compute default integer {provider}", _pc(pc + 4)])
+    if funct3 == 0:
+        return f"addi x{rd}, x{rs1}, {imm}", _add_sub(pc, rd, rs1, imm=imm)
     if funct3 in names:
         name = names[funct3]
         setup = [load_rs1, f"data modify storage computer:cpu imm set value {imm}"]
@@ -263,8 +303,11 @@ def _op(pc, word):
     else:
         name = {0: "sub" if funct7 == 32 else "add", 1: "sll", 2: "slt", 3: "sltu", 4: "xor",
                 5: "sra" if funct7 == 32 else "srl", 6: "or", 7: "and"}[funct3]
+    asm = f"{name} x{f['rd']}, x{f['rs1']}, x{f['rs2']}"
+    if name in ("add", "sub"):
+        return asm, _add_sub(pc, f["rd"], f["rs1"], rs2=f["rs2"], sub=name == "sub")
     setup = [_xload("rs1_val", f["rs1"]), _xload("rs2_val", f["rs2"])]
-    return f"{name} x{f['rd']}, x{f['rs1']}, x{f['rs2']}", _call(name, pc + 4, f["rd"], setup)
+    return asm, _call(name, pc + 4, f["rd"], setup)
 
 
 def _mem_addr(rs1, imm):

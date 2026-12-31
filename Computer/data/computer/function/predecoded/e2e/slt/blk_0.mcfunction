@@ -4,105 +4,63 @@ scoreboard players remove _n_cycles Time 21
 scoreboard players add cycle stats 21
 scoreboard players add pc_predecoded_hit alu 21
 # addi x1, x0, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 5
 # addi x2, x0, 10
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 10
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value 10
 # slt x3, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x3 set from storage computer:alu result
 # addi x1, x0, 10
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 10
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 10
 # addi x2, x0, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value 5
 # slt x4, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x4 set from storage computer:alu result
 # addi x1, x0, -5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -5
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value -5
 # addi x2, x0, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value 5
 # slt x5, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x5 set from storage computer:alu result
 # addi x1, x0, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 5
 # addi x2, x0, -5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -5
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value -5
 # slt x6, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x6 set from storage computer:alu result
 # addi x1, x0, -10
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -10
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value -10
 # addi x2, x0, -5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -5
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value -5
 # slt x7, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x7 set from storage computer:alu result
 # addi x1, x0, -5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -5
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value -5
 # addi x2, x0, -10
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -10
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value -10
 # slt x8, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
 function computer:instruction/slt
 data modify storage computer:cpu x8 set from storage computer:alu result
 # addi x1, x0, 7
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 7
-function computer:instruction/addi
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set value 7
 # addi x2, x0, 7
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 7
-function computer:instruction/addi
-data modify storage computer:cpu x2 set from storage computer:alu result
+data modify storage computer:cpu x2 set value 7
 # slt x9, x1, x2
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 data modify storage computer:cpu rs2_val set from storage computer:cpu x2
