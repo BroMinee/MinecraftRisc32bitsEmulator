@@ -3,13 +3,15 @@
 
 Connects to the Sniffer DAP endpoint, runs `/jvmtimer profile report <namespace>`,
 reads the `snifferProfilerCountReport` event, resets the timers, and outputs a
-markdown report: a collapsible tree grouped by namespace and path (like the tree
+markdown report: a summary of the emulated CPU (instructions from `cycle stats`, time of the CPU loop,
+µs per instruction, instructions per second), a collapsible tree grouped by namespace and path (like the tree
 view of the Sniffer profiler panel), and a flat table sorted by average time descending.
 
 Requirements:
     - No other DAP client (VS Code) attached: only one DAP session is accepted.
     - jvmtimer in count mode (`/jvmtimer mode count`).
     - If auth is enabled, accept the connection prompt in game.
+    - For the CPU summary: run it right after the program, before anything resets `cycle stats`.
 
 Usage:
     python3 measure_perf.py
@@ -29,6 +31,8 @@ NAMESPACE = os.environ.get("NAMESPACE", "computer")
 # Long enough for the player to accept the in-game connection prompt.
 HANDSHAKE_TIMEOUT = 120
 REQUEST_TIMEOUT = 30
+# Loops that run the emulated CPU: their time is the CPU time of the summary.
+CPU_LOOPS = ("cycle/do_n_cycles", "cycle/run_until_end")
 
 NAN_RESULT = {
     "total_us": float("nan"),
@@ -117,7 +121,9 @@ def entry_to_result(entry):
 
 
 async def measure(namespace):
+    """Return (results by function, value of `cycle stats` or None)."""
     report = None
+    cycles = None
 
     def on_event(msg):
         nonlocal report
@@ -162,6 +168,15 @@ async def measure(namespace):
             if msg.get("type") == "event":
                 on_event(msg)
 
+        body = await dap.request("evaluate", {
+            "expression": "/scoreboard players get cycle stats",
+            "context": "repl",
+        }, on_event=on_event)
+        try:
+            cycles = int(body.get("result"))
+        except (AttributeError, TypeError, ValueError):
+            print(f"Could not read 'cycle stats' (got {body!r}): no CPU summary.")
+
         if report is not None:
             print("\nResetting timers...")
             await dap.request("evaluate", {
@@ -173,8 +188,28 @@ async def measure(namespace):
         await dap.request("disconnect", {}, on_event=on_event)
 
     if report is None:
-        return {}
-    return {entry["function"]: entry_to_result(entry) for entry in report["timers"]}
+        return {}, cycles
+    return {entry["function"]: entry_to_result(entry) for entry in report["timers"]}, cycles
+
+
+def cpu_summary(results, namespace, cycles):
+    """Markdown lines on the emulated CPU: instructions, CPU loop time, µs per instruction, instructions per second."""
+    if cycles is None:
+        return []
+    loops = [(f"{namespace}:{loop}", results[f"{namespace}:{loop}"]) for loop in CPU_LOOPS
+             if f"{namespace}:{loop}" in results and results[f"{namespace}:{loop}"]["count"]]
+    count = f"{cycles:,}".replace(",", "\u202f")
+    lines = ["## Emulated CPU", "", f"- Instructions executed (`cycle stats`): **{count}**"]
+    if not loops:
+        return lines + ["- No CPU loop timer (" + ", ".join(f"`{l}`" for l in CPU_LOOPS) + ") in the report.", ""]
+    total_us = sum(r["total_us"] for _, r in loops)
+    names = " + ".join(f"`{name.partition(':')[2]}`" for name, _ in loops)
+    lines.append(f"- CPU time ({names}): **{format_time(total_us)}**")
+    if cycles > 0 and total_us > 0:
+        per_s = f"{cycles / total_us * 1e6:,.0f}".replace(",", "\u202f")
+        lines += [f"- Per instruction: **{format_time(total_us / cycles)}**", f"- Throughput: **{per_s} instructions/s**"]
+    return lines + ["", "`cycle stats` counts the instructions since the last start of the CPU: run this script right after the "
+                    "program, before it is started again.", ""]
 
 
 def format_row(name, r):
@@ -283,8 +318,8 @@ def tree_view(node, grand_total, depth=0):
     return out
 
 
-def generate_markdown(results):
-    """Generate markdown with a collapsible tree (like the Sniffer profiler tree view) and a flat table sorted by average time."""
+def generate_markdown(results, summary=()):
+    """Generate markdown with the CPU summary, a collapsible tree (like the Sniffer profiler tree view) and a flat table sorted by average time."""
     if not results:
         return "# Performance Report\n\nNo data collected.\n"
 
@@ -298,9 +333,7 @@ def generate_markdown(results):
     by_avg = sorted(results.keys(), key=lambda n: -results[n]['avg_us'] if not math.isnan(results[n]['avg_us']) else float('inf'))
     avg_rows = [format_row(name, results[name]) for name in by_avg]
 
-    md = f"""# Performance Report
-
-## Tree (by total time)
+    md = "# Performance Report\n\n" + "".join(line + "\n" for line in summary) + f"""## Tree (by total time)
 
 """ + tree + f"""
 
@@ -316,7 +349,8 @@ def main():
     only = sys.argv[1:]
 
     print(f"Requesting count report for namespace '{NAMESPACE}'...")
-    results = asyncio.run(measure(NAMESPACE))
+    results, cycles = asyncio.run(measure(NAMESPACE))
+    summary = cpu_summary(results, NAMESPACE, cycles)
 
     if only:
         # Functions asked for but never called are absent from the report: show them as NaN.
@@ -326,7 +360,11 @@ def main():
         r = results[name]
         print(f"  {name}: avg={format_time(r['avg_us'])}, count={r['count']}")
 
-    md = generate_markdown(results)
+    for line in summary:
+        if line.startswith("- "):
+            print("  " + line[2:].replace("**", "").replace("`", ""))
+
+    md = generate_markdown(results, summary)
 
     out_path = "perf_report.md"
     with open(out_path, "w") as f:

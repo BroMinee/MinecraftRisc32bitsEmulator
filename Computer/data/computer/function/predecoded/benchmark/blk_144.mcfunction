@@ -10,38 +10,30 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x10 set from storage computer:alu result
 # lh x11, 4(x31)
 data modify storage computer:cpu pc set value 148
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lh
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},4]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:4}
+function computer:instruction/fast/lh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x11 set from storage computer:alu result
 # lhu x12, 4(x31)
 data modify storage computer:cpu pc set value 152
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lhu
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},4]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:4}
+function computer:instruction/fast/lhu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x12 set from storage computer:alu result
 # lb x13, 6(x31)
 data modify storage computer:cpu pc set value 156
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 6
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lb
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},6]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:6}
+function computer:instruction/fast/lb
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x13 set from storage computer:alu result
 # lbu x14, 6(x31)
 data modify storage computer:cpu pc set value 160
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 6
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lbu
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},6]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:6}
+function computer:instruction/fast/lbu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
 # flw f0, 0(x5)
@@ -52,36 +44,28 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 # flw f1, 4(x5)
 data modify storage computer:cpu pc set value 168
-data modify storage computer:alu a set from storage computer:cpu x5
-data modify storage computer:alu b set value 4
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x5"},4]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x5",imm:4}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # flw f2, 8(x5)
 data modify storage computer:cpu pc set value 172
-data modify storage computer:alu a set from storage computer:cpu x5
-data modify storage computer:alu b set value 8
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x5"},8]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x5",imm:8}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f2 set from storage computer:alu result
 # flw f3, 12(x5)
 data modify storage computer:cpu pc set value 176
-data modify storage computer:alu a set from storage computer:cpu x5
-data modify storage computer:alu b set value 12
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x5"},12]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x5",imm:12}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f3 set from storage computer:alu result
 # fsw f0, 8(x31)
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 8
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},8]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:8}
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
 function computer:instruction/fast/fsw
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:184,rest:22}
@@ -147,25 +131,19 @@ function computer:instruction/fnmadd
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f11 set from storage computer:alu result
 # fsgnj.s f12, f4, f5
-data modify storage computer:cpu pc set value 216
 data modify storage computer:cpu rs1_val set from storage computer:cpu f4
 data modify storage computer:cpu rs2_val set from storage computer:cpu f5
 function computer:instruction/fsgnj.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f12 set from storage computer:alu result
 # fsgnjn.s f13, f4, f5
-data modify storage computer:cpu pc set value 220
 data modify storage computer:cpu rs1_val set from storage computer:cpu f4
 data modify storage computer:cpu rs2_val set from storage computer:cpu f5
 function computer:instruction/fsgnjn.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f13 set from storage computer:alu result
 # fsgnjx.s f14, f4, f5
-data modify storage computer:cpu pc set value 224
 data modify storage computer:cpu rs1_val set from storage computer:cpu f4
 data modify storage computer:cpu rs2_val set from storage computer:cpu f5
 function computer:instruction/fsgnjx.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # fmin.s f15, f4, f5
 data modify storage computer:cpu rs1_val set from storage computer:cpu f4
