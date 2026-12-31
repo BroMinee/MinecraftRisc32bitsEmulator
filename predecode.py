@@ -307,6 +307,11 @@ def _op(pc, word):
     if name in ("add", "sub"):
         return asm, _add_sub(pc, f["rd"], f["rs1"], rs2=f["rs2"], sub=name == "sub")
     setup = [_xload("rs1_val", f["rs1"]), _xload("rs2_val", f["rs2"])]
+    if name in ("and", "or", "xor"):
+        if f["rd"] == 0:
+            return asm, [_pc(pc + 4)]
+        return asm, setup + [f"data modify storage computer:cpu x{f['rd']} set compute default integer computer:alu/{name}_regs",
+                             _pc(pc + 4)]
     return asm, _call(name, pc + 4, f["rd"], setup)
 
 

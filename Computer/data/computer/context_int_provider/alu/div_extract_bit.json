@@ -29,27 +29,43 @@
                     "right": {
                       "type": "minecraft:pow",
                       "base": 2,
-                      "exponent": {"type": "minecraft:storage", "storage": "computer:alu", "path": "stack[-1].i"}
+                      "exponent": {
+                        "type": "minecraft:storage",
+                        "storage": "computer:alu",
+                        "path": "stack[-1].i"
+                      }
                     }
                   },
                   {
                     "type": "minecraft:pow",
                     "base": 2,
-                    "exponent": {"type": "minecraft:storage", "storage": "computer:alu", "path": "stack[-1].i"}
+                    "exponent": {
+                      "type": "minecraft:storage",
+                      "storage": "computer:alu",
+                      "path": "stack[-1].i"
+                    }
                   }
                 ]
               },
               "right": {
                 "type": "minecraft:pow",
                 "base": 2,
-                "exponent": {"type": "minecraft:storage", "storage": "computer:alu", "path": "stack[-1].i"}
+                "exponent": {
+                  "type": "minecraft:storage",
+                  "storage": "computer:alu",
+                  "path": "stack[-1].i"
+                }
               }
             }
           },
           "right": {
             "type": "minecraft:pow",
             "base": 2,
-            "exponent": {"type": "minecraft:storage", "storage": "computer:alu", "path": "stack[-1].i"}
+            "exponent": {
+              "type": "minecraft:storage",
+              "storage": "computer:alu",
+              "path": "stack[-1].i"
+            }
           }
         },
         "right": 2

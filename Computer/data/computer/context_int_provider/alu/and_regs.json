@@ -1,0 +1,1020 @@
+{
+    "type": "minecraft:add",
+    "inputs": [
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:storage",
+                        "storage": "computer:cpu",
+                        "path": "rs1_val"
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:storage",
+                        "storage": "computer:cpu",
+                        "path": "rs2_val"
+                    },
+                    "right": 2
+                }
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 2
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 2
+                    },
+                    "right": 2
+                },
+                2
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 4
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 4
+                    },
+                    "right": 2
+                },
+                4
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 8
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 8
+                    },
+                    "right": 2
+                },
+                8
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 16
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 16
+                    },
+                    "right": 2
+                },
+                16
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 32
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 32
+                    },
+                    "right": 2
+                },
+                32
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 64
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 64
+                    },
+                    "right": 2
+                },
+                64
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 128
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 128
+                    },
+                    "right": 2
+                },
+                128
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 256
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 256
+                    },
+                    "right": 2
+                },
+                256
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 512
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 512
+                    },
+                    "right": 2
+                },
+                512
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 1024
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 1024
+                    },
+                    "right": 2
+                },
+                1024
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 2048
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 2048
+                    },
+                    "right": 2
+                },
+                2048
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 4096
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 4096
+                    },
+                    "right": 2
+                },
+                4096
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 8192
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 8192
+                    },
+                    "right": 2
+                },
+                8192
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 16384
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 16384
+                    },
+                    "right": 2
+                },
+                16384
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 32768
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 32768
+                    },
+                    "right": 2
+                },
+                32768
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 65536
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 65536
+                    },
+                    "right": 2
+                },
+                65536
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 131072
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 131072
+                    },
+                    "right": 2
+                },
+                131072
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 262144
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 262144
+                    },
+                    "right": 2
+                },
+                262144
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 524288
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 524288
+                    },
+                    "right": 2
+                },
+                524288
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 1048576
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 1048576
+                    },
+                    "right": 2
+                },
+                1048576
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 2097152
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 2097152
+                    },
+                    "right": 2
+                },
+                2097152
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 4194304
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 4194304
+                    },
+                    "right": 2
+                },
+                4194304
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 8388608
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 8388608
+                    },
+                    "right": 2
+                },
+                8388608
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 16777216
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 16777216
+                    },
+                    "right": 2
+                },
+                16777216
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 33554432
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 33554432
+                    },
+                    "right": 2
+                },
+                33554432
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 67108864
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 67108864
+                    },
+                    "right": 2
+                },
+                67108864
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 134217728
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 134217728
+                    },
+                    "right": 2
+                },
+                134217728
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 268435456
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 268435456
+                    },
+                    "right": 2
+                },
+                268435456
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 536870912
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 536870912
+                    },
+                    "right": 2
+                },
+                536870912
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 1073741824
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_mod",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 1073741824
+                    },
+                    "right": 2
+                },
+                1073741824
+            ]
+        },
+        {
+            "type": "minecraft:mul",
+            "inputs": [
+                {
+                    "type": "minecraft:floor_div",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs1_val"
+                        },
+                        "right": 1073741824
+                    },
+                    "right": 2
+                },
+                {
+                    "type": "minecraft:floor_div",
+                    "left": {
+                        "type": "minecraft:floor_div",
+                        "left": {
+                            "type": "minecraft:storage",
+                            "storage": "computer:cpu",
+                            "path": "rs2_val"
+                        },
+                        "right": 1073741824
+                    },
+                    "right": 2
+                },
+                -2147483648
+            ]
+        }
+    ]
+}
