@@ -16,9 +16,6 @@ data modify storage computer:cpu imm set value 1175
 function computer:instruction/xori
 data modify storage computer:cpu x2 set from storage computer:alu result
 # xori x3, x1, -1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value -1
-function computer:instruction/xori
-data modify storage computer:cpu x3 set from storage computer:alu result
+data modify storage computer:cpu x3 set compute default integer {"type":"minecraft:sub","left":-1,"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"}}
 data modify storage computer:cpu pc set value 16
 return 1

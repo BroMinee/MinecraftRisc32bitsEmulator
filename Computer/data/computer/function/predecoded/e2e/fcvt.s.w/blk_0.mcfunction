@@ -51,10 +51,7 @@ data modify storage computer:cpu f27 set from storage computer:alu result
 # lui x1, -2147483648
 data modify storage computer:cpu x1 set value -2147483648
 # xori x1, x1, -1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x1
-data modify storage computer:cpu imm set value -1
-function computer:instruction/xori
-data modify storage computer:cpu x1 set from storage computer:alu result
+data modify storage computer:cpu x1 set compute default integer {"type":"minecraft:sub","left":-1,"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x1"}}
 # fcvt.s.w f26, x1
 data modify storage computer:cpu rs1_val set from storage computer:cpu x1
 function computer:instruction/fcvt.s.w

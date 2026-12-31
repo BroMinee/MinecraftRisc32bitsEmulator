@@ -82,6 +82,12 @@ def _op_imm(pc, word):
     shamt = imm & 0x1F
     load_rs1 = _xload("rs1_val", rs1)
     names = {0: "addi", 2: "slti", 3: "sltiu", 4: "xori", 6: "ori", 7: "andi"}
+    if funct3 == 4 and imm == -1 and rd != 0:
+        # not: -1 - x never overflows (MIN -> MAX, MAX -> MIN)
+        provider = _json({"type": "minecraft:sub", "left": -1,
+                          "right": {"type": "minecraft:storage", "storage": "computer:cpu", "path": f"x{rs1}"}})
+        return (f"xori x{rd}, x{rs1}, -1",
+                [f"data modify storage computer:cpu x{rd} set compute default integer {provider}", _pc(pc + 4)])
     if funct3 in names:
         name = names[funct3]
         setup = [load_rs1, f"data modify storage computer:cpu imm set value {imm}"]
