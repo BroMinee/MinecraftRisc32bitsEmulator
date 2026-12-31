@@ -4,6 +4,6 @@ data modify storage computer:alu b set value 64
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
 data modify storage computer:cpu rs2_val set from storage computer:cpu f12
-function computer:instruction/fsw
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 356
 return 1

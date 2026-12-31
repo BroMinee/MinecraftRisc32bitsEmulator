@@ -1,0 +1,14 @@
+# 2 instructions, from pc 7136 to 7140
+execute unless score _n_cycles Time matches 2.. run return fail
+scoreboard players remove _n_cycles Time 2
+scoreboard players add cycle stats 2
+scoreboard players add pc_predecoded_hit alu 2
+# srli x14, x13, 24
+data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},"right":16777216},"right":256}
+# andi x14, x14, 15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+data modify storage computer:cpu imm set value 15
+function computer:instruction/andi
+data modify storage computer:cpu x14 set from storage computer:alu result
+data modify storage computer:cpu pc set value 7144
+return 1

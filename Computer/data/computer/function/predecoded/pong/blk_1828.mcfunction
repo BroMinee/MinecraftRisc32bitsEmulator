@@ -1,0 +1,20 @@
+# 4 instructions, from pc 1828 to 1840
+execute unless score _n_cycles Time matches 4.. run return fail
+scoreboard players remove _n_cycles Time 4
+scoreboard players add cycle stats 4
+scoreboard players add pc_predecoded_hit alu 4
+# addi x11, x27, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x27
+data modify storage computer:cpu imm set value 1
+function computer:instruction/addi
+data modify storage computer:cpu x11 set from storage computer:alu result
+# slli x27, x11, 16
+data modify storage computer:cpu x27 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":32768},65536]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":32768},"right":2},-2147483648]}]}
+# srli x27, x27, 16
+data modify storage computer:cpu x27 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x27"},"right":65536},"right":65536}
+# bne x22, x27, -40
+execute store result score _rs1 alu run data get storage computer:cpu x22
+execute store result score _rs2 alu run data get storage computer:cpu x27
+data modify storage computer:cpu pc set value 1844
+execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 1800
+return 1

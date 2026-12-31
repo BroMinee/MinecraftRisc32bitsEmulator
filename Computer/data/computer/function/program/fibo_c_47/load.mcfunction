@@ -30,6 +30,8 @@ data modify storage computer:ram_56 value set value 32871
 data modify storage computer:ram_56 float_value set value 4.606208182082106e-41f
 data modify storage computer:ram_60 value set value 16
 data modify storage computer:ram_60 float_value set value 2.2420775429197073e-44f
+data modify storage computer:ram_64 value set value 0
+data modify storage computer:ram_64 float_value set value 0.0f
 data modify storage computer:ram_68 value set value 5405187
 data modify storage computer:ram_68 float_value set value 7.574280242488465e-39f
 data modify storage computer:ram_72 value set value 16874497
@@ -43,6 +45,8 @@ data modify storage computer:ram_84 float_value set value 3.363116314379561e-44f
 data modify storage computer:ram_88 value set value -88
 data modify storage computer:ram_92 value set value 8
 data modify storage computer:ram_92 float_value set value 1.1210387714598537e-44f
+data modify storage computer:ram_96 value set value 0
+data modify storage computer:ram_96 float_value set value 0.0f
 data modify storage computer:ram_100 value set value 16
 data modify storage computer:ram_100 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_104 value set value 44
@@ -50,6 +54,8 @@ data modify storage computer:ram_104 float_value set value 6.165713243029195e-44
 data modify storage computer:ram_108 value set value -100
 data modify storage computer:ram_112 value set value 52
 data modify storage computer:ram_112 float_value set value 7.286752014489049e-44f
+data modify storage computer:ram_116 value set value 0
+data modify storage computer:ram_116 float_value set value 0.0f
 function computer:reset
 data modify storage computer:cpu predecoded_prog set value "fibo_c_47"
 scoreboard players set code_start alu 0

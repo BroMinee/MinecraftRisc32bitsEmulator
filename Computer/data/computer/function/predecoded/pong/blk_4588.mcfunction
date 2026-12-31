@@ -1,0 +1,55 @@
+# 9 instructions, from pc 4588 to 4620
+execute unless score _n_cycles Time matches 9.. run return fail
+scoreboard players remove _n_cycles Time 9
+scoreboard players add cycle stats 9
+scoreboard players add pc_predecoded_hit alu 9
+# divu x6, x30, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x30
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/divu
+data modify storage computer:cpu x6 set from storage computer:alu result
+# addi x31, x14, 0
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+data modify storage computer:cpu imm set value 0
+function computer:instruction/addi
+data modify storage computer:cpu x31 set from storage computer:alu result
+# addi x13, x13, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu imm set value 1
+function computer:instruction/addi
+data modify storage computer:cpu x13 set from storage computer:alu result
+# mulhu x7, x14, x8
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x8
+function computer:instruction/mulhu
+data modify storage computer:cpu x7 set from storage computer:alu result
+# remu x30, x30, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x30
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/remu
+data modify storage computer:cpu x30 set from storage computer:alu result
+# srli x14, x7, 3
+data modify storage computer:cpu x14 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x7"},"right":8},"right":536870912}
+# addi x6, x6, 48
+data modify storage computer:cpu rs1_val set from storage computer:cpu x6
+data modify storage computer:cpu imm set value 48
+function computer:instruction/addi
+data modify storage computer:cpu x6 set from storage computer:alu result
+# sb x6, -1(x13)
+data modify storage computer:cpu pc set value 4616
+data modify storage computer:alu a set from storage computer:cpu x13
+data modify storage computer:alu b set value -1
+function computer:alu/int/add
+data modify storage computer:cpu _mem_addr set from storage computer:alu result
+data modify storage computer:cpu rs2_val set from storage computer:cpu x6
+function computer:instruction/sb
+execute if score error stats matches 1.. run return 1
+execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:4620,rest:1}
+execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:4620,rest:1}
+# bltu x9, x31, -32
+data modify storage computer:cpu rs1_val set from storage computer:cpu x9
+data modify storage computer:cpu rs2_val set from storage computer:cpu x31
+function computer:instruction/bltu
+data modify storage computer:cpu pc set value 4624
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 4588
+return 1

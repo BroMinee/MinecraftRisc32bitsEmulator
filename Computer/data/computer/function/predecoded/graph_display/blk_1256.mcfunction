@@ -1,0 +1,63 @@
+# 10 instructions, from pc 1256 to 1292
+execute unless score _n_cycles Time matches 10.. run return fail
+scoreboard players remove _n_cycles Time 10
+scoreboard players add cycle stats 10
+scoreboard players add pc_predecoded_hit alu 10
+# flw f15, 0(x9)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x9
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
+# addi x15, x21, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x21
+data modify storage computer:cpu imm set value 1
+function computer:instruction/addi
+data modify storage computer:cpu x15 set from storage computer:alu result
+# sltu x15, x0, x15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x0
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/sltu
+data modify storage computer:cpu x15 set from storage computer:alu result
+# fsub.s f15, f15, f8
+data modify storage computer:cpu pc set value 1268
+data modify storage computer:cpu rs1_val set from storage computer:cpu f15
+data modify storage computer:cpu rs2_val set from storage computer:cpu f8
+function computer:instruction/fsub.s
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
+# sltu x14, x0, x20
+data modify storage computer:cpu rs1_val set from storage computer:cpu x0
+data modify storage computer:cpu rs2_val set from storage computer:cpu x20
+function computer:instruction/sltu
+data modify storage computer:cpu x14 set from storage computer:alu result
+# and x15, x15, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/and
+data modify storage computer:cpu x15 set from storage computer:alu result
+# fdiv.s f15, f15, f9
+data modify storage computer:cpu pc set value 1280
+data modify storage computer:cpu rs1_val set from storage computer:cpu f15
+data modify storage computer:cpu rs2_val set from storage computer:cpu f9
+function computer:instruction/fdiv.s
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
+# fmul.s f15, f15, f18
+data modify storage computer:cpu pc set value 1284
+data modify storage computer:cpu rs1_val set from storage computer:cpu f15
+data modify storage computer:cpu rs2_val set from storage computer:cpu f18
+function computer:instruction/fmul.s
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
+# fcvt.w.s x19, f15
+data modify storage computer:cpu pc set value 1288
+data modify storage computer:cpu rs1_val set from storage computer:cpu f15
+function computer:instruction/fcvt.w.s
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x19 set from storage computer:alu result
+# bge x22, x19, -100
+execute store result score _rs1 alu run data get storage computer:cpu x22
+execute store result score _rs2 alu run data get storage computer:cpu x19
+data modify storage computer:cpu pc set value 1296
+execute unless score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 1192
+return 1

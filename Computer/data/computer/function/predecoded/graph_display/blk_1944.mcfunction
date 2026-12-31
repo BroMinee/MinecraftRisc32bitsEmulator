@@ -1,0 +1,23 @@
+# 3 instructions, from pc 1944 to 1952
+execute unless score _n_cycles Time matches 3.. run return fail
+scoreboard players remove _n_cycles Time 3
+scoreboard players add cycle stats 3
+scoreboard players add pc_predecoded_hit alu 3
+# flw f29, 1432(x26)
+data modify storage computer:alu a set from storage computer:cpu x26
+data modify storage computer:alu b set value 1432
+function computer:alu/int/add
+data modify storage computer:cpu _mem_addr set from storage computer:alu result
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f29 set from storage computer:alu result
+# flt.s x29, f29, f15
+data modify storage computer:cpu rs1_val set from storage computer:cpu f29
+data modify storage computer:cpu rs2_val set from storage computer:cpu f15
+function computer:instruction/flt.s
+data modify storage computer:cpu x29 set from storage computer:alu result
+# beq x29, x0, 1952
+execute store result score _rs1 alu run data get storage computer:cpu x29
+data modify storage computer:cpu pc set value 1956
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 3904
+return 1

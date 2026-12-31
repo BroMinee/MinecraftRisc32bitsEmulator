@@ -1,0 +1,40 @@
+# 6 instructions, from pc 2544 to 2564
+execute unless score _n_cycles Time matches 6.. run return fail
+scoreboard players remove _n_cycles Time 6
+scoreboard players add cycle stats 6
+scoreboard players add pc_predecoded_hit alu 6
+# flw f13, 0(x12)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x12
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f13 set from storage computer:alu result
+# flw f14, 0(x15)
+data modify storage computer:cpu pc set value 2548
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x15
+function computer:instruction/fast/flw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f14 set from storage computer:alu result
+# addi x15, x15, 4
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 4
+function computer:instruction/addi
+data modify storage computer:cpu x15 set from storage computer:alu result
+# addi x12, x12, 4
+data modify storage computer:cpu rs1_val set from storage computer:cpu x12
+data modify storage computer:cpu imm set value 4
+function computer:instruction/addi
+data modify storage computer:cpu x12 set from storage computer:alu result
+# fmadd f15, f13, f14, f15
+data modify storage computer:cpu pc set value 2560
+data modify storage computer:cpu rs1_val set from storage computer:cpu f13
+data modify storage computer:cpu rs2_val set from storage computer:cpu f14
+data modify storage computer:cpu rs3_val set from storage computer:cpu f15
+function computer:instruction/fmadd
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
+# bne x11, x15, -20
+execute store result score _rs1 alu run data get storage computer:cpu x11
+execute store result score _rs2 alu run data get storage computer:cpu x15
+data modify storage computer:cpu pc set value 2568
+execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 2544
+return 1

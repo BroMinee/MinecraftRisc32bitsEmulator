@@ -1,8 +1,4 @@
 # srli x19, x19, 16
-data modify storage computer:cpu rs1_val set from storage computer:cpu x19
-data modify storage computer:cpu shamt set value 16
-function computer:instruction/srli
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x19 set from storage computer:alu result
+data modify storage computer:cpu x19 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},"right":65536},"right":65536}
 data modify storage computer:cpu pc set value 172
 return 1

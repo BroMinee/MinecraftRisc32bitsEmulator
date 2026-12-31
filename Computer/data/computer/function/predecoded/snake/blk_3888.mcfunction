@@ -1,0 +1,34 @@
+# 5 instructions, from pc 3888 to 3904
+execute unless score _n_cycles Time matches 5.. run return fail
+scoreboard players remove _n_cycles Time 5
+scoreboard players add cycle stats 5
+scoreboard players add pc_predecoded_hit alu 5
+# lw x14, 0(x2)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
+function computer:instruction/fast/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x14 set from storage computer:alu result
+# lw x30, 0(x14)
+data modify storage computer:cpu pc set value 3892
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+function computer:instruction/fast/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x30 set from storage computer:alu result
+# addi x14, x14, 4
+data modify storage computer:cpu rs1_val set from storage computer:cpu x14
+data modify storage computer:cpu imm set value 4
+function computer:instruction/addi
+data modify storage computer:cpu x14 set from storage computer:alu result
+# sw x14, 0(x2)
+data modify storage computer:cpu pc set value 3900
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
+execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:3904,rest:1}
+execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:3904,rest:1}
+# bge x30, x0, 32
+execute store result score _rs1 alu run data get storage computer:cpu x30
+data modify storage computer:cpu pc set value 3908
+execute unless score _rs1 alu matches ..-1 run data modify storage computer:cpu pc set value 3936
+return 1

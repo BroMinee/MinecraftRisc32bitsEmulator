@@ -1,8 +1,4 @@
 # srli x8, x10, 3
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu shamt set value 3
-function computer:instruction/srli
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x8 set from storage computer:alu result
+data modify storage computer:cpu x8 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},"right":8},"right":536870912}
 data modify storage computer:cpu pc set value 6324
 return 1

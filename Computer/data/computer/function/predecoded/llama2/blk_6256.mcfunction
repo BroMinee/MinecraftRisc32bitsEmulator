@@ -1,0 +1,39 @@
+# 6 instructions, from pc 6256 to 6276
+execute unless score _n_cycles Time matches 6.. run return fail
+scoreboard players remove _n_cycles Time 6
+scoreboard players add cycle stats 6
+scoreboard players add pc_predecoded_hit alu 6
+# add x14, x15, x16
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x16
+function computer:instruction/add
+data modify storage computer:cpu x14 set from storage computer:alu result
+# addi x10, x10, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x10
+data modify storage computer:cpu imm set value 1
+function computer:instruction/addi
+data modify storage computer:cpu x10 set from storage computer:alu result
+# sb x6, 0(x14)
+data modify storage computer:cpu pc set value 6264
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x6
+function computer:instruction/sb
+execute if score error stats matches 1.. run return 1
+execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:6268,rest:3}
+execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:6268,rest:3}
+# lbu x6, 0(x10)
+data modify storage computer:cpu pc set value 6268
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x10
+function computer:instruction/lbu
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x6 set from storage computer:alu result
+# addi x15, x15, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 1
+function computer:instruction/addi
+data modify storage computer:cpu x15 set from storage computer:alu result
+# beq x6, x0, 392
+execute store result score _rs1 alu run data get storage computer:cpu x6
+data modify storage computer:cpu pc set value 6280
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 6668
+return 1

@@ -1,0 +1,36 @@
+# 7 instructions, from pc 940 to 964
+execute unless score _n_cycles Time matches 7.. run return fail
+scoreboard players remove _n_cycles Time 7
+scoreboard players add cycle stats 7
+scoreboard players add pc_predecoded_hit alu 7
+# div x12, x11, x15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x11
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/div
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x12 set from storage computer:alu result
+# addi x28, x15, 0
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 0
+function computer:instruction/addi
+data modify storage computer:cpu x28 set from storage computer:alu result
+# add x12, x12, x15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x12
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+function computer:instruction/add
+data modify storage computer:cpu x12 set from storage computer:alu result
+# srli x15, x12, 31
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},"right":1073741824},"right":2},"right":2}
+# add x15, x15, x12
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+function computer:instruction/add
+data modify storage computer:cpu x15 set from storage computer:alu result
+# srai x15, x15, 1
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":2}
+# blt x15, x28, -24
+execute store result score _rs1 alu run data get storage computer:cpu x15
+execute store result score _rs2 alu run data get storage computer:cpu x28
+data modify storage computer:cpu pc set value 968
+execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 940
+return 1

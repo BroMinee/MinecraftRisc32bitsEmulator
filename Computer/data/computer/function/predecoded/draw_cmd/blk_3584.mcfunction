@@ -1,0 +1,20 @@
+# 3 instructions, from pc 3584 to 3592
+execute unless score _n_cycles Time matches 3.. run return fail
+scoreboard players remove _n_cycles Time 3
+scoreboard players add cycle stats 3
+scoreboard players add pc_predecoded_hit alu 3
+# slli x15, x20, 4
+data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},"right":134217728},16]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},"right":134217728},"right":2},-2147483648]}]}
+# div x15, x15, x26
+data modify storage computer:cpu pc set value 3588
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x26
+function computer:instruction/div
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x15 set from storage computer:alu result
+# bge x6, x15, 316
+execute store result score _rs1 alu run data get storage computer:cpu x6
+execute store result score _rs2 alu run data get storage computer:cpu x15
+data modify storage computer:cpu pc set value 3596
+execute unless score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 3908
+return 1

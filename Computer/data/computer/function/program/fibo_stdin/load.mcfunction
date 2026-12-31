@@ -1666,6 +1666,8 @@ data modify storage computer:ram_3332 value set value 622869792
 data modify storage computer:ram_3332 float_value set value 1.3898497763374824e-16f
 data modify storage computer:ram_3336 value set value 117
 data modify storage computer:ram_3336 float_value set value 1.639519203260036e-43f
+data modify storage computer:ram_3340 value set value 0
+data modify storage computer:ram_3340 float_value set value 0.0f
 data modify storage computer:ram_3344 value set value 67372032
 data modify storage computer:ram_3344 float_value set value 1.5518362140777355e-36f
 data modify storage computer:ram_3348 value set value 168428544
@@ -1698,6 +1700,8 @@ data modify storage computer:ram_3400 value set value 100663296
 data modify storage computer:ram_3400 float_value set value 2.407412430484045e-35f
 data modify storage computer:ram_3404 value set value 234881030
 data modify storage computer:ram_3404 float_value set value 1.5777229389166004e-30f
+data modify storage computer:ram_3408 value set value 0
+data modify storage computer:ram_3408 float_value set value 0.0f
 data modify storage computer:ram_3412 value set value 394752
 data modify storage computer:ram_3412 float_value set value 5.531653713891502e-40f
 data modify storage computer:ram_3416 value set value 134480385
@@ -1818,6 +1822,8 @@ data modify storage computer:ram_3644 value set value 33689089
 data modify storage computer:ram_3644 float_value set value 9.55491052442677e-38f
 data modify storage computer:ram_3648 value set value 168037890
 data modify storage computer:ram_3648 float_value set value 6.358203393191659e-33f
+data modify storage computer:ram_3652 value set value 0
+data modify storage computer:ram_3652 float_value set value 0.0f
 data modify storage computer:ram_3656 value set value 520093696
 data modify storage computer:ram_3656 float_value set value 2.710505431213761e-20f
 data modify storage computer:ram_3660 value set value 518
@@ -1944,6 +1950,8 @@ data modify storage computer:ram_3900 value set value 1772
 data modify storage computer:ram_3900 float_value set value 2.483100878783576e-42f
 data modify storage computer:ram_3904 value set value 16
 data modify storage computer:ram_3904 float_value set value 2.2420775429197073e-44f
+data modify storage computer:ram_3908 value set value 0
+data modify storage computer:ram_3908 float_value set value 0.0f
 data modify storage computer:ram_3912 value set value 5405187
 data modify storage computer:ram_3912 float_value set value 7.574280242488465e-39f
 data modify storage computer:ram_3916 value set value 16874497
@@ -1972,6 +1980,8 @@ data modify storage computer:ram_3960 float_value set value 7.847271400218976e-4
 data modify storage computer:ram_3964 value set value -3736
 data modify storage computer:ram_3968 value set value 52
 data modify storage computer:ram_3968 float_value set value 7.286752014489049e-44f
+data modify storage computer:ram_3972 value set value 0
+data modify storage computer:ram_3972 float_value set value 0.0f
 data modify storage computer:ram_3976 value set value 16
 data modify storage computer:ram_3976 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_3980 value set value 76
@@ -1979,6 +1989,8 @@ data modify storage computer:ram_3980 float_value set value 1.064986832886861e-4
 data modify storage computer:ram_3984 value set value -3704
 data modify storage computer:ram_3988 value set value 4
 data modify storage computer:ram_3988 float_value set value 5.605193857299268e-45f
+data modify storage computer:ram_3992 value set value 0
+data modify storage computer:ram_3992 float_value set value 0.0f
 data modify storage computer:ram_3996 value set value 16
 data modify storage computer:ram_3996 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_4000 value set value 96
@@ -1986,6 +1998,8 @@ data modify storage computer:ram_4000 float_value set value 1.3452465257518244e-
 data modify storage computer:ram_4004 value set value -3720
 data modify storage computer:ram_4008 value set value 4
 data modify storage computer:ram_4008 float_value set value 5.605193857299268e-45f
+data modify storage computer:ram_4012 value set value 0
+data modify storage computer:ram_4012 float_value set value 0.0f
 data modify storage computer:ram_4016 value set value 16
 data modify storage computer:ram_4016 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_4020 value set value 116
@@ -1993,6 +2007,8 @@ data modify storage computer:ram_4020 float_value set value 1.6255062186167878e-
 data modify storage computer:ram_4024 value set value -3736
 data modify storage computer:ram_4028 value set value 4
 data modify storage computer:ram_4028 float_value set value 5.605193857299268e-45f
+data modify storage computer:ram_4032 value set value 0
+data modify storage computer:ram_4032 float_value set value 0.0f
 data modify storage computer:ram_4036 value set value 16
 data modify storage computer:ram_4036 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_4040 value set value 136
@@ -2000,6 +2016,8 @@ data modify storage computer:ram_4040 float_value set value 1.9057659114817512e-
 data modify storage computer:ram_4044 value set value -3752
 data modify storage computer:ram_4048 value set value 64
 data modify storage computer:ram_4048 float_value set value 8.96831017167883e-44f
+data modify storage computer:ram_4052 value set value 0
+data modify storage computer:ram_4052 float_value set value 0.0f
 data modify storage computer:ram_4056 value set value 40
 data modify storage computer:ram_4056 float_value set value 5.605193857299268e-44f
 data modify storage computer:ram_4060 value set value 156
@@ -2116,6 +2134,8 @@ data modify storage computer:ram_4284 float_value set value 5.324934164434305e-4
 data modify storage computer:ram_4288 value set value -1232
 data modify storage computer:ram_4292 value set value 76
 data modify storage computer:ram_4292 float_value set value 1.064986832886861e-43f
+data modify storage computer:ram_4296 value set value 0
+data modify storage computer:ram_4296 float_value set value 0.0f
 data modify storage computer:ram_4300 value set value 16
 data modify storage computer:ram_4300 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_4304 value set value 400
@@ -2123,6 +2143,8 @@ data modify storage computer:ram_4304 float_value set value 5.605193857299268e-4
 data modify storage computer:ram_4308 value set value -1176
 data modify storage computer:ram_4312 value set value 24
 data modify storage computer:ram_4312 float_value set value 3.363116314379561e-44f
+data modify storage computer:ram_4316 value set value 0
+data modify storage computer:ram_4316 float_value set value 0.0f
 data modify storage computer:ram_4320 value set value 16
 data modify storage computer:ram_4320 float_value set value 2.2420775429197073e-44f
 data modify storage computer:ram_4324 value set value 420
@@ -2130,6 +2152,8 @@ data modify storage computer:ram_4324 float_value set value 5.885453550164232e-4
 data modify storage computer:ram_4328 value set value -1172
 data modify storage computer:ram_4332 value set value 152
 data modify storage computer:ram_4332 float_value set value 2.129973665773722e-43f
+data modify storage computer:ram_4336 value set value 0
+data modify storage computer:ram_4336 float_value set value 0.0f
 function computer:reset
 data modify storage computer:cpu predecoded_prog set value "fibo_stdin"
 scoreboard players set code_start alu 0

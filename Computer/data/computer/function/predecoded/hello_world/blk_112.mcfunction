@@ -1,0 +1,22 @@
+# 3 instructions, from pc 112 to 120
+execute unless score _n_cycles Time matches 3.. run return fail
+scoreboard players remove _n_cycles Time 3
+scoreboard players add cycle stats 3
+scoreboard players add pc_predecoded_hit alu 3
+# addi x15, x15, -32
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value -32
+function computer:instruction/addi
+data modify storage computer:cpu x15 set from storage computer:alu result
+# andi x14, x15, 255
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 255
+function computer:instruction/andi
+data modify storage computer:cpu x14 set from storage computer:alu result
+# bltu x8, x14, 264
+data modify storage computer:cpu rs1_val set from storage computer:cpu x8
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/bltu
+data modify storage computer:cpu pc set value 124
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 384
+return 1
