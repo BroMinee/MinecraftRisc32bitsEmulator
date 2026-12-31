@@ -8,9 +8,8 @@ data modify storage computer:cpu rs1_val set from storage computer:cpu x11
 function computer:instruction/fcvt.s.w
 data modify storage computer:cpu f15 set from storage computer:alu result
 # addi x11, x11, 1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x11
-data modify storage computer:cpu imm set value 1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x11",imm:1}
 data modify storage computer:cpu x11 set from storage computer:alu result
 # fdiv.s f15, f30, f15
 data modify storage computer:cpu pc set value 1600

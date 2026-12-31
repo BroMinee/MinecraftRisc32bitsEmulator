@@ -4,19 +4,17 @@ scoreboard players remove _n_cycles Time 4
 scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # addi x15, x15, 1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x15",imm:1}
 data modify storage computer:cpu x15 set from storage computer:alu result
 # add x14, x10, x15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x10",b:"x15"}
 data modify storage computer:cpu x14 set from storage computer:alu result
 # lbu x14, 0(x14)
 data modify storage computer:cpu pc set value 9744
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-function computer:instruction/lbu
+function computer:instruction/fast/lbu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
 # bne x14, x0, -12

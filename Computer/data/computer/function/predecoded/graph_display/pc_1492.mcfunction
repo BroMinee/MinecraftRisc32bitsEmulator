@@ -1,8 +1,6 @@
 # flw f8, 1408(x24)
-data modify storage computer:alu a set from storage computer:cpu x24
-data modify storage computer:alu b set value 1408
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x24"},1408]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x24",imm:1408}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f8 set from storage computer:alu result

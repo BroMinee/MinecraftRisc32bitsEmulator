@@ -5,7 +5,7 @@ scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # lbu x14, 0(x12)
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x12
-function computer:instruction/lbu
+function computer:instruction/fast/lbu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
 # andi x13, x14, 32

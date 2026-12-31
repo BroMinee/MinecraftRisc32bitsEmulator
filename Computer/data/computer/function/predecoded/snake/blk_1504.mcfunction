@@ -4,35 +4,17 @@ scoreboard players remove _n_cycles Time 7
 scoreboard players add cycle stats 7
 scoreboard players add pc_predecoded_hit alu 7
 # addi x15, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu x15 set value 0
 # addi x14, x0, 180
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 180
-function computer:instruction/addi
-data modify storage computer:cpu x14 set from storage computer:alu result
+data modify storage computer:cpu x14 set value 180
 # addi x13, x0, 255
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 255
-function computer:instruction/addi
-data modify storage computer:cpu x13 set from storage computer:alu result
+data modify storage computer:cpu x13 set value 255
 # addi x12, x0, 69
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 69
-function computer:instruction/addi
-data modify storage computer:cpu x12 set from storage computer:alu result
+data modify storage computer:cpu x12 set value 69
 # addi x11, x0, 25
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 25
-function computer:instruction/addi
-data modify storage computer:cpu x11 set from storage computer:alu result
+data modify storage computer:cpu x11 set value 25
 # addi x10, x0, 29
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 29
-function computer:instruction/addi
-data modify storage computer:cpu x10 set from storage computer:alu result
+data modify storage computer:cpu x10 set value 29
 # jal x1, 524
 data modify storage computer:cpu x1 set value 1532
 data modify storage computer:cpu pc set value 2052

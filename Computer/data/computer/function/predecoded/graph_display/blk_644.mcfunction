@@ -9,19 +9,15 @@ function computer:instruction/fcvt.s.w
 data modify storage computer:cpu f13 set from storage computer:alu result
 # flw f14, 1444(x23)
 data modify storage computer:cpu pc set value 648
-data modify storage computer:alu a set from storage computer:cpu x23
-data modify storage computer:alu b set value 1444
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x23"},1444]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x23",imm:1444}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # flw f15, 1404(x8)
 data modify storage computer:cpu pc set value 652
-data modify storage computer:alu a set from storage computer:cpu x8
-data modify storage computer:alu b set value 1404
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x8"},1404]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x8",imm:1404}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
@@ -52,70 +48,37 @@ function computer:instruction/fdiv.s
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f13 set from storage computer:alu result
 # addi x21, x5, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x5
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x21 set from storage computer:alu result
+data modify storage computer:cpu x21 set from storage computer:cpu x5
 # addi x28, x28, 1384
-data modify storage computer:cpu rs1_val set from storage computer:cpu x28
-data modify storage computer:cpu imm set value 1384
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x28"},1384]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x28",imm:1384}
 data modify storage computer:cpu x28 set from storage computer:alu result
 # addi x10, x10, 1292
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu imm set value 1292
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},1292]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:1292}
 data modify storage computer:cpu x10 set from storage computer:alu result
 # addi x6, x6, 1360
-data modify storage computer:cpu rs1_val set from storage computer:cpu x6
-data modify storage computer:cpu imm set value 1360
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x6"},1360]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x6",imm:1360}
 data modify storage computer:cpu x6 set from storage computer:alu result
 # addi x13, x12, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x13 set from storage computer:alu result
+data modify storage computer:cpu x13 set from storage computer:cpu x12
 # addi x14, x19, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x19
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x14 set from storage computer:alu result
+data modify storage computer:cpu x14 set from storage computer:cpu x19
 # addi x15, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu x15 set value 0
 # addi x16, x0, 16
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 16
-function computer:instruction/addi
-data modify storage computer:cpu x16 set from storage computer:alu result
+data modify storage computer:cpu x16 set value 16
 # addi x9, x0, 4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 4
-function computer:instruction/addi
-data modify storage computer:cpu x9 set from storage computer:alu result
+data modify storage computer:cpu x9 set value 4
 # addi x22, x0, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
-data modify storage computer:cpu x22 set from storage computer:alu result
+data modify storage computer:cpu x22 set value 5
 # addi x7, x31, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x31
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x7 set from storage computer:alu result
+data modify storage computer:cpu x7 set from storage computer:cpu x31
 # addi x20, x29, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x29
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x20 set from storage computer:alu result
+data modify storage computer:cpu x20 set from storage computer:cpu x29
 # addi x5, x11, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x11
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x5 set from storage computer:alu result
+data modify storage computer:cpu x5 set from storage computer:cpu x11
 # fsub.s f13, f13, f15
 data modify storage computer:cpu pc set value 732
 data modify storage computer:cpu rs1_val set from storage computer:cpu f13

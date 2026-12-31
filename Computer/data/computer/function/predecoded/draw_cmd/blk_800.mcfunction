@@ -10,21 +10,16 @@ function computer:instruction/div
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x12 set from storage computer:alu result
 # addi x11, x15, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x11 set from storage computer:alu result
+data modify storage computer:cpu x11 set from storage computer:cpu x15
 # add x12, x12, x15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x12",b:"x15"}
 data modify storage computer:cpu x12 set from storage computer:alu result
 # srli x15, x12, 31
 data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},"right":1073741824},"right":2},"right":2}
 # add x15, x15, x12
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x15",b:"x12"}
 data modify storage computer:cpu x15 set from storage computer:alu result
 # srai x15, x15, 1
 data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":2}

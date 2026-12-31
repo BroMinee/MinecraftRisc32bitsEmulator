@@ -6,8 +6,7 @@ scoreboard players add pc_predecoded_hit alu 2
 # or x15, x15, x13
 data modify storage computer:cpu rs1_val set from storage computer:cpu x15
 data modify storage computer:cpu rs2_val set from storage computer:cpu x13
-function computer:instruction/or
-data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu x15 set compute default integer computer:alu/or_regs
 # andi x15, x15, 255
 data modify storage computer:cpu rs1_val set from storage computer:cpu x15
 data modify storage computer:cpu imm set value 255

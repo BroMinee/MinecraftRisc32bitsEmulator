@@ -16,8 +16,7 @@ data modify storage computer:cpu x27 set from storage computer:alu result
 # or x27, x8, x27
 data modify storage computer:cpu rs1_val set from storage computer:cpu x8
 data modify storage computer:cpu rs2_val set from storage computer:cpu x27
-function computer:instruction/or
-data modify storage computer:cpu x27 set from storage computer:alu result
+data modify storage computer:cpu x27 set compute default integer computer:alu/or_regs
 # bne x27, x0, 24
 execute store result score _rs1 alu run data get storage computer:cpu x27
 data modify storage computer:cpu pc set value 2056

@@ -6,19 +6,12 @@ scoreboard players add pc_predecoded_hit alu 4
 # lui x10, 8192
 data modify storage computer:cpu x10 set value 8192
 # addi x10, x10, 1272
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu imm set value 1272
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},1272]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:1272}
 data modify storage computer:cpu x10 set from storage computer:alu result
 # addi x14, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x14 set from storage computer:alu result
+data modify storage computer:cpu x14 set value 0
 # addi x17, x0, 4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 4
-function computer:instruction/addi
-data modify storage computer:cpu x17 set from storage computer:alu result
+data modify storage computer:cpu x17 set value 4
 data modify storage computer:cpu pc set value 4848
 return 1

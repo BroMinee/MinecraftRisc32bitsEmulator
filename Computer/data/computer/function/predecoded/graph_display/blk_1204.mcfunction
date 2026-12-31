@@ -8,9 +8,6 @@ data modify storage computer:cpu x11 set compute default integer {"type":"minecr
 # srli x11, x11, 16
 data modify storage computer:cpu x11 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":65536},"right":65536}
 # addi x21, x19, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x19
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x21 set from storage computer:alu result
+data modify storage computer:cpu x21 set from storage computer:cpu x19
 data modify storage computer:cpu pc set value 1216
 return 1

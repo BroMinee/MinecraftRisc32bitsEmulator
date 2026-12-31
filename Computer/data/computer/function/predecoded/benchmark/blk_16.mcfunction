@@ -64,8 +64,7 @@ data modify storage computer:cpu x9 set from storage computer:alu result
 # xor x18, x7, x11
 data modify storage computer:cpu rs1_val set from storage computer:cpu x7
 data modify storage computer:cpu rs2_val set from storage computer:cpu x11
-function computer:instruction/xor
-data modify storage computer:cpu x18 set from storage computer:alu result
+data modify storage computer:cpu x18 set compute default integer computer:alu/xor_regs
 # srl x19, x14, x10
 data modify storage computer:cpu rs1_val set from storage computer:cpu x14
 data modify storage computer:cpu rs2_val set from storage computer:cpu x10
@@ -79,13 +78,11 @@ data modify storage computer:cpu x20 set from storage computer:alu result
 # or x21, x7, x11
 data modify storage computer:cpu rs1_val set from storage computer:cpu x7
 data modify storage computer:cpu rs2_val set from storage computer:cpu x11
-function computer:instruction/or
-data modify storage computer:cpu x21 set from storage computer:alu result
+data modify storage computer:cpu x21 set compute default integer computer:alu/or_regs
 # and x22, x7, x11
 data modify storage computer:cpu rs1_val set from storage computer:cpu x7
 data modify storage computer:cpu rs2_val set from storage computer:cpu x11
-function computer:instruction/and
-data modify storage computer:cpu x22 set from storage computer:alu result
+data modify storage computer:cpu x22 set compute default integer computer:alu/and_regs
 # mul x23, x7, x11
 data modify storage computer:cpu rs1_val set from storage computer:cpu x7
 data modify storage computer:cpu rs2_val set from storage computer:cpu x11

@@ -1,10 +1,8 @@
 # sh x23, -1048(x8)
-data modify storage computer:alu a set from storage computer:cpu x8
-data modify storage computer:alu b set value -1048
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x8"},-1048]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x8",imm:-1048}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x23
-function computer:instruction/sh
+function computer:instruction/fast/sh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 276
 return 1

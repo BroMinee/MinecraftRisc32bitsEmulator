@@ -10,14 +10,12 @@ function computer:instruction/fast/fsw
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:3200,rest:3}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:3200,rest:3}
 # addi x10, x10, 4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x10
-data modify storage computer:cpu imm set value 4
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},4]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x10",imm:4}
 data modify storage computer:cpu x10 set from storage computer:alu result
 # add x16, x16, x17
-data modify storage computer:cpu rs1_val set from storage computer:cpu x16
-data modify storage computer:cpu rs2_val set from storage computer:cpu x17
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x16"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x16",b:"x17"}
 data modify storage computer:cpu x16 set from storage computer:alu result
 # bne x12, x10, -52
 execute store result score _rs1 alu run data get storage computer:cpu x12

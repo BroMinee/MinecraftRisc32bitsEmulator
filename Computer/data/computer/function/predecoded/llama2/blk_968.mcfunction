@@ -10,10 +10,8 @@ function computer:instruction/mul
 data modify storage computer:cpu x6 set from storage computer:alu result
 # lw x14, 20(x2)
 data modify storage computer:cpu pc set value 972
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 20
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},20]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:20}
 function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
@@ -27,19 +25,15 @@ data modify storage computer:cpu x15 set value 8192
 data modify storage computer:cpu x13 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},"right":536870912},"right":2},-2147483648]}]}
 # flw f22, 1732(x15)
 data modify storage computer:cpu pc set value 988
-data modify storage computer:alu a set from storage computer:cpu x15
-data modify storage computer:alu b set value 1732
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1732]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:1732}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f22 set from storage computer:alu result
 # lw x15, 40(x2)
 data modify storage computer:cpu pc set value 992
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 40
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},40]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:40}
 function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x15 set from storage computer:alu result
@@ -52,10 +46,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x12 set from storage computer:alu result
 # lw x26, 208(x2)
 data modify storage computer:cpu pc set value 1000
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 208
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},208]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:208}
 function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x26 set from storage computer:alu result
@@ -66,28 +58,21 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f20 set from storage computer:alu result
 # fsgnj.s f27, f8, f8
-data modify storage computer:cpu pc set value 1008
 data modify storage computer:cpu rs1_val set from storage computer:cpu f8
 data modify storage computer:cpu rs2_val set from storage computer:cpu f8
 function computer:instruction/fsgnj.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f27 set from storage computer:alu result
 # sw x13, 36(x2)
 data modify storage computer:cpu pc set value 1012
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 36
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},36]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:36}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x13
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:1016,rest:20}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1016,rest:20}
 # addi x19, x18, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x18
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x19 set from storage computer:alu result
+data modify storage computer:cpu x19 set from storage computer:cpu x18
 # slli x13, x22, 2
 data modify storage computer:cpu x13 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x22"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x22"},"right":536870912},"right":2},-2147483648]}]}
 # div x25, x6, x24
@@ -99,10 +84,8 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x25 set from storage computer:alu result
 # sw x0, 48(x2)
 data modify storage computer:cpu pc set value 1028
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 48
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},48]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:48}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -110,10 +93,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1032,rest:16}
 # sw x0, 60(x2)
 data modify storage computer:cpu pc set value 1032
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 60
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},60]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:60}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -121,10 +102,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1036,rest:15}
 # sw x0, 52(x2)
 data modify storage computer:cpu pc set value 1036
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 52
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},52]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:52}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -132,10 +111,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1040,rest:14}
 # sw x0, 56(x2)
 data modify storage computer:cpu pc set value 1040
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 56
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},56]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:56}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -143,10 +120,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1044,rest:13}
 # sw x0, 44(x2)
 data modify storage computer:cpu pc set value 1044
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 44
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},44]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:44}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -154,10 +129,8 @@ execute if data storage computer:ram_268305920 {value:1} run return run function
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1048,rest:12}
 # sw x0, 64(x2)
 data modify storage computer:cpu pc set value 1048
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 64
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},64]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:64}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x0
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -172,31 +145,23 @@ execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x8 set from storage computer:alu result
 # sw x9, 72(x2)
 data modify storage computer:cpu pc set value 1056
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 72
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},72]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:72}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x9
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:1060,rest:9}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:1060,rest:9}
 # add x24, x18, x15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x18
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x18"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x18",b:"x15"}
 data modify storage computer:cpu x24 set from storage computer:alu result
 # addi x18, x20, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x20
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x18 set from storage computer:alu result
+data modify storage computer:cpu x18 set from storage computer:cpu x20
 # sw x12, 24(x2)
 data modify storage computer:cpu pc set value 1068
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 24
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},24]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:24}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x12
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -214,10 +179,8 @@ function computer:instruction/mul
 data modify storage computer:cpu x14 set from storage computer:alu result
 # sw x12, 84(x2)
 data modify storage computer:cpu pc set value 1080
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 84
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},84]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:84}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x12
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -230,10 +193,8 @@ function computer:instruction/mul
 data modify storage computer:cpu x12 set from storage computer:alu result
 # sw x14, 68(x2)
 data modify storage computer:cpu pc set value 1088
-data modify storage computer:alu a set from storage computer:cpu x2
-data modify storage computer:alu b set value 68
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},68]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:68}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x14
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1

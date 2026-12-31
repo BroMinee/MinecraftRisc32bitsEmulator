@@ -7,10 +7,8 @@ scoreboard players add pc_predecoded_hit alu 15
 data modify storage computer:cpu x15 set value 8192
 # flw f14, 1404(x15)
 data modify storage computer:cpu pc set value 6096
-data modify storage computer:alu a set from storage computer:cpu x15
-data modify storage computer:alu b set value 1404
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1404]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:1404}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
@@ -18,19 +16,16 @@ data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu x15 set value 8192
 # flw f15, 1408(x15)
 data modify storage computer:cpu pc set value 6104
-data modify storage computer:alu a set from storage computer:cpu x15
-data modify storage computer:alu b set value 1408
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1408]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:1408}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # lui x15, 1374388224
 data modify storage computer:cpu x15 set value 1374388224
 # addi x15, x15, 1311
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 1311
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},1311]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x15",imm:1311}
 data modify storage computer:cpu x15 set from storage computer:alu result
 # fmadd f10, f10, f14, f15
 data modify storage computer:cpu pc set value 6116
@@ -41,10 +36,7 @@ function computer:instruction/fmadd
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f10 set from storage computer:alu result
 # addi x13, x0, 100
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 100
-function computer:instruction/addi
-data modify storage computer:cpu x13 set from storage computer:alu result
+data modify storage computer:cpu x13 set value 100
 # fcvt.wu.s x14, f10
 data modify storage computer:cpu pc set value 6124
 data modify storage computer:cpu rs1_val set from storage computer:cpu f10
@@ -66,9 +58,8 @@ data modify storage computer:cpu x8 set from storage computer:alu result
 # srli x10, x10, 5
 data modify storage computer:cpu x10 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},"right":32},"right":134217728}
 # sub x8, x14, x8
-data modify storage computer:cpu rs1_val set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x8
-function computer:instruction/sub
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:sub","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x8"}}
+execute if score _ok alu matches 0 run function computer:alu/int/sub_overflow_regs {a:"x14",b:"x8"}
 data modify storage computer:cpu x8 set from storage computer:alu result
 # jal x1, 3120
 data modify storage computer:cpu x1 set value 6152

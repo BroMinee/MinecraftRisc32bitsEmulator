@@ -4,29 +4,23 @@ scoreboard players remove _n_cycles Time 8
 scoreboard players add cycle stats 8
 scoreboard players add pc_predecoded_hit alu 8
 # lh x10, -1086(x19)
-data modify storage computer:alu a set from storage computer:cpu x19
-data modify storage computer:alu b set value -1086
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lh
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},-1086]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x19",imm:-1086}
+function computer:instruction/fast/lh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x10 set from storage computer:alu result
 # lh x11, -1088(x18)
 data modify storage computer:cpu pc set value 1428
-data modify storage computer:alu a set from storage computer:cpu x18
-data modify storage computer:alu b set value -1088
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lh
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x18"},-1088]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x18",imm:-1088}
+function computer:instruction/fast/lh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x11 set from storage computer:alu result
 # lhu x8, -1094(x24)
 data modify storage computer:cpu pc set value 1432
-data modify storage computer:alu a set from storage computer:cpu x24
-data modify storage computer:alu b set value -1094
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lhu
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x24"},-1094]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x24",imm:-1094}
+function computer:instruction/fast/lhu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x8 set from storage computer:alu result
 # slli x10, x10, 16

@@ -9,14 +9,8 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # addi x11, x7, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x7
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x11 set from storage computer:alu result
+data modify storage computer:cpu x11 set from storage computer:cpu x7
 # addi x16, x31, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x31
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x16 set from storage computer:alu result
+data modify storage computer:cpu x16 set from storage computer:cpu x31
 data modify storage computer:cpu pc set value 1468
 return 1

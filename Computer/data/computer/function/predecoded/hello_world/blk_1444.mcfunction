@@ -10,29 +10,24 @@ data modify storage computer:cpu x12 set compute default integer {"type":"minecr
 # slli x15, x19, 16
 data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},"right":32768},65536]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},"right":32768},"right":2},-2147483648]}]}
 # addi x7, x12, 1
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 1
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:1}
 data modify storage computer:cpu x7 set from storage computer:alu result
 # addi x5, x12, 2
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 2
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},2]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:2}
 data modify storage computer:cpu x5 set from storage computer:alu result
 # addi x31, x12, 3
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 3
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},3]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:3}
 data modify storage computer:cpu x31 set from storage computer:alu result
 # addi x30, x12, 4
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 4
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},4]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:4}
 data modify storage computer:cpu x30 set from storage computer:alu result
 # addi x29, x12, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},5]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x12",imm:5}
 data modify storage computer:cpu x29 set from storage computer:alu result
 # srli x15, x15, 16
 data modify storage computer:cpu x15 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},"right":65536},"right":65536}
@@ -59,9 +54,8 @@ data modify storage computer:cpu x30 set compute default integer {"type":"minecr
 # srli x29, x29, 16
 data modify storage computer:cpu x29 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x29"},"right":65536},"right":65536}
 # addi x6, x15, 5
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value 5
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},5]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x15",imm:5}
 data modify storage computer:cpu x6 set from storage computer:alu result
 # slli x6, x6, 16
 data modify storage computer:cpu x6 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x6"},"right":32768},65536]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x6"},"right":32768},"right":2},-2147483648]}]}
@@ -91,9 +85,8 @@ data modify storage computer:cpu imm set value 64
 function computer:instruction/sltiu
 data modify storage computer:cpu x11 set from storage computer:alu result
 # add x13, x13, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x13",b:"x14"}
 data modify storage computer:cpu x13 set from storage computer:alu result
 # srli x6, x6, 16
 data modify storage computer:cpu x6 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x6"},"right":65536},"right":65536}

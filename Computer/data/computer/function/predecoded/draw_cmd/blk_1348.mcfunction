@@ -4,10 +4,7 @@ scoreboard players remove _n_cycles Time 2
 scoreboard players add cycle stats 2
 scoreboard players add pc_predecoded_hit alu 2
 # addi x27, x12, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x12
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x27 set from storage computer:alu result
+data modify storage computer:cpu x27 set from storage computer:cpu x12
 # bge x7, x12, 8
 execute store result score _rs1 alu run data get storage computer:cpu x7
 execute store result score _rs2 alu run data get storage computer:cpu x12

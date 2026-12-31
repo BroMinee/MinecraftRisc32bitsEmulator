@@ -4,11 +4,9 @@ scoreboard players remove _n_cycles Time 4
 scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # lh x14, -1084(x20)
-data modify storage computer:alu a set from storage computer:cpu x20
-data modify storage computer:alu b set value -1084
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/lh
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x20"},-1084]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x20",imm:-1084}
+function computer:instruction/fast/lh
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x14 set from storage computer:alu result
 # slli x11, x15, 16

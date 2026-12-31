@@ -7,17 +7,12 @@ scoreboard players add pc_predecoded_hit alu 3
 data modify storage computer:cpu x31 set value 8192
 # flw f14, 1428(x31)
 data modify storage computer:cpu pc set value 4240
-data modify storage computer:alu a set from storage computer:cpu x31
-data modify storage computer:alu b set value 1428
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},1428]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x31",imm:1428}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # addi x31, x0, 0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 0
-function computer:instruction/addi
-data modify storage computer:cpu x31 set from storage computer:alu result
+data modify storage computer:cpu x31 set value 0
 data modify storage computer:cpu pc set value 4248
 return 1

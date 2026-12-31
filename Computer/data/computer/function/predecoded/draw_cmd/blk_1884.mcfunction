@@ -13,10 +13,7 @@ function computer:instruction/div
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x15 set from storage computer:alu result
 # addi x14, x0, 15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 15
-function computer:instruction/addi
-data modify storage computer:cpu x14 set from storage computer:alu result
+data modify storage computer:cpu x14 set value 15
 # bge x14, x15, 1316
 execute store result score _rs1 alu run data get storage computer:cpu x14
 execute store result score _rs2 alu run data get storage computer:cpu x15

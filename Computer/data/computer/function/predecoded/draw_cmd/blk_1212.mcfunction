@@ -8,30 +8,19 @@ data modify storage computer:cpu x31 set value 1605632
 # lui x15, 802816
 data modify storage computer:cpu x15 set value 802816
 # addi x31, x31, -18
-data modify storage computer:cpu rs1_val set from storage computer:cpu x31
-data modify storage computer:cpu imm set value -18
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x31"},-18]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x31",imm:-18}
 data modify storage computer:cpu x31 set from storage computer:alu result
 # addi x15, x15, -9
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu imm set value -9
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},-9]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x15",imm:-9}
 data modify storage computer:cpu x15 set from storage computer:alu result
 # addi x29, x0, -1095
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -1095
-function computer:instruction/addi
-data modify storage computer:cpu x29 set from storage computer:alu result
+data modify storage computer:cpu x29 set value -1095
 # addi x30, x0, -533
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -533
-function computer:instruction/addi
-data modify storage computer:cpu x30 set from storage computer:alu result
+data modify storage computer:cpu x30 set value -533
 # addi x11, x0, -350
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value -350
-function computer:instruction/addi
-data modify storage computer:cpu x11 set from storage computer:alu result
+data modify storage computer:cpu x11 set value -350
 # jal x0, -180
 data modify storage computer:cpu pc set value 1060
 return 1

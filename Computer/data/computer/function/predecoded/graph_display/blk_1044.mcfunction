@@ -4,19 +4,15 @@ scoreboard players remove _n_cycles Time 5
 scoreboard players add cycle stats 5
 scoreboard players add pc_predecoded_hit alu 5
 # flw f15, 352(x12)
-data modify storage computer:alu a set from storage computer:cpu x12
-data modify storage computer:alu b set value 352
-function computer:alu/int/add
-data modify storage computer:cpu _mem_addr set from storage computer:alu result
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},352]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x12",imm:352}
 function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # fsgnj.s f14, f11, f11
-data modify storage computer:cpu pc set value 1048
 data modify storage computer:cpu rs1_val set from storage computer:cpu f11
 data modify storage computer:cpu rs2_val set from storage computer:cpu f11
 function computer:instruction/fsgnj.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # flt.s x15, f15, f11
 data modify storage computer:cpu rs1_val set from storage computer:cpu f15

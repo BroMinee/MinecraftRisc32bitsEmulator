@@ -4,9 +4,8 @@ scoreboard players remove _n_cycles Time 4
 scoreboard players add cycle stats 4
 scoreboard players add pc_predecoded_hit alu 4
 # addi x30, x5, -16
-data modify storage computer:cpu rs1_val set from storage computer:cpu x5
-data modify storage computer:cpu imm set value -16
-function computer:instruction/addi
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x5"},-16]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x5",imm:-16}
 data modify storage computer:cpu x30 set from storage computer:alu result
 # sltiu x30, x30, 1
 data modify storage computer:cpu rs1_val set from storage computer:cpu x30

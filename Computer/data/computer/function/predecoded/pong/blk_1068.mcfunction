@@ -13,8 +13,7 @@ data modify storage computer:cpu x14 set from storage computer:alu result
 # and x15, x15, x14
 data modify storage computer:cpu rs1_val set from storage computer:cpu x15
 data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/and
-data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu x15 set compute default integer computer:alu/and_regs
 # bne x15, x0, 580
 execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 1084

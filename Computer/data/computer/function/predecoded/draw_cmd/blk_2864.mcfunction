@@ -6,8 +6,7 @@ scoreboard players add pc_predecoded_hit alu 2
 # or x15, x18, x19
 data modify storage computer:cpu rs1_val set from storage computer:cpu x18
 data modify storage computer:cpu rs2_val set from storage computer:cpu x19
-function computer:instruction/or
-data modify storage computer:cpu x15 set from storage computer:alu result
+data modify storage computer:cpu x15 set compute default integer computer:alu/or_regs
 # blt x15, x0, 220
 execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 2872

@@ -9,11 +9,9 @@ function computer:instruction/fmv.w.x
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f14 set from storage computer:alu result
 # fsgnj.s f15, f10, f10
-data modify storage computer:cpu pc set value 5412
 data modify storage computer:cpu rs1_val set from storage computer:cpu f10
 data modify storage computer:cpu rs2_val set from storage computer:cpu f10
 function computer:instruction/fsgnj.s
-execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f15 set from storage computer:alu result
 # feq.s x15, f11, f14
 data modify storage computer:cpu rs1_val set from storage computer:cpu f11

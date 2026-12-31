@@ -13,14 +13,13 @@ data modify storage computer:cpu x11 set compute default integer {"type":"minecr
 # srli x12, x11, 22
 data modify storage computer:cpu x12 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":4194304},"right":1024}
 # add x12, x21, x12
-data modify storage computer:cpu rs1_val set from storage computer:cpu x21
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x21"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x21",b:"x12"}
 data modify storage computer:cpu x12 set from storage computer:alu result
 # lbu x17, 0(x12)
 data modify storage computer:cpu pc set value 1324
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x12
-function computer:instruction/lbu
+function computer:instruction/fast/lbu
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x17 set from storage computer:alu result
 # srli x15, x11, 19

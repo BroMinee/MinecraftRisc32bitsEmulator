@@ -24,10 +24,7 @@ data modify storage computer:cpu imm set value 64
 function computer:instruction/sltiu
 data modify storage computer:cpu x5 set from storage computer:alu result
 # addi x13, x0, 1992
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 1992
-function computer:instruction/addi
-data modify storage computer:cpu x13 set from storage computer:alu result
+data modify storage computer:cpu x13 set value 1992
 # sw x19, 0(x2)
 data modify storage computer:cpu pc set value 944
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
@@ -39,9 +36,8 @@ execute if score predecoded alu matches 0 run return run function computer:cycle
 # srli x17, x17, 16
 data modify storage computer:cpu x17 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x17"},"right":65536},"right":65536}
 # add x13, x13, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/add
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x13"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x14"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x13",b:"x14"}
 data modify storage computer:cpu x13 set from storage computer:alu result
 # xori x18, x18, 1
 data modify storage computer:cpu rs1_val set from storage computer:cpu x18
@@ -69,10 +65,7 @@ data modify storage computer:cpu imm set value 1
 function computer:instruction/xori
 data modify storage computer:cpu x5 set from storage computer:alu result
 # addi x19, x0, 63
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu imm set value 63
-function computer:instruction/addi
-data modify storage computer:cpu x19 set from storage computer:alu result
+data modify storage computer:cpu x19 set value 63
 # lui x16, 268369920
 data modify storage computer:cpu x16 set value 268369920
 data modify storage computer:cpu pc set value 984
