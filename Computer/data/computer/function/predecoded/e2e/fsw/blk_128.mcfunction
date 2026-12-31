@@ -29,7 +29,7 @@ data modify storage computer:cpu f0 set from storage computer:alu result
 # fsw f0, 0(x2)
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
-function computer:instruction/fsw
+function computer:instruction/fast/fsw
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:152,rest:2}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:152,rest:2}
 # fsw f0, 4(x2)
@@ -38,7 +38,7 @@ data modify storage computer:alu b set value 4
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
-function computer:instruction/fsw
+function computer:instruction/fast/fsw
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:156,rest:1}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:156,rest:1}
 # fsw f0, -8(x2)
@@ -47,6 +47,6 @@ data modify storage computer:alu b set value -8
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
-function computer:instruction/fsw
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 160
 return 1

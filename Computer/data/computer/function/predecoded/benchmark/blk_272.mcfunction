@@ -11,7 +11,7 @@ data modify storage computer:cpu x20 set from storage computer:alu result
 # lw x10, 0(x31)
 data modify storage computer:cpu pc set value 276
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x31
-function computer:instruction/lw
+function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x10 set from storage computer:alu result
 # beq x7, x10, 44

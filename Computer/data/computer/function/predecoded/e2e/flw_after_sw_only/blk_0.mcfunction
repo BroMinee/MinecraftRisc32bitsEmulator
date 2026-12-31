@@ -14,14 +14,14 @@ data modify storage computer:cpu x2 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
 data modify storage computer:cpu rs2_val set from storage computer:cpu x1
-function computer:instruction/sw
+function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:12,rest:1}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:12,rest:1}
 # flw f0, 0(x2)
 data modify storage computer:cpu pc set value 12
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
-function computer:instruction/flw
+function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 data modify storage computer:cpu pc set value 16

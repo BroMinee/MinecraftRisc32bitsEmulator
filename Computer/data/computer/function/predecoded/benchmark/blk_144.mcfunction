@@ -5,7 +5,7 @@ scoreboard players add cycle stats 32
 scoreboard players add pc_predecoded_hit alu 32
 # lw x10, 0(x31)
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x31
-function computer:instruction/lw
+function computer:instruction/fast/lw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x10 set from storage computer:alu result
 # lh x11, 4(x31)
@@ -47,7 +47,7 @@ data modify storage computer:cpu x14 set from storage computer:alu result
 # flw f0, 0(x5)
 data modify storage computer:cpu pc set value 164
 data modify storage computer:cpu _mem_addr set from storage computer:cpu x5
-function computer:instruction/flw
+function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f0 set from storage computer:alu result
 # flw f1, 4(x5)
@@ -56,7 +56,7 @@ data modify storage computer:alu a set from storage computer:cpu x5
 data modify storage computer:alu b set value 4
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/flw
+function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f1 set from storage computer:alu result
 # flw f2, 8(x5)
@@ -65,7 +65,7 @@ data modify storage computer:alu a set from storage computer:cpu x5
 data modify storage computer:alu b set value 8
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/flw
+function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f2 set from storage computer:alu result
 # flw f3, 12(x5)
@@ -74,7 +74,7 @@ data modify storage computer:alu a set from storage computer:cpu x5
 data modify storage computer:alu b set value 12
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
-function computer:instruction/flw
+function computer:instruction/fast/flw
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f3 set from storage computer:alu result
 # fsw f0, 8(x31)
@@ -83,7 +83,7 @@ data modify storage computer:alu b set value 8
 function computer:alu/int/add
 data modify storage computer:cpu _mem_addr set from storage computer:alu result
 data modify storage computer:cpu rs2_val set from storage computer:cpu f0
-function computer:instruction/fsw
+function computer:instruction/fast/fsw
 execute if data storage computer:ram_268305920 {value:1} run return run function computer:cycle/__internal/block_exit {pc:184,rest:22}
 execute if score predecoded alu matches 0 run return run function computer:cycle/__internal/block_exit {pc:184,rest:22}
 # fadd.s f4, f0, f1

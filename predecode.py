@@ -271,6 +271,11 @@ def _mem_addr(rs1, imm):
             "data modify storage computer:cpu _mem_addr set from storage computer:alu result"]
 
 
+# Word accesses: instruction/fast/<name> reads or writes the RAM cell directly when the address is aligned,
+# below the MMIO area (and outside the code for stores), and falls back to instruction/<name> otherwise.
+FAST_MEMORY = {"lw": "fast/lw", "sw": "fast/sw", "flw": "fast/flw", "fsw": "fast/fsw"}
+
+
 def _load(pc, word):
     f = _fields(word)
     names = {0: "lb", 1: "lh", 2: "lw", 4: "lbu", 5: "lhu"}
@@ -279,7 +284,7 @@ def _load(pc, word):
     name = names[f["funct3"]]
     setup = _mem_addr(f["rs1"], f["imm_i"])
     return (f"{name} x{f['rd']}, {f['imm_i']}(x{f['rs1']})",
-            _call(name, pc + 4, f["rd"], setup, side_effects=True))
+            _call(FAST_MEMORY.get(name, name), pc + 4, f["rd"], setup, side_effects=True))
 
 
 def _store(pc, word):
@@ -290,21 +295,21 @@ def _store(pc, word):
     name = names[f["funct3"]]
     setup = _mem_addr(f["rs1"], f["imm_s"]) + [_xload("rs2_val", f["rs2"])]
     return (f"{name} x{f['rs2']}, {f['imm_s']}(x{f['rs1']})",
-            _call(name, pc + 4, 0, setup, dest=None))
+            _call(FAST_MEMORY.get(name, name), pc + 4, 0, setup, dest=None))
 
 
 def _load_fp(pc, word):
     """Same as cpu/execute/load_fp: funct3 is not checked, always flw."""
     f = _fields(word)
     setup = _mem_addr(f["rs1"], f["imm_i"])
-    return f"flw f{f['rd']}, {f['imm_i']}(x{f['rs1']})", _call("flw", pc + 4, f["rd"], setup, dest="f")
+    return f"flw f{f['rd']}, {f['imm_i']}(x{f['rs1']})", _call(FAST_MEMORY["flw"], pc + 4, f["rd"], setup, dest="f")
 
 
 def _store_fp(pc, word):
     """Same as cpu/execute/store_fp: funct3 is not checked, always fsw."""
     f = _fields(word)
     setup = _mem_addr(f["rs1"], f["imm_s"]) + [_fload("rs2_val", f["rs2"])]
-    return f"fsw f{f['rs2']}, {f['imm_s']}(x{f['rs1']})", _call("fsw", pc + 4, 0, setup, dest=None)
+    return f"fsw f{f['rs2']}, {f['imm_s']}(x{f['rs1']})", _call(FAST_MEMORY["fsw"], pc + 4, 0, setup, dest=None)
 
 
 def _fma(name):

@@ -43,6 +43,12 @@ After each store in the middle of a block, the block stops (`cycle/__internal/bl
 
 The [clock](hardware.md#clock) read in the middle of a block is ahead by up to the number of instructions left in the block.
 
+### Word accesses (`lw`, `sw`, `flw`, `fsw`)
+
+Pre-decoded code calls `instruction/fast/<name>` instead of `instruction/<name>`. When the address is a multiple of 4, outside the peripherals (`0x0FFE_0000 - 0x0FFF_FFFF`) and, for a store, outside the pre-decoded code, it reads or writes `computer:ram_<addr>` directly with a macro of one or two lines (`memory/__internal/fast_*`), without computing the byte offset and the word address. In every other case, or when the cell does not hold the value read (no `value` for `lw`, no `float_value` for `flw`), it calls `instruction/<name>`, so the result and the counters (`read`, `write`, `flw_cache_hit`...) are the same. Only the `Running lw` debug logs are not printed on the fast path.
+
+The macros are kept as short as possible because the address changes at almost every call: they rarely hit the [macro cache](#macro-functions-and-their-cache), and each `$` line is parsed again on a miss.
+
 ## Float memory cache (`flw` hit / miss)
 
 Each RAM word is a storage `computer:ram_<addr>` holding the word as an int in `value`. Float registers hold native floats, so `flw` would have to convert the int bits into a float (`alu/float/int_bits_to_float`) on every load, which is expensive.
