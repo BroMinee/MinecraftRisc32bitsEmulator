@@ -108,11 +108,22 @@ A 32-bit read (`lw`) at `0x0FFE_0300` returns the number of cycles executed sinc
 
 > **Pre-decoded blocks:** a [basic block](internals.md#basic-blocks) counts all its instructions when it starts, so a read in the middle of a block is ahead by up to 31 cycles.
 
+With the SDK: `get_cycles()` (`lib/timer.h`).
+
 ## Real time
 
 A 32-bit read (`lw`) at `0x0FFE_0304` returns the real time of day of the machine running Minecraft, in seconds (`0` to `86399`, `hh * 3600 + mm * 60 + ss`). The difference of two reads is the real time elapsed, whatever the speed of the emulator: add `86400` when it is negative (midnight passed).
 
 > **Resolution:** one second. The time is the timestamp of a repeating command block at `17 -1 27` (under the map), which runs every tick (placed by `computer:reset`, also used by `computer:debug/compute_speed`). It reads `0` if the command block has not run yet.
+
+With the SDK: `get_time_of_day()`, or a stopwatch (`lib/timer.h`):
+
+```c
+stopwatch_t sw;
+stopwatch_start(&sw);
+/* ... */
+my_printf("%d s, %u cycles", stopwatch_seconds(&sw), stopwatch_cycles(&sw));
+```
 
 ## Chat (stdout / stdin)
 

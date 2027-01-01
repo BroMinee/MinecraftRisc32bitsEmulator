@@ -25,6 +25,7 @@ The SDK is in `sdk/lib/`. Include its headers with the `lib/` prefix:
 | `lib/stdlib.h` | `malloc`, `calloc`, `free`, `abs`, `exit`, `qsort`, `bsearch` |
 | `lib/string.h` | `memcpy`, `memset`, `strlen`, `strcmp`, `strcpy` |
 | `lib/math.h` | `sqrtf`, `expf`, `sinf`, `cosf`, `powf`, `fabsf` |
+| `lib/timer.h` | `get_cycles`, `get_time_of_day`, `stopwatch_start`, `stopwatch_cycles`, `stopwatch_seconds`, `stopwatch_lap` |
 
 Only the SDK functions your program does not define itself are linked.
 
