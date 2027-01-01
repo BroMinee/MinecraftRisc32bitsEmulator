@@ -10,6 +10,9 @@ execute if data storage computer:cpu {_mem_addr: 268304896} run return run funct
 # MMIO: cycle counter (0x0FFE0300 = 268305152)
 execute if data storage computer:cpu {_mem_addr: 268305152} run return run execute store result storage computer:alu result int 1 run scoreboard players get cycle stats
 
+# MMIO: real time of day in seconds (0x0FFE0304 = 268305156)
+execute if data storage computer:cpu {_mem_addr: 268305156} run return run function computer:cycle/time/read_seconds
+
 # Compute word-aligned address and read word from RAM
 function computer:memory/__internal/compute_addr
 

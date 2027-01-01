@@ -54,6 +54,7 @@ The peripherals are memory-mapped: read or write these addresses to use them.
 | `0x0FFE_010C` | [Cursor Y](#mouse) | Read |
 | `0x0FFE_0200` | [Random value](#random-value) | Read |
 | `0x0FFE_0300` | [Clock](#clock): cycles since startup | Read |
+| `0x0FFE_0304` | [Real time](#real-time): time of day in seconds | Read |
 | `0x0FFE_0500` | [Stdout control](#chat-stdout--stdin) | Write |
 | `0x0FFE_0504 - 0x0FFE_05FF` | [Stdout buffer](#chat-stdout--stdin) | Write |
 | `0x0FFE_0600` | [Stdin control](#chat-stdout--stdin) | Write |
@@ -106,6 +107,12 @@ A 32-bit read (`lw`) at `0x0FFE_0300` returns the number of cycles executed sinc
 > **Lazy access:** the clock is not written to memory every cycle: the cycle counter is only copied when an instruction reads it. For your program, this is the same as a value updated every cycle.
 
 > **Pre-decoded blocks:** a [basic block](internals.md#basic-blocks) counts all its instructions when it starts, so a read in the middle of a block is ahead by up to 31 cycles.
+
+## Real time
+
+A 32-bit read (`lw`) at `0x0FFE_0304` returns the real time of day of the machine running Minecraft, in seconds (`0` to `86399`, `hh * 3600 + mm * 60 + ss`). The difference of two reads is the real time elapsed, whatever the speed of the emulator: add `86400` when it is negative (midnight passed).
+
+> **Resolution:** one second. The time is the timestamp of a repeating command block at `17 -1 27` (under the map), which runs every tick (placed by `computer:reset`, also used by `computer:debug/compute_speed`). It reads `0` if the command block has not run yet.
 
 ## Chat (stdout / stdin)
 

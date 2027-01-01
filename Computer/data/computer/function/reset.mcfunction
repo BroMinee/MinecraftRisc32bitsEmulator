@@ -1,5 +1,6 @@
 gamerule max_block_modifications 2147483647
 gamerule max_command_sequence_length 2147483647
+function computer:cycle/time/setup
 
 scoreboard objectives remove stats
 scoreboard objectives remove alu

@@ -16,6 +16,11 @@ execute if data storage computer:cpu {_mem_addr: 268305152} run execute store re
 execute if data storage computer:cpu {_mem_addr: 268305152} run data modify storage computer:alu a set from storage computer:alu result
 execute if data storage computer:cpu {_mem_addr: 268305152} run return run function computer:alu/float/int_bits_to_float
 
+# MMIO: real time of day in seconds (0x0FFE0304 = 268305156) — no float cache for MMIO
+execute if data storage computer:cpu {_mem_addr: 268305156} run function computer:cycle/time/read_seconds
+execute if data storage computer:cpu {_mem_addr: 268305156} run data modify storage computer:alu a set from storage computer:alu result
+execute if data storage computer:cpu {_mem_addr: 268305156} run return run function computer:alu/float/int_bits_to_float
+
 # Compute word-aligned address and read int bits into _mem_word
 function computer:memory/__internal/compute_addr
 

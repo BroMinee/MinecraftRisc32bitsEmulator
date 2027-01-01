@@ -1,6 +1,4 @@
-data modify storage time:after HHMMSS set string block 17 2 11 LastOutput.text 1 9
-setblock 17 2 11 minecraft:air
-forceload remove 17 11
+data modify storage time:after HHMMSS set string block 17 -1 27 LastOutput.text 1 9
 
 data modify storage time:before hh set string storage time:before HHMMSS 0 2
 data modify storage time:before mm set string storage time:before HHMMSS 3 5

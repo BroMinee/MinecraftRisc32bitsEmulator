@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:mul",
+      "inputs": [{"type": "minecraft:storage", "storage": "computer:time", "path": "h"}, 3600]
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [{"type": "minecraft:storage", "storage": "computer:time", "path": "m"}, 60]
+    },
+    {"type": "minecraft:storage", "storage": "computer:time", "path": "s"},
+    -366100
+  ]
+}
