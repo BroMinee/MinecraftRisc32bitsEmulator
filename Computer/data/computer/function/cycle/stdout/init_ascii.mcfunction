@@ -1,5 +1,6 @@
 # Initialize ASCII lookup storages (computer:ascii_<value>)
 
+data modify storage computer:ascii_10 value set value '\n'
 data modify storage computer:ascii_32 value set value ' '
 data modify storage computer:ascii_33 value set value '!'
 data modify storage computer:ascii_34 value set value '"'

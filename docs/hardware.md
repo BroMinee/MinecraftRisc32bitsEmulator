@@ -109,7 +109,7 @@ A 32-bit read (`lw`) at `0x0FFE_0300` returns the number of cycles executed sinc
 
 ## Chat (stdout / stdin)
 
-* **Stdout**: write a null-terminated string (max 251 chars) to the buffer at `0x0FFE_0504`, then write `1` to `0x0FFE_0500` to send it to the chat.
+* **Stdout**: write a null-terminated string (max 251 chars) to the buffer at `0x0FFE_0504`, then write `1` to `0x0FFE_0500` to send it to the chat. A byte outside 32-126 (other than newline) is shown as an obfuscated `X`.
 * **Stdin**: write `1` to `0x0FFE_0600`. The CPU blocks until the player answers, then the null-terminated string (max 251 chars) is at `0x0FFE_0604`.
 
 With the SDK: `my_printf(...)` and `my_stdin(buf, size)`.
