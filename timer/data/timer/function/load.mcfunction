@@ -2,14 +2,14 @@
 scoreboard objectives add Time dummy
 bossbar add bromine:timer {"text":"Cookies"}
 bossbar set bromine:timer players @a
-
-execute store result score week Time run scoreboard players get week Time
-execute store result score day Time run scoreboard players get day Time
-execute store result score heure Time run scoreboard players get heure Time
-execute store result score minutes Time run scoreboard players get minutes Time
-execute store result score seconds Time run scoreboard players get seconds Time
-execute store result score tick Time run scoreboard players get tick Time
+bossbar set bromine:timer max 200
+bossbar set bromine:timer value 0
 
 bossbar set bromine:timer name {"color":"green","bold":true,"text":"Loading... "}
+
+data remove storage timer:tps now
+data modify storage timer:tps ticks set value []
+scoreboard players set _tps_ticks Time 0
+data modify storage timer:tps status set value {text:"measuring TPS...",color:"gray"}
 
 tellraw @a {"text": "Hello World! (timer)"}
