@@ -1,6 +1,6 @@
-# fcvt.s.w f10, x19
-data modify storage computer:cpu rs1_val set from storage computer:cpu x19
-function computer:instruction/fcvt.s.w
-data modify storage computer:cpu f10 set from storage computer:alu result
+# addi x23, x23, 1
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x23"},1]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x23",imm:1}
+data modify storage computer:cpu x23 set from storage computer:alu result
 data modify storage computer:cpu pc set value 4336
 return 1

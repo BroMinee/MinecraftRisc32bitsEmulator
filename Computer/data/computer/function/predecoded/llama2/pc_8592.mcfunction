@@ -1,4 +1,7 @@
-# lui x8, -858992640
-data modify storage computer:cpu x8 set value -858992640
+# sltiu x9, x30, 64
+data modify storage computer:cpu rs1_val set from storage computer:cpu x30
+data modify storage computer:cpu imm set value 64
+function computer:instruction/sltiu
+data modify storage computer:cpu x9 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8596
 return 1

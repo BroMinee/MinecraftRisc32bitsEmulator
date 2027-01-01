@@ -1,6 +1,6 @@
-# flw f9, -300(x15)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},-300]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:-300}
+# flw f9, -880(x15)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x15"},-880]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x15",imm:-880}
 data modify storage computer:alu result set value "none"
 function computer:memory/__internal/fast_read_word_float with storage computer:cpu
 execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:580,next:584,rd:"f9",rest:0}

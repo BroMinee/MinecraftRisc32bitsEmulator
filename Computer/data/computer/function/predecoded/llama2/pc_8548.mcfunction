@@ -1,7 +1,4 @@
-# mulhu x6, x13, x31
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x31
-function computer:instruction/mulhu
-data modify storage computer:cpu x6 set from storage computer:alu result
+# srli x28, x28, 16
+data modify storage computer:cpu x28 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x28"},"right":65536},"right":65536}
 data modify storage computer:cpu pc set value 8552
 return 1

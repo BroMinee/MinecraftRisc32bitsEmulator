@@ -1,6 +1,7 @@
-# bne x25, x9, -28
-execute store result score _rs1 alu run data get storage computer:cpu x25
-execute store result score _rs2 alu run data get storage computer:cpu x9
+# fmul.s f15, f14, f15
+data modify storage computer:alu result set compute default float {"type":"minecraft:mul","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fmul.s",a:"f14",b:"f15",c:"f15",rd:"f15"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 3180
-execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 3148
 return 1

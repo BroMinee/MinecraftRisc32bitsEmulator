@@ -1,7 +1,6 @@
-# divu x6, x30, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x30
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/divu
-data modify storage computer:cpu x6 set from storage computer:alu result
+# or x13, x13, x15
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x15
+data modify storage computer:cpu x13 set compute default integer computer:alu/or_regs
 data modify storage computer:cpu pc set value 8984
 return 1

@@ -1,7 +1,7 @@
-# bltu x13, x15, 60
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/bltu
+# sltiu x14, x15, 64
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 64
+function computer:instruction/sltiu
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 9496
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 9552
 return 1

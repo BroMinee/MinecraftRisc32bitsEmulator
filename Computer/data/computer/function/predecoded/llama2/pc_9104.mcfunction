@@ -1,7 +1,6 @@
-# lw x13, 0(x2)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
-function computer:instruction/fast/lw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x13 set from storage computer:alu result
+# blt x25, x19, 456
+execute store result score _rs1 alu run data get storage computer:cpu x25
+execute store result score _rs2 alu run data get storage computer:cpu x19
 data modify storage computer:cpu pc set value 9108
+execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 9560
 return 1

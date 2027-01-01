@@ -1,8 +1,4 @@
-# sb x11, 2(x10)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"},2]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x10",imm:2}
-data modify storage computer:cpu rs2_val set from storage computer:cpu x11
-function computer:instruction/fast/sb
-execute if score error stats matches 1.. run return 1
+# addi x15, x0, 0
+data modify storage computer:cpu x15 set value 0
 data modify storage computer:cpu pc set value 11600
 return 1

@@ -24,7 +24,7 @@ data modify storage computer:alu result set compute default float {"type":"minec
 execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f11",b:"f8",c:"f8",rd:"f11"}
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu f11 set from storage computer:alu result
-# jal x1, 6852
+# jal x1, 10156
 data modify storage computer:cpu x1 set value 616
-data modify storage computer:cpu pc set value 7464
+data modify storage computer:cpu pc set value 10768
 return 1

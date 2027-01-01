@@ -1,4 +1,7 @@
-# addi x30, x13, 0
-data modify storage computer:cpu x30 set from storage computer:cpu x13
+# xori x5, x5, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x5
+data modify storage computer:cpu imm set value 1
+function computer:instruction/xori
+data modify storage computer:cpu x5 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8648
 return 1

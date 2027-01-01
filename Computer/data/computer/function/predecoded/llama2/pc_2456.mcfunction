@@ -1,7 +1,10 @@
-# fdiv.s f14, f14, f22
-data modify storage computer:alu result set compute default float {"type":"minecraft:div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f22"}}
-execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fdiv.s",a:"f14",b:"f22",c:"f22",rd:"f14"}
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f14 set from storage computer:alu result
+# flw f15, 0(x15)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x15
+data modify storage computer:alu result set value "none"
+function computer:memory/__internal/fast_read_word_float with storage computer:cpu
+execute if data storage computer:alu {result:"none"} run return run function computer:instruction/fast/flw_slow {pc:2456,next:2460,rd:"f15",rest:0}
+scoreboard players add read stats 1
+scoreboard players add flw_cache_hit stats 1
+data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2460
 return 1

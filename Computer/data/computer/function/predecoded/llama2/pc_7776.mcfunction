@@ -1,7 +1,8 @@
-# fadd.s f15, f15, f14
-data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"}]}
-execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f15",b:"f14",c:"f14",rd:"f15"}
+# sw x9, 52(x2)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},52]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:52}
+data modify storage computer:cpu rs2_val set from storage computer:cpu x9
+function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7780
 return 1

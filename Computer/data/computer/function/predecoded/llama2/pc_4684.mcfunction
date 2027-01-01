@@ -1,7 +1,4 @@
-# flt.s x15, f14, f1
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f1
-function computer:instruction/flt.s
-data modify storage computer:cpu x15 set from storage computer:alu result
-data modify storage computer:cpu pc set value 4688
+# jal x1, 2680
+data modify storage computer:cpu x1 set value 4688
+data modify storage computer:cpu pc set value 7364
 return 1

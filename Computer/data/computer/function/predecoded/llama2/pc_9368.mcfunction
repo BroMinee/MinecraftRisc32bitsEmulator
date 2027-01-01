@@ -1,7 +1,6 @@
-# sb x12, 0(x14)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/fast/sb
-execute if score error stats matches 1.. run return 1
+# or x27, x9, x27
+data modify storage computer:cpu rs1_val set from storage computer:cpu x9
+data modify storage computer:cpu rs2_val set from storage computer:cpu x27
+data modify storage computer:cpu x27 set compute default integer computer:alu/or_regs
 data modify storage computer:cpu pc set value 9372
 return 1

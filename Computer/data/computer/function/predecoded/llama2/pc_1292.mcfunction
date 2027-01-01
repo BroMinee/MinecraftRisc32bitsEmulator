@@ -1,4 +1,6 @@
-# slli x18, x19, 2
-data modify storage computer:cpu x18 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x19"},"right":536870912},"right":2},-2147483648]}]}
+# fcvt.s.w f22, x21
+data modify storage computer:cpu rs1_val set from storage computer:cpu x21
+function computer:instruction/fcvt.s.w
+data modify storage computer:cpu f22 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1296
 return 1

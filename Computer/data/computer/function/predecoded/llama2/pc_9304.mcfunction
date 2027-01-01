@@ -1,7 +1,7 @@
-# bltu x6, x14, 292
-data modify storage computer:cpu rs1_val set from storage computer:cpu x6
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/bltu
+# sw x16, 0(x27)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x27
+data modify storage computer:cpu rs2_val set from storage computer:cpu x16
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 9308
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 9596
 return 1

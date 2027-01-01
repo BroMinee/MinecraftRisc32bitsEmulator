@@ -1,6 +1,7 @@
-# sub x15, x0, x10
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:sub","left":0,"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"}}
-execute if score _ok alu matches 0 run function computer:alu/int/sub_overflow_regs {a:"x0",b:"x10"}
-data modify storage computer:cpu x15 set from storage computer:alu result
+# fadd.s f15, f14, f15
+data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f14",b:"f15",c:"f15",rd:"f15"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 11192
 return 1

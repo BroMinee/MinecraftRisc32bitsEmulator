@@ -1,4 +1,4 @@
-# slli x28, x28, 2
-data modify storage computer:cpu x28 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x28"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x28"},"right":536870912},"right":2},-2147483648]}]}
+# addi x11, x9, 0
+data modify storage computer:cpu x11 set from storage computer:cpu x9
 data modify storage computer:cpu pc set value 1604
 return 1

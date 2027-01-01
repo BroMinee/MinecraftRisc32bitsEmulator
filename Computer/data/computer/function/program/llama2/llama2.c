@@ -8,6 +8,8 @@
 #include "lib/string.h"
 #include "lib/stdio.h"
 #include "lib/math.h"
+#include "lib/display.h"
+#include "lib/timer.h"
 
 // Embedded model and tokenizer data
 #include "stories260K.h"
@@ -540,6 +542,78 @@ static int sample_argmax(float* probabilities, int n) {
 }
 
 // ----------------------------------------------------------------------------
+// Screen: the story is also written on the 64x64 screen, each token in a random colour.
+// draw_char uses 6x7 cells, so the screen holds 9 lines of 10 characters. When it is full,
+// the text scrolls up one line (only the cells that change are redrawn).
+
+#define TERM_COLS 10
+#define TERM_ROWS 9
+#define RANDOM_MMIO (*(volatile uint32_t *)0x0FFE0200)
+
+static char term_char[TERM_ROWS][TERM_COLS];
+static uint32_t term_color[TERM_ROWS][TERM_COLS];
+static int term_x, term_y;
+static int term_word;   // column where the word being written starts on the current line
+
+// random light colour (each channel in 128..255, readable on the black screen)
+static uint32_t random_color(void) {
+    uint32_t v = RANDOM_MMIO;
+    return (((v & 0x7F) + 0x80) << 16) | ((((v >> 7) & 0x7F) + 0x80) << 8) | (((v >> 14) & 0x7F) + 0x80);
+}
+
+// replace what cell (row, col) shows by c in colour color
+static void term_set(int row, int col, char c, uint32_t color) {
+    int x = col * 6, y = row * 7;
+    if (term_char[row][col] > ' ') {
+        for (int dy = 0; dy < 5; dy++)
+            for (int dx = 1; dx < 6; dx++)
+                write_pixel(x + dx, y + dy, 255, 0, 0, 0);
+    }
+    term_char[row][col] = c;
+    term_color[row][col] = color;
+    if (c > ' ') draw_char(x, y, c, color >> 16, (color >> 8) & 0xFF, color & 0xFF);
+}
+
+static void term_newline(void) {
+    term_x = 0;
+    term_word = 0;
+    if (term_y < TERM_ROWS - 1) { term_y++; return; }
+    for (int row = 0; row < TERM_ROWS; row++)
+        for (int col = 0; col < TERM_COLS; col++) {
+            char c = row < TERM_ROWS - 1 ? term_char[row + 1][col] : 0;
+            uint32_t color = row < TERM_ROWS - 1 ? term_color[row + 1][col] : 0;
+            if (c != term_char[row][col] || (c > ' ' && color != term_color[row][col]))
+                term_set(row, col, c, color);
+        }
+}
+
+static void term_print(const char *piece) {
+    uint32_t color = random_color();
+    for (; *piece; piece++) {
+        char c = *piece;
+        if (c == '\n') { term_newline(); continue; }
+        if (c < ' ' || c > '~') continue;
+        if (term_x == TERM_COLS) {
+            if (c == ' ') { term_newline(); continue; }
+            // the line is full in the middle of a word: the word moves to the next line
+            int start = term_word;
+            char word[TERM_COLS];
+            uint32_t word_color[TERM_COLS];
+            for (int col = start; col < TERM_COLS; col++) {
+                word[col - start] = term_char[term_y][col];
+                word_color[col - start] = term_color[term_y][col];
+                if (start > 0) term_set(term_y, col, 0, 0);
+            }
+            term_newline();
+            if (start > 0)
+                for (int i = 0; i < TERM_COLS - start; i++) term_set(term_y, term_x++, word[i], word_color[i]);
+        }
+        term_set(term_y, term_x++, c, color);
+        if (c == ' ') term_word = term_x;
+    }
+}
+
+// ----------------------------------------------------------------------------
 // main
 
 int main() {
@@ -563,6 +637,8 @@ int main() {
     // Generate tokens
     int token = prompt_tokens[0];
     my_printf("[llama2] starting forward\n");
+    stopwatch_t token_time;
+    stopwatch_start(&token_time);
     for (int pos = 0; pos < steps; pos++) {
         float* logits = forward(&transformer, token, pos);
 
@@ -578,7 +654,10 @@ int main() {
 
         char* piece = decode(&tokenizer, token, next);
         safe_print(piece);
+        term_print(piece);
         token = next;
+
+        my_printf("[llama2] Token %d took ~%d seconds\n", pos + 1, stopwatch_lap(&token_time));
     }
     my_printf("\n");
 

@@ -1,4 +1,7 @@
-# slli x5, x7, 2
-data modify storage computer:cpu x5 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x7"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x7"},"right":536870912},"right":2},-2147483648]}]}
+# fsub.s f14, f14, f13
+data modify storage computer:alu result set compute default float {"type":"minecraft:sub","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"f14"},"right":{"type":"minecraft:storage","storage":"computer:cpu","path":"f13"}}
+execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fsub.s",a:"f14",b:"f13",c:"f13",rd:"f14"}
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu f14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 5684
 return 1

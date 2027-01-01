@@ -1,4 +1,7 @@
-# lui x14, 8388608
-data modify storage computer:cpu x14 set value 8388608
+# srl x15, x15, x14
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu rs2_val set from storage computer:cpu x14
+function computer:instruction/srl
+data modify storage computer:cpu x15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 4092
 return 1

@@ -1,6 +1,8 @@
-# add x11, x11, x10
-execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x10"}]}
-execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x11",b:"x10"}
-data modify storage computer:cpu x11 set from storage computer:alu result
+# lw x10, 76(x2)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},76]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:76}
+function computer:instruction/fast/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 3020
 return 1

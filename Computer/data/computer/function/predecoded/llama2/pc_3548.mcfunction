@@ -1,8 +1,4 @@
-# div x23, x27, x14
-data modify storage computer:cpu rs1_val set from storage computer:cpu x27
-data modify storage computer:cpu rs2_val set from storage computer:cpu x14
-function computer:instruction/div
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x23 set from storage computer:alu result
+# addi x15, x6, 0
+data modify storage computer:cpu x15 set from storage computer:cpu x6
 data modify storage computer:cpu pc set value 3552
 return 1

@@ -1,7 +1,5 @@
-# bltu x15, x24, 532
-data modify storage computer:cpu rs1_val set from storage computer:cpu x15
-data modify storage computer:cpu rs2_val set from storage computer:cpu x24
-function computer:instruction/bltu
+# beq x14, x0, 216
+execute store result score _rs1 alu run data get storage computer:cpu x14
 data modify storage computer:cpu pc set value 10236
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 10764
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 10448
 return 1

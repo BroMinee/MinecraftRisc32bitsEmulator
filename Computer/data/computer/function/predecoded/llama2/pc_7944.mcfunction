@@ -1,7 +1,6 @@
-# fadd.s f15, f7, f15
-data modify storage computer:alu result set compute default float {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"f7"},{"type":"minecraft:storage","storage":"computer:cpu","path":"f15"}]}
-execute if data storage computer:alu {result:0.0f} run function computer:instruction/fast/float_slow {op:"fadd.s",a:"f7",b:"f15",c:"f15",rd:"f15"}
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f15 set from storage computer:alu result
+# addi x9, x9, -40
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x9"},-40]}
+execute if score _ok alu matches 0 run function computer:alu/int/addi_overflow_regs {a:"x9",imm:-40}
+data modify storage computer:cpu x9 set from storage computer:alu result
 data modify storage computer:cpu pc set value 7948
 return 1

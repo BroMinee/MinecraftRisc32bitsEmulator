@@ -1,4 +1,7 @@
-# addi x9, x0, 9
-data modify storage computer:cpu x9 set value 9
+# sltiu x5, x6, 64
+data modify storage computer:cpu rs1_val set from storage computer:cpu x6
+data modify storage computer:cpu imm set value 64
+function computer:instruction/sltiu
+data modify storage computer:cpu x5 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8608
 return 1

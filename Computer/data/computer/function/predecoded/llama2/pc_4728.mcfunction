@@ -1,7 +1,4 @@
-# fcvt.w.s x13, f15
-data modify storage computer:cpu rs1_val set from storage computer:cpu f15
-function computer:instruction/fcvt.w.s
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x13 set from storage computer:alu result
+# addi x15, x0, 32
+data modify storage computer:cpu x15 set value 32
 data modify storage computer:cpu pc set value 4732
 return 1

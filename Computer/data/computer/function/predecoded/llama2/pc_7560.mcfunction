@@ -1,7 +1,6 @@
-# fle.s x14, f14, f15
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f15
-function computer:instruction/fle.s
-data modify storage computer:cpu x14 set from storage computer:alu result
+# bne x8, x19, -40
+execute store result score _rs1 alu run data get storage computer:cpu x8
+execute store result score _rs2 alu run data get storage computer:cpu x19
 data modify storage computer:cpu pc set value 7564
+execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 7520
 return 1

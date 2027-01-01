@@ -1,0 +1,6 @@
+# or x13, x13, x5
+data modify storage computer:cpu rs1_val set from storage computer:cpu x13
+data modify storage computer:cpu rs2_val set from storage computer:cpu x5
+data modify storage computer:cpu x13 set compute default integer computer:alu/or_regs
+data modify storage computer:cpu pc set value 13780
+return 1

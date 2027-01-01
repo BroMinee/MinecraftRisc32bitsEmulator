@@ -1,7 +1,4 @@
-# feq.s x14, f13, f11
-data modify storage computer:cpu rs1_val set from storage computer:cpu f13
-data modify storage computer:cpu rs2_val set from storage computer:cpu f11
-function computer:instruction/feq.s
-data modify storage computer:cpu x14 set from storage computer:alu result
+# addi x19, x0, 6
+data modify storage computer:cpu x19 set value 6
 data modify storage computer:cpu pc set value 7516
 return 1

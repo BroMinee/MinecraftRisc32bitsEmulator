@@ -1,6 +1,4 @@
-# blt x27, x15, -92
-execute store result score _rs1 alu run data get storage computer:cpu x27
-execute store result score _rs2 alu run data get storage computer:cpu x15
+# addi x13, x14, 0
+data modify storage computer:cpu x13 set from storage computer:cpu x14
 data modify storage computer:cpu pc set value 3864
-execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 3768
 return 1

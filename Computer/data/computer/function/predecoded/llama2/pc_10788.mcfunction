@@ -1,7 +1,5 @@
-# sw x15, 0(x2)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/fast/sw
-execute if score error stats matches 1.. run return 1
+# bne x15, x0, 192
+execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 10792
+execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 10980
 return 1

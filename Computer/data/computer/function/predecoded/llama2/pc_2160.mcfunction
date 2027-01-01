@@ -1,7 +1,4 @@
-# fsgnj.s f13, f14, f14
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f13 set from storage computer:alu result
-data modify storage computer:cpu pc set value 2164
+# jal x1, 3344
+data modify storage computer:cpu x1 set value 2164
+data modify storage computer:cpu pc set value 5504
 return 1

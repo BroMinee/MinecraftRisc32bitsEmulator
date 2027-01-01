@@ -1,6 +1,7 @@
-# beq x20, x15, 128
-execute store result score _rs1 alu run data get storage computer:cpu x20
-execute store result score _rs2 alu run data get storage computer:cpu x15
+# bgeu x12, x13, 1364
+data modify storage computer:cpu rs1_val set from storage computer:cpu x12
+data modify storage computer:cpu rs2_val set from storage computer:cpu x13
+function computer:instruction/bgeu
 data modify storage computer:cpu pc set value 4012
-execute if score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 4136
+execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 5372
 return 1

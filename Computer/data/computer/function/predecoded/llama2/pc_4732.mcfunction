@@ -1,6 +1,6 @@
-# fcvt.s.w f15, x13
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-function computer:instruction/fcvt.s.w
-data modify storage computer:cpu f15 set from storage computer:alu result
+# bne x9, x15, -44
+execute store result score _rs1 alu run data get storage computer:cpu x9
+execute store result score _rs2 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 4736
+execute unless score _rs1 alu = _rs2 alu run data modify storage computer:cpu pc set value 4688
 return 1

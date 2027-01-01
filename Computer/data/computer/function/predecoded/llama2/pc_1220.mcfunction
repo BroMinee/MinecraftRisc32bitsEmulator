@@ -1,6 +1,7 @@
-# blt x8, x21, -68
-execute store result score _rs1 alu run data get storage computer:cpu x8
-execute store result score _rs2 alu run data get storage computer:cpu x21
+# fsgnj.s f10, f19, f19
+data modify storage computer:cpu rs1_val set from storage computer:cpu f19
+data modify storage computer:cpu rs2_val set from storage computer:cpu f19
+function computer:instruction/fsgnj.s
+data modify storage computer:cpu f10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1224
-execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 1152
 return 1

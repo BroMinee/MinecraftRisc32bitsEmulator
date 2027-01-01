@@ -1,5 +1,7 @@
-# beq x14, x0, -236
-execute store result score _rs1 alu run data get storage computer:cpu x14
+# lw x19, 0(x2)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x2
+function computer:instruction/fast/lw
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x19 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8952
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8712
 return 1

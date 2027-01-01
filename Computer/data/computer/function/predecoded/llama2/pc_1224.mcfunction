@@ -1,6 +1,6 @@
-# fcvt.s.w f10, x19
-data modify storage computer:cpu rs1_val set from storage computer:cpu x19
-function computer:instruction/fcvt.s.w
-data modify storage computer:cpu f10 set from storage computer:alu result
+# fsw f15, 0(x23)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x23
+data modify storage computer:cpu rs2_val set from storage computer:cpu f15
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 1228
 return 1

@@ -1,7 +1,6 @@
-# mul x14, x21, x22
-data modify storage computer:cpu rs1_val set from storage computer:cpu x21
-data modify storage computer:cpu rs2_val set from storage computer:cpu x22
-function computer:instruction/mul
-data modify storage computer:cpu x14 set from storage computer:alu result
+# fcvt.s.w f10, x19
+data modify storage computer:cpu rs1_val set from storage computer:cpu x19
+function computer:instruction/fcvt.s.w
+data modify storage computer:cpu f10 set from storage computer:alu result
 data modify storage computer:cpu pc set value 1248
 return 1

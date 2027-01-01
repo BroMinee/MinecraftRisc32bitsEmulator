@@ -1,7 +1,8 @@
-# lbu x13, 0(x14)
-data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
-function computer:instruction/fast/lbu
+# jalr x0, 0(x1)
+data modify storage computer:cpu rs1_val set from storage computer:cpu x1
+data modify storage computer:cpu imm set value 0
+function computer:instruction/jalr
 execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x13 set from storage computer:alu result
-data modify storage computer:cpu pc set value 9760
+data modify storage computer:cpu pc set from storage computer:alu result
+execute if data storage computer:alu {result: 0} run scoreboard players set done stats 1
 return 1

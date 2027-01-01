@@ -1,7 +1,6 @@
-# fsgnj.s f21, f10, f10
-data modify storage computer:cpu rs1_val set from storage computer:cpu f10
+# fsw f10, 0(x9)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x9
 data modify storage computer:cpu rs2_val set from storage computer:cpu f10
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f21 set from storage computer:alu result
+function computer:instruction/fast/fsw
 data modify storage computer:cpu pc set value 1240
 return 1

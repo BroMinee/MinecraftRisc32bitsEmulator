@@ -1,5 +1,6 @@
-# beq x14, x0, -216
-execute store result score _rs1 alu run data get storage computer:cpu x14
+# blt x17, x13, -660
+execute store result score _rs1 alu run data get storage computer:cpu x17
+execute store result score _rs2 alu run data get storage computer:cpu x13
 data modify storage computer:cpu pc set value 7160
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 6940
+execute if score _rs1 alu < _rs2 alu run data modify storage computer:cpu pc set value 6496
 return 1

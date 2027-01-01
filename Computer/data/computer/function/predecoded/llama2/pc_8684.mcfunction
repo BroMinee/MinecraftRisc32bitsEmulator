@@ -1,7 +1,4 @@
-# sltu x12, x0, x12
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-function computer:instruction/sltu
-data modify storage computer:cpu x12 set from storage computer:alu result
+# slli x12, x12, 2
+data modify storage computer:cpu x12 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},"right":536870912},4]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x12"},"right":536870912},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 8688
 return 1

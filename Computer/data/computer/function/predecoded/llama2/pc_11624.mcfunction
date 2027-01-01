@@ -1,4 +1,7 @@
-# slli x13, x11, 24
-data modify storage computer:cpu x13 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":128},16777216]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x11"},"right":128},"right":2},-2147483648]}]}
+# sb x6, 0(x14)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x6
+function computer:instruction/fast/sb
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 11628
 return 1

@@ -10,10 +10,10 @@ function computer:instruction/mul
 data modify storage computer:cpu x8 set from storage computer:alu result
 # addi x11, x0, 4
 data modify storage computer:cpu x11 set value 4
-# sw x29, 188(x2)
+# sw x29, 252(x2)
 data modify storage computer:cpu pc set value 268
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},188]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:188}
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},252]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:252}
 data modify storage computer:cpu rs2_val set from storage computer:cpu x29
 function computer:instruction/fast/sw
 execute if score error stats matches 1.. run return 1
@@ -26,7 +26,7 @@ data modify storage computer:cpu rs2_val set from storage computer:cpu x6
 function computer:instruction/div
 execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu x8 set from storage computer:alu result
-# jal x1, 9724
+# jal x1, 13028
 data modify storage computer:cpu x1 set value 280
-data modify storage computer:cpu pc set value 10000
+data modify storage computer:cpu pc set value 13304
 return 1

@@ -1,5 +1,7 @@
-# beq x15, x0, 68
-execute store result score _rs1 alu run data get storage computer:cpu x15
+# fcvt.w.s x14, f13
+data modify storage computer:cpu rs1_val set from storage computer:cpu f13
+function computer:instruction/fcvt.w.s
+execute if score error stats matches 1.. run return 1
+data modify storage computer:cpu x14 set from storage computer:alu result
 data modify storage computer:cpu pc set value 9868
-execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 9932
 return 1

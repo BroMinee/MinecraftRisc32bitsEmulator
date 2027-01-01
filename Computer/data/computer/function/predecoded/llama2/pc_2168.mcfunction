@@ -1,7 +1,6 @@
-# fsgnj.s f11, f14, f14
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f11 set from storage computer:alu result
+# add x15, x9, x27
+execute store success score _ok alu store result storage computer:alu result int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x9"},{"type":"minecraft:storage","storage":"computer:cpu","path":"x27"}]}
+execute if score _ok alu matches 0 run function computer:alu/int/add_overflow_regs {a:"x9",b:"x27"}
+data modify storage computer:cpu x15 set from storage computer:alu result
 data modify storage computer:cpu pc set value 2172
 return 1

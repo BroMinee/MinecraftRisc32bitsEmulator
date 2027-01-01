@@ -1,7 +1,5 @@
-# srl x15, x14, x15
-data modify storage computer:cpu rs1_val set from storage computer:cpu x14
-data modify storage computer:cpu rs2_val set from storage computer:cpu x15
-function computer:instruction/srl
-data modify storage computer:cpu x15 set from storage computer:alu result
+# beq x15, x0, 1212
+execute store result score _rs1 alu run data get storage computer:cpu x15
 data modify storage computer:cpu pc set value 4100
+execute if score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 5308
 return 1

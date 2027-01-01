@@ -1,6 +1,7 @@
-# and x13, x13, x12
-data modify storage computer:cpu rs1_val set from storage computer:cpu x13
-data modify storage computer:cpu rs2_val set from storage computer:cpu x12
-data modify storage computer:cpu x13 set compute default integer computer:alu/and_regs
+# andi x12, x15, 16
+data modify storage computer:cpu rs1_val set from storage computer:cpu x15
+data modify storage computer:cpu imm set value 16
+function computer:instruction/andi
+data modify storage computer:cpu x12 set from storage computer:alu result
 data modify storage computer:cpu pc set value 8700
 return 1

@@ -1,13 +1,17 @@
-# 2 instructions, from pc 8116 to 8120
-execute unless score _n_cycles Time matches 2.. run return fail
-scoreboard players remove _n_cycles Time 2
-scoreboard players add cycle stats 2
-scoreboard players add pc_predecoded_hit alu 2
-# fsgnj.s f10, f14, f14
-data modify storage computer:cpu rs1_val set from storage computer:cpu f14
-data modify storage computer:cpu rs2_val set from storage computer:cpu f14
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f10 set from storage computer:alu result
-# jal x0, 12
-data modify storage computer:cpu pc set value 8132
+# 5 instructions, from pc 8116 to 8132
+execute unless score _n_cycles Time matches 5.. run return fail
+scoreboard players remove _n_cycles Time 5
+scoreboard players add cycle stats 5
+scoreboard players add pc_predecoded_hit alu 5
+# addi x13, x0, 0
+data modify storage computer:cpu x13 set value 0
+# addi x12, x0, 0
+data modify storage computer:cpu x12 set value 0
+# addi x11, x0, 5
+data modify storage computer:cpu x11 set value 5
+# addi x10, x0, 8
+data modify storage computer:cpu x10 set value 8
+# jal x1, -768
+data modify storage computer:cpu x1 set value 8136
+data modify storage computer:cpu pc set value 7364
 return 1

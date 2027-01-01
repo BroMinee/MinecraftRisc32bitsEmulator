@@ -1,20 +1,24 @@
-# 2 instructions, from pc 8704 to 8708
-execute unless score _n_cycles Time matches 2.. run return fail
-scoreboard players remove _n_cycles Time 2
-scoreboard players add cycle stats 2
-scoreboard players add pc_predecoded_hit alu 2
-# lw x8, 28(x2)
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},28]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:28}
-function computer:instruction/fast/lw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x8 set from storage computer:alu result
-# lw x9, 24(x2)
-data modify storage computer:cpu pc set value 8708
-execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},24]}
-execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:24}
-function computer:instruction/fast/lw
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu x9 set from storage computer:alu result
-data modify storage computer:cpu pc set value 8712
+# 4 instructions, from pc 8704 to 8716
+execute unless score _n_cycles Time matches 4.. run return fail
+scoreboard players remove _n_cycles Time 4
+scoreboard players add cycle stats 4
+scoreboard players add pc_predecoded_hit alu 4
+# sltiu x12, x11, 64
+data modify storage computer:cpu rs1_val set from storage computer:cpu x11
+data modify storage computer:cpu imm set value 64
+function computer:instruction/sltiu
+data modify storage computer:cpu x12 set from storage computer:alu result
+# sltiu x12, x12, 1
+data modify storage computer:cpu rs1_val set from storage computer:cpu x12
+data modify storage computer:cpu imm set value 1
+function computer:instruction/sltiu
+data modify storage computer:cpu x12 set from storage computer:alu result
+# or x12, x18, x12
+data modify storage computer:cpu rs1_val set from storage computer:cpu x18
+data modify storage computer:cpu rs2_val set from storage computer:cpu x12
+data modify storage computer:cpu x12 set compute default integer computer:alu/or_regs
+# bne x12, x0, 24
+execute store result score _rs1 alu run data get storage computer:cpu x12
+data modify storage computer:cpu pc set value 8720
+execute unless score _rs1 alu matches 0 run data modify storage computer:cpu pc set value 8740
 return 1

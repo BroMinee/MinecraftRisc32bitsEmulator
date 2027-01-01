@@ -1,7 +1,8 @@
-# bltu x9, x31, -32
-data modify storage computer:cpu rs1_val set from storage computer:cpu x9
-data modify storage computer:cpu rs2_val set from storage computer:cpu x31
-function computer:instruction/bltu
+# sw x21, 24(x2)
+execute store success score _ok alu store result storage computer:cpu _mem_addr int 1 run compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"computer:cpu","path":"x2"},24]}
+execute if score _ok alu matches 0 run function computer:memory/__internal/addr_overflow {a:"x2",imm:24}
+data modify storage computer:cpu rs2_val set from storage computer:cpu x21
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 9016
-execute unless data storage computer:alu {result: 0} run data modify storage computer:cpu pc set value 8980
 return 1

@@ -1,7 +1,4 @@
-# fmv.w.x f14, x0
-data modify storage computer:cpu rs1_val set from storage computer:cpu x0
-function computer:instruction/fmv.w.x
-execute if score error stats matches 1.. run return 1
-data modify storage computer:cpu f14 set from storage computer:alu result
+# slli x9, x9, 16
+data modify storage computer:cpu x9 set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x9"},"right":32768},65536]},{"type":"minecraft:mul","inputs":[{"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x9"},"right":32768},"right":2},-2147483648]}]}
 data modify storage computer:cpu pc set value 7468
 return 1

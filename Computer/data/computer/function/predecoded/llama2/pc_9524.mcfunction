@@ -1,4 +1,7 @@
-# lui x14, 268304384
-data modify storage computer:cpu x14 set value 268304384
+# sw x16, 0(x14)
+data modify storage computer:cpu _mem_addr set from storage computer:cpu x14
+data modify storage computer:cpu rs2_val set from storage computer:cpu x16
+function computer:instruction/fast/sw
+execute if score error stats matches 1.. run return 1
 data modify storage computer:cpu pc set value 9528
 return 1

@@ -1,7 +1,4 @@
-# fsgnj.s f15, f13, f13
-data modify storage computer:cpu rs1_val set from storage computer:cpu f13
-data modify storage computer:cpu rs2_val set from storage computer:cpu f13
-function computer:instruction/fsgnj.s
-data modify storage computer:cpu f15 set from storage computer:alu result
+# srli x9, x9, 16
+data modify storage computer:cpu x9 set compute default integer {"type":"minecraft:floor_mod","left":{"type":"minecraft:floor_div","left":{"type":"minecraft:storage","storage":"computer:cpu","path":"x9"},"right":65536},"right":65536}
 data modify storage computer:cpu pc set value 4532
 return 1
